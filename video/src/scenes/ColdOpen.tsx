@@ -4,7 +4,7 @@ import { HERO, SCENES } from "../config";
 import { Highlight, progress, Stage, useSeconds } from "../lib/motion";
 
 const S = SCENES.coldOpen;
-const SIZE = 780;
+export const HERO_SIZE = 780;
 
 /** One face out of the dark. It opens its eyes and looks at you. */
 export function ColdOpen() {
@@ -13,13 +13,13 @@ export function ColdOpen() {
   const open = progress(t, S.eyesOpen, Easing.inOut(Easing.cubic));
   // A second, ordinary 110ms blink once the eyes are open.
   const flick = Math.max(0, 1 - Math.abs(t - S.blinkAt) / 0.07);
-  const push = 1 + 0.06 * progress(t, [0, S.seconds], Easing.inOut(Easing.sin));
+  const push = 1 + (S.endScale - 1) * progress(t, [0, S.seconds], Easing.inOut(Easing.sin));
 
   return (
-    <Stage fadeOut={S.fadeOut}>
+    <Stage>
       <Highlight opacity={arrive} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: arrive, transform: `scale(${push})` }}>
-        <Avatar {...HERO} size={SIZE} shape="circle" time={t} lookAt={{ x: 0, y: 0 }} smile={S.smileTo * progress(t, S.smile, Easing.inOut(Easing.cubic))} blink={Math.max(1 - open, flick)} />
+        <Avatar {...HERO} size={HERO_SIZE} shape="circle" time={t} lookAt={{ x: 0, y: 0 }} smile={S.smileTo * progress(t, S.smile, Easing.inOut(Easing.cubic))} blink={Math.max(1 - open, flick)} />
       </AbsoluteFill>
     </Stage>
   );
