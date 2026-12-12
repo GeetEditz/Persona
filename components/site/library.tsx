@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar, PALETTES, resolveAvatar, type AvatarShape, type PaletteName } from "@persona/avatars";
+import { Avatar, EXECUTIVE_PACK, resolveAvatar, type AvatarShape } from "@persona/avatars";
 import catalog from "@persona/avatars/catalog";
 import { FitTitle } from "@/components/fit-title";
 import { PACKAGE_NAME, SAMPLE_NAMES } from "@/lib/site";
 import CodeBlock from "./code-block";
+import Dropdown from "./dropdown";
+import LibraryDock, { SHAPES, type Palette } from "./library-dock";
 import { useCopy } from "./toaster";
 
-const SHAPES: AvatarShape[] = ["auto", "circle", "squircle", "square"];
-type Palette = PaletteName | "default";
 const SECTIONS = [["try", "Try a name"], ["shapes", "Shapes"], ["executive", "Executive"]] as const;
 
 const FILTERS = [
@@ -17,6 +17,9 @@ const FILTERS = [
   { id: "accessory", label: "Accessory", options: ["glasses", "earrings", "tie", "beard"], match: (r: Record<string, string>, v: string) => r[v] !== "none" },
   { id: "outfit", label: "Outfit", options: ["blazer", "turtleneck", "blouse", "sweater", "mandarin"], match: (r: Record<string, string>, v: string) => r.outfit === v },
 ];
+
+const SKIN_SWATCH: Record<string, string> = Object.fromEntries(Object.entries(EXECUTIVE_PACK.colors.skin).map(([id, tones]) => [id, tones.skin]));
+const optionLabel = (value: string) => (SKIN_SWATCH[value] ? `Tone ${value.slice(1)}` : value[0].toUpperCase() + value.slice(1));
 
 function query(params: Record<string, string | undefined>) {
   const search = new URLSearchParams();
@@ -95,13 +98,13 @@ export default function Library() {
         </div>
         <div className="filters">
           {FILTERS.map((filter) => (
-            <label key={filter.id}>
-              {filter.label}
-              <select value={filters[filter.id] ?? ""} onChange={(e) => setFilters({ ...filters, [filter.id]: e.target.value })}>
-                <option value="">Any</option>
-                {filter.options.map((o) => <option key={o} value={o}>{o}</option>)}
-              </select>
-            </label>
+            <Dropdown
+              key={filter.id}
+              label={filter.label}
+              value={filters[filter.id] ?? ""}
+              options={[{ value: "", label: "Any" }, ...filter.options.map((o) => ({ value: o, label: optionLabel(o), swatch: SKIN_SWATCH[o] }))]}
+              onChange={(value) => setFilters({ ...filters, [filter.id]: value })}
+            />
           ))}
         </div>
         {visible.length === 0 ? (
@@ -127,18 +130,7 @@ export default function Library() {
         )}
       </section>
 
-      <div className="dock">
-        <div role="group" aria-label="Shape">
-          {SHAPES.map((option) => <button key={option} type="button" aria-pressed={shape === option} onClick={() => setShape(option)}>{option}</button>)}
-        </div>
-        <label>
-          <span className="sr-only">Palette</span>
-          <select value={palette} onChange={(e) => setPalette(e.target.value as Palette)}>
-            <option value="default">default</option>
-            {Object.keys(PALETTES).map((key) => <option key={key} value={key}>{key}</option>)}
-          </select>
-        </label>
-      </div>
+      <LibraryDock shape={shape} palette={palette} onShape={setShape} onPalette={setPalette} />
     </main>
   );
 }
