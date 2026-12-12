@@ -93,8 +93,6 @@ svg[aria-hidden="true"]:focus { outline: none; }
 html[data-smooth-cursor], html[data-smooth-cursor] * { cursor: none !important; }
 html[data-smooth-cursor] :is(input:not([type="range"], [type="checkbox"]), textarea) { cursor: text !important; }
 
-.nav-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--muted); }
-.nav-icon:hover { color: var(--ink); background: var(--surface-2); }
 .toasts { position: fixed; right: 20px; bottom: 90px; z-index: 60; }
 @media (max-width: 560px) { .nav { grid-template-columns: auto 1fr auto; padding-inline: 12px; } .nav-links { justify-self: end; margin-right: 4px; } .nav-links a { padding: 8px; } .nav-end { gap: 2px; } .toasts { left: 12px; right: 12px; } }
 

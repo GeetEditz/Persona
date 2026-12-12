@@ -2,7 +2,8 @@
 
 /*
  * Adapted from Winkfold's physics hero (https://github.com/AdityaKodez/winkfold), MIT; see NOTICE.
- * Changes: pieces are inline Persona SVGs that follow the pointer, and a plain click drops a face.
+ * Changes: pieces are inline Persona SVGs that follow the pointer, a plain click drops a face,
+ * and a held face is pinned to the pointer instead of hanging from a spring.
  */
 import { renderAvatarSvg } from "@persona/avatars/core";
 import { trackPointer } from "@persona/avatars";
@@ -82,7 +83,7 @@ export function createPhysicsSimulation(
   Matter: typeof MatterNS,
   { stage, pieces, pool, launchRef, colliderRef, impactCallbackRef, nextLaunchDirRef, entranceDelayMs, mountTime }: PhysicsSimulationOptions
 ): () => void {
-  const { Bodies, Body, Composite, Constraint, Engine, Events, Sleeping, Vector } = Matter;
+  const { Bodies, Body, Composite, Engine, Events, Sleeping, Vector } = Matter;
   const avatarPool = pool?.length ? pool : pieces;
   const baseIds = new Set(pieces.map((p) => p.id));
   const extraPool = avatarPool.filter((i) => !baseIds.has(i.id));
@@ -107,7 +108,10 @@ export function createPhysicsSimulation(
   const bodyToProp = new Map<number, Prop>();
   const elementToProp = new WeakMap<Element, Prop>();
   let heroColliders: MatterNS.Body[] = [];
-  let drag: { joint: MatterNS.Constraint; id: number; prop: Prop; captureTarget: Element } | null = null;
+  let drag: {
+    id: number; prop: Prop; captureTarget: Element;
+    grip: MatterNS.Vector; at: MatterNS.Vector; velocity: MatterNS.Vector; time: number;
+  } | null = null;
   let brush: DragBrush | null = null;
   const recentQueue: string[] = [];
   const recentSet = new Set<string>();
@@ -186,6 +190,15 @@ export function createPhysicsSimulation(
     }
   };
 
+  // The held face goes exactly where the pointer is; the engine may not push it around.
+  const pin = () => {
+    if (!drag) return;
+    const { body } = drag.prop;
+    Body.setPosition(body, drag.at);
+    Body.setVelocity(body, { x: 0, y: 0 });
+    Body.setAngularVelocity(body, 0);
+  };
+
   const tick = (now: number) => {
     frame = 0;
     remainder += Math.min(Math.max(0, now - last), 40);
@@ -193,11 +206,13 @@ export function createPhysicsSimulation(
     let substeps = 0;
     while (remainder + 0.6 >= STEP && substeps < 2) {
       righten();
+      pin();
       Engine.update(engine, STEP);
       remainder = Math.max(0, remainder - STEP);
       substeps++;
     }
     if (substeps === 2 && remainder > STEP) remainder = 0;
+    pin();
     const anyAwake = substeps > 0 ? draw(false) : hasAwakeBodies();
     if ((drag || anyAwake) && !document.hidden && isInView) frame = requestAnimationFrame(tick);
   };
@@ -268,14 +283,17 @@ export function createPhysicsSimulation(
 
   const releasePointer = () => {
     if (!drag) return;
-    const { joint, prop, id, captureTarget } = drag;
+    const { prop, id, captureTarget, velocity, time } = drag;
     drag = null;
-    Composite.remove(engine.world, joint);
     Sleeping.set(prop.body, false);
-    if (prop.body.speed > 42) Body.setVelocity(prop.body, Vector.mult(Vector.normalise(prop.body.velocity), 42));
+    // A pointer that stopped before letting go drops the face; a moving one throws it.
+    const thrown = performance.now() - time < 80 ? velocity : { x: 0, y: 0 };
+    const speed = Vector.magnitude(thrown);
+    Body.setVelocity(prop.body, speed > 42 ? Vector.mult(thrown, 42 / speed) : thrown);
     prop.element.removeAttribute("data-grabbed");
     if (captureTarget.hasPointerCapture(id)) captureTarget.releasePointerCapture(id);
     if (prop.spawned && !prop.exiting) scheduleExit(prop);
+    wake();
   };
 
   const pickRandomAvatar = (): PhysicsPiece => {
@@ -578,9 +596,11 @@ export function createPhysicsSimulation(
       prop.impactAnimation?.cancel();
       if (prop.spawned) clearPropTimers(prop);
       Sleeping.set(prop.body, false);
-      const joint = Constraint.create({ pointA: anchor, bodyB: prop.body, pointB: Vector.sub(anchor, prop.body.position), stiffness: 0.26, damping: 0.14, length: 0 });
-      Composite.add(engine.world, joint);
-      drag = { joint, id: e.pointerId, prop, captureTarget: prop.element };
+      drag = {
+        id: e.pointerId, prop, captureTarget: prop.element,
+        grip: Vector.sub(prop.body.position, anchor), at: Vector.clone(prop.body.position),
+        velocity: { x: 0, y: 0 }, time: performance.now(),
+      };
       prop.element.setPointerCapture(e.pointerId);
       prop.element.dataset.grabbed = "";
       wake();
@@ -610,8 +630,21 @@ export function createPhysicsSimulation(
     }
     if (drag?.id !== e.pointerId) return;
     const anchor = pointerPos(e), { radius } = drag.prop;
-    drag.joint.pointA = { x: clamp(anchor.x, sideGap + radius, width - sideGap - radius), y: clamp(anchor.y, radius, floor - radius) };
+    const next = {
+      x: clamp(anchor.x + drag.grip.x, sideGap + radius, width - sideGap - radius),
+      y: clamp(anchor.y + drag.grip.y, radius, floor - radius),
+    };
+    const now = performance.now(), dt = Math.max(8, now - drag.time);
+    drag.velocity = {
+      x: drag.velocity.x * 0.5 + ((next.x - drag.at.x) / dt) * STEP * 0.5,
+      y: drag.velocity.y * 0.5 + ((next.y - drag.at.y) / dt) * STEP * 0.5,
+    };
+    drag.at = next;
+    drag.time = now;
     Sleeping.set(drag.prop.body, false);
+    pin();
+    // Draw now rather than on the next frame.
+    syncTransform(drag.prop);
     wake();
   };
 

@@ -7,7 +7,8 @@ import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import PillActions from "./pill-actions";
 
 const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
-const SHAPES = ["circle", "squircle", "square"] as const;
+// Sharp squares look heavy next to the round shapes, so the homepage leaves them to the library.
+const SHAPES = ["circle", "squircle"] as const;
 const shapeAt = (i: number) => SHAPES[i % SHAPES.length];
 const POOL: PhysicsPiece[] = SAMPLE_NAMES.map((name, i) => ({ id: name, name, shape: shapeAt(i) }));
 const PIECES = POOL.slice(0, 20);
@@ -69,7 +70,9 @@ export default function Hero() {
                 setIndex((i) => i + 1);
               }}
             >
-              <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
+              <span className="headline-crop">
+                <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
+              </span>
               <span className="headline-tag">{name} <em>Click to toss</em></span>
             </button>{" "}
             <span className="blur-in" style={{ animationDelay: "0.35s" }}>real face.</span>

@@ -176,8 +176,14 @@ export function SmoothCursor({
         Math.pow(velocity.current.x, 2) + Math.pow(velocity.current.y, 2)
       )
 
-      cursorX.set(currentPos.x)
-      cursorY.set(currentPos.y)
+      // While a button is held the cursor is stuck to the pointer, so dragging has no lag.
+      if (e.buttons) {
+        cursorX.jump(currentPos.x)
+        cursorY.jump(currentPos.y)
+      } else {
+        cursorX.set(currentPos.x)
+        cursorY.set(currentPos.y)
+      }
 
       if (speed > 0.1) {
         const currentAngle =
@@ -204,15 +210,22 @@ export function SmoothCursor({
     }
 
     let rafId = 0
+    let latest: PointerEvent
     const throttledPointerMove = (e: PointerEvent) => {
       if (!isTrackablePointer(e.pointerType)) {
         return
       }
 
+      // Keep the newest event: drawing the first one of a frame leaves the cursor behind.
+      latest = e
+      if (e.buttons) {
+        smoothPointerMove(e)
+        return
+      }
       if (rafId) return
 
       rafId = requestAnimationFrame(() => {
-        smoothPointerMove(e)
+        smoothPointerMove(latest)
         rafId = 0
       })
     }
@@ -240,10 +253,11 @@ export function SmoothCursor({
     <motion.div
       style={{
         position: "fixed",
-        left: cursorX,
-        top: cursorY,
-        translateX: "-50%",
-        translateY: "-50%",
+        left: 0,
+        top: 0,
+        x: cursorX,
+        y: cursorY,
+        translate: "-50% -50%",
         rotate: rotation,
         scale: scale,
         zIndex: 100,
