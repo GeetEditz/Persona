@@ -1,4 +1,4 @@
-import catalog from "@persona/avatars/catalog";
+import catalog from "persona-avatars/catalog";
 
 export const dynamic = "force-static";
 

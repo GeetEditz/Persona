@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar, EXECUTIVE_PACK, resolveAvatar, type AvatarShape } from "@persona/avatars";
-import catalog from "@persona/avatars/catalog";
+import { Avatar, EXECUTIVE_PACK, resolveAvatar, type AvatarShape } from "persona-avatars";
+import catalog from "persona-avatars/catalog";
 import { FitTitle } from "@/components/fit-title";
 import { PACKAGE_NAME, SAMPLE_NAMES } from "@/lib/site";
 import CodeBlock from "./code-block";

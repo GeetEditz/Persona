@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PersonaMark } from "@persona/avatars/mark";
+import { PersonaMark } from "persona-avatars/mark";
 
 export const metadata: Metadata = { title: "Page not found" };
 

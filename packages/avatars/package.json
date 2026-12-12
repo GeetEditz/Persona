@@ -1,5 +1,5 @@
 {
-  "name": "@persona/avatars",
+  "name": "persona-avatars",
   "version": "0.1.0",
   "description": "Professional animated, deterministic SVG avatars for React and the web.",
   "license": "MIT",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Avatar, EXECUTIVE_PACK } from "@persona/avatars";
-import catalog from "@persona/avatars/catalog";
+import { Avatar, EXECUTIVE_PACK } from "persona-avatars";
+import catalog from "persona-avatars/catalog";
 import CodeBlock from "@/components/site/code-block";
 import { DocsTitle } from "@/components/site/docs-demos";
 import { PACKAGE_NAME } from "@/lib/site";

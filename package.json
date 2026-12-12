@@ -16,13 +16,13 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "pretest": "node scripts/prepare-art.mjs",
-    "test": "npm --workspace=@persona/avatars test",
+    "test": "npm --workspace=persona-avatars test",
     "screenshots": "node scripts/prepare-art.mjs && node scripts/screenshots.mjs",
     "readme-art": "node scripts/prepare-art.mjs && node scripts/readme-art.mjs",
     "brand-assets": "node scripts/prepare-art.mjs && node scripts/brand-assets.mjs"
   },
   "dependencies": {
-    "@persona/avatars": "0.1.0",
+    "persona-avatars": "0.1.0",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4.3.5",
     "clsx": "^2.1.1",

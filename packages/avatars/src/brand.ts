@@ -4,5 +4,5 @@ export const BRAND = {
   /** Used for data attributes (data-pa-*), keyframe names and clip ids. */
   prefix: "pa",
   elementTag: "persona-avatar",
-  packageName: "@persona/avatars",
+  packageName: "persona-avatars",
 } as const;

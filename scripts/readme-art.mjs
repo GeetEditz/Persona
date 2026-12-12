@@ -1,8 +1,8 @@
 // Animated artwork for the README, drawn by the library itself. Run: npm run readme-art
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { PALETTES, buildAvatarStylesheet, renderAvatarSvg } from "@persona/avatars/core";
-import catalog from "@persona/avatars/catalog" with { type: "json" };
+import { PALETTES, buildAvatarStylesheet, renderAvatarSvg } from "persona-avatars/core";
+import catalog from "persona-avatars/catalog" with { type: "json" };
 
 const out = new URL("../docs/readme/", import.meta.url);
 await mkdir(out, { recursive: true });

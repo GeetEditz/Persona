@@ -1,4 +1,4 @@
-import { PersonaMark } from "@persona/avatars/mark";
+import { PersonaMark } from "persona-avatars/mark";
 import { REPO_URL, SITE_NAME, X_URL } from "@/lib/site";
 
 export default function SiteFooter() {

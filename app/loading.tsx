@@ -1,4 +1,4 @@
-import { PersonaMark } from "@persona/avatars/mark";
+import { PersonaMark } from "persona-avatars/mark";
 
 export default function Loading() {
   return (

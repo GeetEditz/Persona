@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { PALETTES, type AvatarShape, type PaletteName } from "@persona/avatars";
+import { PALETTES, type AvatarShape, type PaletteName } from "persona-avatars";
 
 export const SHAPES: AvatarShape[] = ["auto", "circle", "squircle", "square"];
 export type Palette = PaletteName | "default";

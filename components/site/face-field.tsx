@@ -3,7 +3,7 @@
 // Faces that fall, pile up, and can be thrown. Press or drag on empty space to drop more.
 import { useEffect, useRef, type RefObject } from "react";
 import type { LaunchFace, PhysicsPiece } from "@/lib/physics-simulation";
-import "@persona/avatars/styles.css";
+import "persona-avatars/styles.css";
 import "./face-field.css";
 
 export type { LaunchFace, PhysicsPiece };

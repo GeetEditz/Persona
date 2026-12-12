@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Avatar, PALETTES, type PaletteName } from "@persona/avatars";
+import { Avatar, PALETTES, type PaletteName } from "persona-avatars";
 import CodeBlock from "@/components/site/code-block";
 import SiteFooter from "@/components/site/footer";
 import { DocsRail, DocsTitle, MarkDemo, Note, StateDemo } from "@/components/site/docs-demos";

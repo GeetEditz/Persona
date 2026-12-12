@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
-import catalog from "@persona/avatars/catalog";
-import { renderAvatarSvg } from "@persona/avatars/core";
+import catalog from "persona-avatars/catalog";
+import { renderAvatarSvg } from "persona-avatars/core";
 import { parseColors, parseShape } from "@/lib/avatar-api";
 import { createZip } from "@/lib/zip";
 

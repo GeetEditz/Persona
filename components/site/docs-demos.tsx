@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar, type AvatarState } from "@persona/avatars";
+import { Avatar, type AvatarState } from "persona-avatars";
 import { ChapterRail } from "@/components/chapter-rail";
 import { FitTitle } from "@/components/fit-title";
 import { HangingFootnote } from "@/components/hanging-footnote";
-import type { MarkState } from "@persona/avatars/mark";
+import type { MarkState } from "persona-avatars/mark";
 import BrandMark from "./brand-mark";
 
 const STATES: AvatarState[] = ["idle", "talking", "thinking", "listening", "happy"];

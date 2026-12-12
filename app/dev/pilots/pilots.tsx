@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Avatar, type AvatarMotion, type AvatarShape, type AvatarState } from "@persona/avatars";
-import catalog from "@persona/avatars/catalog";
+import { Avatar, type AvatarMotion, type AvatarShape, type AvatarState } from "persona-avatars";
+import catalog from "persona-avatars/catalog";
 import MarkPilot from "./mark-pilot";
 import styles from "./pilots.module.css";
 

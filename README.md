@@ -34,11 +34,11 @@ Give it a name, an email or a user ID and you get a portrait that is always the 
 ## Quick start
 
 ```bash
-npm i @persona/avatars   # once published
+npm i persona-avatars   # once published
 ```
 
 ```tsx
-import Avatar from "@persona/avatars";
+import Avatar from "persona-avatars";
 
 export function UserAvatar() {
   return <Avatar name="Maria Mitchell" size={56} interactive />;
@@ -54,7 +54,7 @@ Pin one of the built-in portraits:
 Without React:
 
 ```ts
-import { renderAvatarSvg } from "@persona/avatars/core";
+import { renderAvatarSvg } from "persona-avatars/core";
 
 const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 ```
@@ -62,8 +62,8 @@ const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 Strict Content Security Policy:
 
 ```tsx
-import { PersonaProvider } from "@persona/avatars";
-import "@persona/avatars/styles.css";
+import { PersonaProvider } from "persona-avatars";
+import "persona-avatars/styles.css";
 
 <PersonaProvider embedStyles={false}>{children}</PersonaProvider>;
 ```
@@ -91,13 +91,13 @@ The logo is built on the same rig: it blinks, follows the pointer, winks when cl
 <p align="center"><img src="public/brand/persona-mark.gif" width="180" alt="The Persona logo blinking, glancing and smiling" /></p>
 
 ```tsx
-import { PersonaMark } from "@persona/avatars/mark";
+import { PersonaMark } from "persona-avatars/mark";
 
 <PersonaMark size={28} interactive />
 <PersonaMark size={48} state="loading" />
 ```
 
-Without React, `import "@persona/avatars/web"` and use `<persona-mark size="64" interactive></persona-mark>`.
+Without React, `import "persona-avatars/web"` and use `<persona-mark size="64" interactive></persona-mark>`.
 
 ## Props
 

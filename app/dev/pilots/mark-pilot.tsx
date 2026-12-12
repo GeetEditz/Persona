@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MARK_STATES, PersonaMark, type MarkState, type MarkTheme } from "@persona/avatars/mark";
-import type { AvatarMotion } from "@persona/avatars";
+import { MARK_STATES, PersonaMark, type MarkState, type MarkTheme } from "persona-avatars/mark";
+import type { AvatarMotion } from "persona-avatars";
 import styles from "./pilots.module.css";
 
 const MOTIONS: AvatarMotion[] = ["auto", "always", "hover", "off"];

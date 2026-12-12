@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Avatar } from "@persona/avatars";
+import { Avatar } from "persona-avatars";
 import { SAMPLE_NAMES } from "@/lib/site";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import PillActions from "./pill-actions";

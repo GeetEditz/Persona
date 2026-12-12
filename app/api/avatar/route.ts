@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { Resvg } from "@resvg/resvg-js";
-import { renderAvatarSvg, resolveAvatar } from "@persona/avatars/core";
+import { renderAvatarSvg, resolveAvatar } from "persona-avatars/core";
 import { parseColors, parseMotion, parseShape, parseSize, parseState } from "@/lib/avatar-api";
 
 export const runtime = "nodejs";

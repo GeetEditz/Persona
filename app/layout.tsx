@@ -5,7 +5,7 @@ import SiteNav from "@/components/site/site-nav";
 import Toaster from "@/components/site/toaster";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import ThemeProvider from "@/components/site/theme-provider";
-import "@persona/avatars/styles.css";
+import "persona-avatars/styles.css";
 import "./tailwind.css";
 import "./globals.css";
 

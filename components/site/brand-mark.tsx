@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { PersonaMark, type PersonaMarkProps } from "@persona/avatars/mark";
+import { PersonaMark, type PersonaMarkProps } from "persona-avatars/mark";
 
 const subscribe = () => () => {};
 

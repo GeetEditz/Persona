@@ -65,7 +65,7 @@ decorations. `NOTICE` will credit Winkfold and carry its copyright line and MIT 
 ```
 
 `rename.mjs` exists because `package.json` names and import paths cannot read a constant.
-`@persona` must be an npm scope you own before publishing.
+The package is published unscoped as `persona-avatars`; npm refused the `persona` organisation name.
 
 ## 3. Library API
 

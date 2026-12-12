@@ -1,4 +1,4 @@
-import { PALETTES, type AvatarMotion, type AvatarShape, type AvatarState, type PaletteName } from "@persona/avatars/core";
+import { PALETTES, type AvatarMotion, type AvatarShape, type AvatarState, type PaletteName } from "persona-avatars/core";
 
 const oneOf = <T extends string>(value: string | null, options: readonly T[]): T | undefined => {
   const n = value?.trim().toLowerCase();

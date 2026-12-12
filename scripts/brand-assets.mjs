@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { MARK_COLORS, renderMarkSvg } from "@persona/avatars/mark";
+import { MARK_COLORS, renderMarkSvg } from "persona-avatars/mark";
 import { BLINK_MS } from "../packages/avatars/dist/engine/timeline.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));

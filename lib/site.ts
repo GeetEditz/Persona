@@ -1,4 +1,4 @@
-import { BRAND } from "@persona/avatars/core";
+import { BRAND } from "persona-avatars/core";
 
 export const SITE_NAME = BRAND.name;
 export const PACKAGE_NAME = BRAND.packageName;

@@ -5,8 +5,8 @@
  * Changes: pieces are inline Persona SVGs that follow the pointer, a plain click drops a face,
  * and a held face is pinned to the pointer instead of hanging from a spring.
  */
-import { renderAvatarSvg } from "@persona/avatars/core";
-import { trackPointer } from "@persona/avatars";
+import { renderAvatarSvg } from "persona-avatars/core";
+import { trackPointer } from "persona-avatars";
 
 import type MatterNS from "matter-js";
 

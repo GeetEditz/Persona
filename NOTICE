@@ -1,4 +1,4 @@
-Persona (@persona/avatars)
+Persona (persona-avatars)
 
 The architecture, API shape, build pipeline and site structure follow Winkfold
 (https://github.com/AdityaKodez/winkfold) by Aditya (adityakodez), used under

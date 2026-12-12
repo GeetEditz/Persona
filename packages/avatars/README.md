@@ -3,11 +3,11 @@
 Professional animated SVG portraits, made from a name or an ID. No runtime dependencies; React 18+ is optional.
 
 ```bash
-npm i @persona/avatars
+npm i persona-avatars
 ```
 
 ```tsx
-import Avatar from "@persona/avatars";
+import Avatar from "persona-avatars";
 
 <Avatar name="Maria Mitchell" size={56} interactive />;
 ```
@@ -15,7 +15,7 @@ import Avatar from "@persona/avatars";
 Without React:
 
 ```ts
-import { renderAvatarSvg } from "@persona/avatars/core";
+import { renderAvatarSvg } from "persona-avatars/core";
 
 const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 ```
