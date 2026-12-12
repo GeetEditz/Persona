@@ -23,7 +23,7 @@ const sheet = (name, width, height, body) =>
 // Banner: mark, name and a line-up in mixed shapes, on black.
 const logo = (await readFile(new URL("../app/icon.svg", import.meta.url), "utf8")).replace(/width="64" height="64"/, 'x="552" y="34" width="96" height="96"');
 const lineUp = ["aarav", "mei", "amara", "harpreet", "fatima", "kwame", "elena", "kenji", "ananya", "george"];
-await sheet("banner.svg", 1200, 420,
+await sheet("header.svg", 1200, 420,
   `<rect width="1200" height="420" rx="24" fill="#000"/>${logo}` +
   text(600, 196, "Persona", 62, "#f2f2f0", 800) +
   text(600, 232, "Professional animated SVG portraits, made from a name or an ID", 19, "#9b9ea6") +

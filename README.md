@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/banner.svg" width="100%" alt="Persona: professional animated SVG portraits, made from a name or an ID" />
+  <img src="docs/readme/header.svg" width="100%" alt="Persona: professional animated SVG portraits, made from a name or an ID" />
 </p>
 
 <p align="center">
