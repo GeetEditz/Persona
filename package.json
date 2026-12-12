@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "video"
   ],
   "scripts": {
     "predev": "node scripts/prepare-art.mjs",
@@ -19,7 +20,8 @@
     "test": "npm --workspace=persona-avatars test",
     "screenshots": "node scripts/prepare-art.mjs && node scripts/screenshots.mjs",
     "readme-art": "node scripts/prepare-art.mjs && node scripts/readme-art.mjs",
-    "brand-assets": "node scripts/prepare-art.mjs && node scripts/brand-assets.mjs"
+    "brand-assets": "node scripts/prepare-art.mjs && node scripts/brand-assets.mjs",
+    "video:render": "node scripts/prepare-art.mjs && npm run render --workspace=persona-film"
   },
   "dependencies": {
     "persona-avatars": "0.1.0",

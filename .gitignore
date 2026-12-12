@@ -8,3 +8,6 @@ public/art/
 public/downloads/
 .env*
 !.env.example
+
+# rendered film
+/out/
