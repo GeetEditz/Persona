@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Avatar } from "persona-avatars";
 import { SAMPLE_NAMES } from "@/lib/site";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
+import Mascot from "./mascot";
 import PillActions from "./pill-actions";
 
 const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
@@ -89,6 +90,7 @@ export default function Hero() {
             <div ref={actions}>
               <PillActions />
             </div>
+            <Mascot />
           </div>
         </div>
       </div>

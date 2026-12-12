@@ -35,23 +35,25 @@
   65% { transform: scale(1.05, 0.96); }
 }
 @keyframes spawn-pop {
-  0% { opacity: 0; transform: scale(0.84); filter: blur(3px); }
-  65% { opacity: 1; transform: scale(1.03); filter: blur(0); }
-  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: scale(0.84); }
+  65% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
 }
 @keyframes spawn-exit {
   0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
   100% { opacity: 0; transform: scale(0.86) translateY(-8%); filter: blur(4px); }
 }
 @media (prefers-reduced-motion: no-preference) { .physics-field:not([data-ready]) .field-piece { visibility: hidden; } }
-.piece-art > svg {
-  display: block; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(var(--piece-shadow, 0 4px 4px rgb(0 0 0 / 0.38)));
-  transition: filter 160ms var(--ease);
-}
+/* A box shadow, not a drop-shadow filter: a filter is recomputed every time the portrait inside repaints. */
+.piece-art { border-radius: 50%; box-shadow: var(--piece-shadow, 0 4px 6px rgb(0 0 0 / 0.38)); }
+.piece-art:has(> [data-pa-shape="squircle"]) { border-radius: 24%; }
+.piece-art:has(> [data-pa-shape="square"]) { border-radius: 0; }
+.piece-art > svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.physics-field[data-busy] .piece-art svg * { animation-play-state: paused !important; }
 @media (hover: hover) and (pointer: fine) { .field-piece:not([data-grabbed]):not([data-exiting]):hover .piece-art { transform: scale(1.04); } }
 .field-piece[data-grabbed] { cursor: grabbing; z-index: 4; }
 .field-piece[data-grabbed] .piece-art { transform: scale(1.06); }
-.field-piece[data-grabbed] .piece-art > svg { filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.52)); }
+.field-piece[data-grabbed] .piece-art { box-shadow: 0 10px 18px rgb(0 0 0 / 0.52); }
 .field-piece:focus-visible { z-index: 3; }
 .slot-1, .slot-7, .slot-12, .slot-18 { --size-variation: 1.1; }
 .slot-3, .slot-8, .slot-11, .slot-16 { --size-variation: 0.88; }
@@ -99,7 +101,7 @@
 }
 @keyframes spawn-exit-reduced { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .field-piece .piece-art, .piece-art > svg { transition: none; }
+  .field-piece .piece-art { transition: none; }
   .field-piece:hover .piece-art, .field-piece[data-grabbed] .piece-art { transform: none; }
   .field-piece.is-spawned:not(.is-inline-launch) .piece-art { animation: none; }
   .field-piece.is-spawned[data-exiting] .piece-art { animation: spawn-exit-reduced 160ms var(--ease) forwards; }

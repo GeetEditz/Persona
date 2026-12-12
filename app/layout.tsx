@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, Manrope } from "next/font/google";
-import Cursor from "@/components/site/cursor";
 import SiteNav from "@/components/site/site-nav";
 import Toaster from "@/components/site/toaster";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteNav />
             {children}
           </Toaster>
-          <Cursor />
         </ThemeProvider>
       </body>
     </html>

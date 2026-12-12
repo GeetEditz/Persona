@@ -1,0 +1,11 @@
+/* A zero size anchor at the mascot's hips; the drawing spills out of it. */
+.mascot { position: absolute; top: 0; left: 0; z-index: 2; width: 0; height: 0; visibility: hidden; pointer-events: none; --mascot: #8162F8; --mascot-ink: #0B0910; }
+.mascot[data-ready] { visibility: visible; }
+:root[data-theme="light"] .mascot { --mascot: #6F4FF0; }
+.mascot > svg { display: block; overflow: visible; }
+.mascot > svg g { pointer-events: auto; cursor: pointer; }
+.mascot-limb { fill: none; stroke: var(--mascot); stroke-width: 6.5; stroke-linecap: round; }
+.mascot-white { fill: #FFFFFF; stroke: var(--mascot-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.mascot-sole, .mascot-cuff { fill: #CFC4FF; stroke: var(--mascot-ink); stroke-width: 1.7; stroke-linejoin: round; }
+.mascot-seam { fill: none; stroke: var(--mascot-ink); stroke-width: 1.2; stroke-linecap: round; }
+.mascot-ink { fill: none; stroke: #0B0910; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }

@@ -18,8 +18,9 @@
 .blur-in { display: inline-block; animation: blur-in 700ms var(--ease) backwards; animation-delay: 0.1s; }
 .hero-sub.blur-in { display: block; }
 @keyframes blur-in { from { opacity: 0; transform: translateY(10px); filter: blur(8px); } }
-.actions-wrap { margin-top: 24px; }
-.actions-dip { transition: transform 140ms cubic-bezier(0.22, 1.24, 0.36, 1); }
+/* Room above the buttons for the mascot to stand. */
+.actions-wrap { margin-top: 48px; }
+.actions-dip { position: relative; transition: transform 140ms cubic-bezier(0.22, 1.24, 0.36, 1); }
 .hero-sub { margin: 15px 0 0; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); }
 .rotator { display: inline-block; min-width: 9.5em; color: var(--ink); text-align: left; }
 .rotator > span { display: inline-block; animation: rotate-in 420ms var(--ease) both; }

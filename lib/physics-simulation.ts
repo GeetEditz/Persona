@@ -32,6 +32,8 @@ type Prop = {
   spawned?: boolean;
   mobileFill?: boolean;
   exiting?: boolean;
+  /** While a tossed face is still flipping, it is left to spin. */
+  freeUntil?: number;
   fadeTimer?: number;
   removeTimer?: number;
 };
@@ -64,7 +66,13 @@ export function mountPortrait(host: HTMLElement, { name, shape }: PhysicsPiece):
   const svg = host.querySelector("svg") as SVGSVGElement;
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("data-pa-interactive", "");
-  return trackPointer(svg);
+  return follow(host);
+}
+
+/** Let the portrait inside an element follow the pointer. Returns the way to stop. */
+function follow(host: HTMLElement): () => void {
+  const svg = host.querySelector("svg");
+  return svg ? trackPointer(svg) : () => {};
 }
 
 export interface PhysicsSimulationOptions {
@@ -184,7 +192,7 @@ export function createPhysicsSimulation(
   const righten = () => {
     for (let i = 0; i < props.length; i++) {
       const { body } = props[i];
-      if (body.isSleeping || drag?.prop.body === body) continue;
+      if (body.isSleeping || drag?.prop.body === body || performance.now() < (props[i].freeUntil ?? 0)) continue;
       const lean = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
       Body.setAngularVelocity(body, body.angularVelocity * 0.9 - lean * 0.012);
     }
@@ -197,6 +205,30 @@ export function createPhysicsSimulation(
     Body.setPosition(body, drag.at);
     Body.setVelocity(body, { x: 0, y: 0 });
     Body.setAngularVelocity(body, 0);
+  };
+
+  // Repainting dozens of living portraits every frame is what makes dragging stutter. While anything
+  // moves they hold still (no eye tracking, CSS loops paused), and they come back once the pile settles.
+  let busy = false;
+  let calmTimer: number | undefined;
+  const hush = () => {
+    window.clearTimeout(calmTimer);
+    calmTimer = undefined;
+    if (busy) return;
+    busy = true;
+    stage.dataset.busy = "";
+    for (const prop of props) prop.untrack?.();
+    for (const stop of baseUntrack) stop();
+  };
+  const calm = () => {
+    if (!busy || calmTimer !== undefined) return;
+    calmTimer = window.setTimeout(() => {
+      calmTimer = undefined;
+      busy = false;
+      delete stage.dataset.busy;
+      baseArts.forEach((art, i) => (baseUntrack[i] = follow(art)));
+      for (const prop of props) if (!baseElements.includes(prop.element)) prop.untrack = follow(prop.art);
+    }, 250);
   };
 
   const tick = (now: number) => {
@@ -215,10 +247,12 @@ export function createPhysicsSimulation(
     pin();
     const anyAwake = substeps > 0 ? draw(false) : hasAwakeBodies();
     if ((drag || anyAwake) && !document.hidden && isInView) frame = requestAnimationFrame(tick);
+    else if (!brush) calm();
   };
 
   const wake = () => {
     if (frame || document.hidden || !isInView || (!drag && !hasAwakeBodies())) return;
+    hush();
     last = performance.now();
     remainder = 0;
     frame = requestAnimationFrame(tick);
@@ -325,7 +359,9 @@ export function createPhysicsSimulation(
     const art = document.createElement("span");
     art.className = "piece-art";
     button.append(art);
-    return { button, art, untrack: mountPortrait(art, piece) };
+    const untrack = mountPortrait(art, piece);
+    if (busy) untrack();
+    return { button, art, untrack };
   };
 
   const spawnPiece = (piece: PhysicsPiece, size: number, pos: MatterNS.Vector, angle: number, vel: MatterNS.Vector, spin: number, fromInline = false) => {
@@ -354,6 +390,7 @@ export function createPhysicsSimulation(
     const prop = registerProp({ piece, element, art, untrack, body, offsetX: radius, offsetY: radius, radius, offscreen: false, moving: true, spawned: true });
     props.push(prop);
     Composite.add(engine.world, body);
+    if (fromInline) prop.freeUntil = performance.now() + 620;
     scheduleExit(prop, fromInline ? 16000 : undefined);
     syncTransform(prop, true);
     wake();
@@ -376,8 +413,8 @@ export function createPhysicsSimulation(
     const boost = dir * (width / 2 - x) > 0 ? Math.min(1.6, Math.abs(width / 2 - x) * 0.014) : 0;
     spawnPiece(
       piece, size, { x, y }, Math.atan2(matrix.b, matrix.a),
-      { x: dir * (4.1 + boost + (Math.random() - 0.5) * 0.45), y: -4.35 - (boost > 0 ? 0.35 : 0) + (Math.random() - 0.5) * 0.35 },
-      dir * 0.067, true
+      { x: dir * (4.6 + boost + (Math.random() - 0.5) * 0.45), y: -10.5 + (Math.random() - 0.5) * 0.6 },
+      dir * 0.23, true
     );
   };
 
@@ -722,7 +759,7 @@ export function createPhysicsSimulation(
 
   return () => {
     if (launchRef?.current === launchFace) launchRef.current = null;
-    window.clearTimeout(entranceTimer); window.clearTimeout(colliderSettleTimer); window.clearTimeout(resizeDebounceTimer);
+    window.clearTimeout(calmTimer); window.clearTimeout(entranceTimer); window.clearTimeout(colliderSettleTimer); window.clearTimeout(resizeDebounceTimer);
     Events.off(engine, "collisionStart", handleCollision);
     Events.off(engine, "collisionActive", handleActiveCollision);
     intersection?.disconnect(); resize.disconnect();
@@ -736,5 +773,6 @@ export function createPhysicsSimulation(
     baseUntrack.forEach((stop) => stop());
     cancelAnimationFrame(frame); Composite.clear(engine.world, false); Engine.clear(engine);
     delete stage.dataset.ready;
+    delete stage.dataset.busy;
   };
 }

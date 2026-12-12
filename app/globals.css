@@ -89,9 +89,6 @@ svg[aria-hidden="true"]:focus { outline: none; }
 .status-page { display: grid; place-content: center; justify-items: center; gap: 16px; min-height: 80svh; padding: 24px; text-align: center; }
 .status-page h1 { margin: 8px 0 0; font: 750 clamp(24px, 4vw, 36px)/1.15 var(--font-display); letter-spacing: -0.03em; }
 .footer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: -72px; padding: 0 20px 100px; color: var(--muted); font-size: 13px; }
-/* While the smooth cursor runs, hide the native one; text fields keep their caret pointer. */
-html[data-smooth-cursor], html[data-smooth-cursor] * { cursor: none !important; }
-html[data-smooth-cursor] :is(input:not([type="range"], [type="checkbox"]), textarea) { cursor: text !important; }
 
 .toasts { position: fixed; right: 20px; bottom: 90px; z-index: 60; }
 @media (max-width: 560px) { .nav { grid-template-columns: auto 1fr auto; padding-inline: 12px; } .nav-links { justify-self: end; margin-right: 4px; } .nav-links a { padding: 8px; } .nav-end { gap: 2px; } .toasts { left: 12px; right: 12px; } }

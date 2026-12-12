@@ -31,5 +31,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 The nav's GitHub star button is also adapted from Winkfold.
+The hero mascot's routine (climbing from behind Docs, walking, tripping into the join, sitting down) and
+its timing are adapted from Winkfold's components/bridge-walker.tsx. The character and its drawing are
+Persona's.
 The theme toggle in components/motion is from beUI (https://beui.dev), MIT.
-The cursor in components/ui/smooth-cursor.tsx is from Magic UI (https://magicui.design), MIT, changed to stop it lagging during drags.
