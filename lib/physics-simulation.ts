@@ -9,7 +9,8 @@ import { trackPointer } from "@persona/avatars";
 
 import type MatterNS from "matter-js";
 
-export type PhysicsPiece = { id: string; name: string };
+export type PieceShape = "circle" | "squircle" | "square";
+export type PhysicsPiece = { id: string; name: string; shape: PieceShape };
 export type LaunchFace = (piece: PhysicsPiece, source: HTMLButtonElement) => void;
 
 type Prop = {
@@ -57,8 +58,8 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 let serial = 0;
 
 /** Draw a portrait into an element and let it follow the pointer. */
-export function mountPortrait(host: HTMLElement, name: string): () => void {
-  host.innerHTML = renderAvatarSvg({ name, size: 100, shape: "circle", embedStyles: false, idPrefix: `field${++serial}` });
+export function mountPortrait(host: HTMLElement, { name, shape }: PhysicsPiece): () => void {
+  host.innerHTML = renderAvatarSvg({ name, size: 100, shape, embedStyles: false, idPrefix: `field${++serial}` });
   const svg = host.querySelector("svg") as SVGSVGElement;
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("data-pa-interactive", "");
@@ -88,7 +89,7 @@ export function createPhysicsSimulation(
   const mobileFillSource = extraPool.length ? extraPool : avatarPool;
   const baseElements = Array.from(stage.querySelectorAll<HTMLButtonElement>(".field-piece:not(.is-spawned):not(.is-mobile-fill)"));
   const baseArts = baseElements.map((el) => el.querySelector<HTMLElement>(".piece-art") as HTMLElement);
-  const baseUntrack = baseArts.map((art, i) => mountPortrait(art, pieces[i].name));
+  const baseUntrack = baseArts.map((art, i) => mountPortrait(art, pieces[i]));
   const baseTilts = baseElements.map((el) => ((Number.parseFloat(getComputedStyle(el).getPropertyValue("--tilt")) || 0) * Math.PI) / 180);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const devMem = "deviceMemory" in navigator ? Number((navigator as { deviceMemory?: number }).deviceMemory) : 8;
@@ -125,10 +126,11 @@ export function createPhysicsSimulation(
     return false;
   };
 
-  const createBody = (isBlock: boolean, x: number, y: number, size: number, angle: number, rest: number, fric: number, bScale: number, bIn: number, rIn: number) => {
+  const createBody = (shape: PieceShape, x: number, y: number, size: number, angle: number, rest: number, fric: number, bScale: number, bIn: number, rIn: number) => {
     const opts = { restitution: rest, friction: fric, frictionAir: 0.011, sleepThreshold: 22 };
+    const isBlock = shape !== "circle";
     const body = isBlock
-      ? Bodies.rectangle(x, y, size * bScale, size * bScale, { ...opts, chamfer: { radius: size * 0.14, quality: 3 } })
+      ? Bodies.rectangle(x, y, size * bScale, size * bScale, { ...opts, chamfer: { radius: size * (shape === "squircle" ? 0.24 : 0.05), quality: 3 } })
       : Bodies.circle(x, y, size * 0.45, opts, 12);
     Body.setInertia(body, body.inertia * (isBlock ? bIn : rIn));
     Body.setAngle(body, angle);
@@ -305,7 +307,7 @@ export function createPhysicsSimulation(
     const art = document.createElement("span");
     art.className = "piece-art";
     button.append(art);
-    return { button, art, untrack: mountPortrait(art, piece.name) };
+    return { button, art, untrack: mountPortrait(art, piece) };
   };
 
   const spawnPiece = (piece: PhysicsPiece, size: number, pos: MatterNS.Vector, angle: number, vel: MatterNS.Vector, spin: number, fromInline = false) => {
@@ -326,7 +328,7 @@ export function createPhysicsSimulation(
     element.dataset.moving = "";
     stage.append(element);
 
-    const body = createBody(false, pos.x, pos.y, size, angle, 0.58, 0.42, 0.96, 6.5, 2.6);
+    const body = createBody(piece.shape, pos.x, pos.y, size, angle, 0.58, 0.42, 0.96, 6.5, 2.6);
     Body.setVelocity(body, vel);
     Body.setAngularVelocity(body, spin * 0.85);
 
@@ -498,7 +500,7 @@ export function createPhysicsSimulation(
       const tilt = baseTilts[i] ?? 0;
       const x = isMobile ? clamp(m.left, sideGap + r, width - sideGap - r) : m.left;
       const y = drop ? -size * 0.74 - (offset + (isMobile && i === 10 ? 76 : 0)) : m.top;
-      const body = createBody(false, x, y, size, tilt, 0.55, 0.43, 0.98, 7, 2.65);
+      const body = createBody(piece.shape, x, y, size, tilt, 0.55, 0.43, 0.98, 7, 2.65);
       if (drop) {
         Body.setVelocity(body, { x: drift * Math.min(1, width / 720), y: 1.75 });
         Body.setAngularVelocity(body, spin * 0.63);
@@ -527,7 +529,7 @@ export function createPhysicsSimulation(
         const t = clamp(baseT * (1 - stagger) + stagger * 0.5, 0.02, 0.98);
         const x = clamp(sideGap + size * 0.55 + t * Math.max(0, usableW - size * 1.1), sideGap + r, width - sideGap - r);
         const y = drop ? -size * 0.74 - (fillStart + row * fillRowStep + ((col * 17 + row * 13) % 28)) : floor - r;
-        const body = createBody(false, x, y, size, tilt, 0.55, 0.43, 0.98, 7, 2.65);
+        const body = createBody(piece.shape, x, y, size, tilt, 0.55, 0.43, 0.98, 7, 2.65);
         if (drop) {
           Body.setVelocity(body, { x: ((width / 2 - x) / width) * 0.14, y: 1.75 });
           Body.setAngularVelocity(body, (k % 2 ? -1 : 1) * 0.0041);

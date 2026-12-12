@@ -7,7 +7,9 @@ import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import PillActions from "./pill-actions";
 
 const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
-const POOL: PhysicsPiece[] = SAMPLE_NAMES.map((name) => ({ id: name, name }));
+const SHAPES = ["circle", "squircle", "square"] as const;
+const shapeAt = (i: number) => SHAPES[i % SHAPES.length];
+const POOL: PhysicsPiece[] = SAMPLE_NAMES.map((name, i) => ({ id: name, name, shape: shapeAt(i) }));
 const PIECES = POOL.slice(0, 20);
 const HEADLINE = [...SAMPLE_NAMES.slice(20), ...SAMPLE_NAMES.slice(0, 20)];
 
@@ -19,6 +21,7 @@ export default function Hero() {
   const actions = useRef<HTMLDivElement>(null);
   const dipTimer = useRef<number | undefined>(undefined);
   const name = HEADLINE[index % HEADLINE.length];
+  const shape = shapeAt(index);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -55,17 +58,18 @@ export default function Hero() {
             <button
               type="button"
               className="headline-face"
+              data-shape={shape}
               aria-label={`Toss ${name}'s portrait`}
               onPointerEnter={() => setHeld(true)}
               onPointerLeave={() => setHeld(false)}
               onFocus={() => setHeld(true)}
               onBlur={() => setHeld(false)}
               onClick={(e) => {
-                launch.current?.({ id: name, name }, e.currentTarget);
+                launch.current?.({ id: name, name, shape }, e.currentTarget);
                 setIndex((i) => i + 1);
               }}
             >
-              <Avatar key={name} name={name} size={120} shape="circle" interactive tabIndex={-1} aria-hidden />
+              <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
               <span className="headline-tag">{name} <em>Click to toss</em></span>
             </button>{" "}
             <span className="blur-in" style={{ animationDelay: "0.35s" }}>real face.</span>
