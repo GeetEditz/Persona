@@ -40,7 +40,8 @@
   "scripts": {
     "compile:art": "node scripts/compile-art.mjs",
     "build": "node scripts/compile-art.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build && npm test"
   },
   "files": [
     "dist",

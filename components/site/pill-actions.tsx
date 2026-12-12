@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
+import { STAR_NUDGE_EVENT } from "./github-button";
 
 export default function PillActions() {
   const [hover, setHover] = useState<"docs" | "command" | null>(null);
@@ -20,6 +21,7 @@ export default function PillActions() {
       result = "error";
     }
     setStatus(result);
+    if (result === "copied") dispatchEvent(new Event(STAR_NUDGE_EVENT));
     window.clearTimeout(reset.current);
     reset.current = window.setTimeout(() => setStatus("idle"), 1800);
   };

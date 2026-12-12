@@ -58,14 +58,9 @@ svg[aria-hidden="true"]:focus { outline: none; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
 .nav-links a[aria-current="page"] { background: var(--surface-2); }
 .nav-end { justify-self: end; display: flex; align-items: center; gap: 10px; pointer-events: auto; }
-.gh { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent), 0 4px 10px rgb(0 0 0 / 0.18); color: var(--ink); font: 700 13px var(--font-mono); text-decoration: none; }
-.gh-sep { width: 1px; height: 16px; background: var(--line); }
-.gh svg:last-of-type { color: var(--muted); }
-a.gh:hover svg:last-of-type { color: #ffbe3b; }
-.theme-toggle { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.theme-toggle { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
 .theme-toggle:hover { color: var(--ink); background: var(--surface-2); }
-.theme-toggle .icon-sun, :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-:root[data-theme="light"] .theme-toggle .icon-sun { display: inline; }
+.theme-toggle .theme-icon, .theme-toggle svg { width: 17px; height: 17px; }
 
 /* reading column, shared by library and docs */
 .page { width: min(100%, 700px); margin: 0 auto; padding: clamp(32px, 6vh, 64px) 24px 140px; }
@@ -94,7 +89,7 @@ a.gh:hover svg:last-of-type { color: #ffbe3b; }
 .ghost:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 
 .toasts { position: fixed; right: 20px; bottom: 90px; z-index: 60; }
-@media (max-width: 560px) { .nav { grid-template-columns: auto 1fr auto; padding-inline: 12px; } .nav-links { justify-self: end; margin-right: 4px; } .nav-links a { padding: 8px; } .nav-end { gap: 2px; } .gh { gap: 0; padding: 0 9px; } .gh-sep, .gh svg:last-of-type, .gh b { display: none; } .toasts { left: 12px; right: 12px; } }
+@media (max-width: 560px) { .nav { grid-template-columns: auto 1fr auto; padding-inline: 12px; } .nav-links { justify-self: end; margin-right: 4px; } .nav-links a { padding: 8px; } .nav-end { gap: 2px; } .toasts { left: 12px; right: 12px; } }
 
 /* dev pages */
 :root { --page: var(--paper); --soft: var(--muted); --card: var(--surface-2); }

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { NotificationStack, type Notice } from "@/components/notification-stack";
 import { SITE_NAME } from "@/lib/site";
-import { useTheme } from "@/lib/theme";
+import { useTheme } from "next-themes";
 
 const ToastContext = createContext<(title: string, message: string) => void>(() => {});
 export const useToast = () => useContext(ToastContext);
@@ -11,7 +11,7 @@ export const useToast = () => useContext(ToastContext);
 export default function Toaster({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Notice[]>([]);
   const next = useRef(0);
-  const theme = useTheme();
+  const theme = useTheme().resolvedTheme === "light" ? "light" : "dark";
   const dismiss = useCallback((id: Notice["id"]) => setItems((all) => all.filter((n) => n.id !== id)), []);
   const toast = useCallback((title: string, message: string) => {
     const id = ++next.current;
