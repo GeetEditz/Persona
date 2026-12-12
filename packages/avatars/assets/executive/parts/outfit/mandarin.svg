@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="body">
+  <g transform="translate(0 -3)"><path fill="#27344F" d="M18 166C19 139 29 124 48 118L70 108L80 116L90 108L112 118C131 124 141 139 142 166Z"/><path fill="#1C263B" d="M112 118C131 124 141 139 142 166H119C120 144 113 129 101 113Z"/><path d="M44 131C41 142 40 154 40.500 166M116 131C119 142 120 154 119.500 166" fill="none" stroke="#1C263B" stroke-width="1.1" stroke-linecap="round" /></g>
+</g>
+<g data-layer="collar">
+  <g transform="translate(0 -3)"><path fill="#31405F" d="M69 100C72 108 88 108 91 100L92.500 110C87 116.500 73 116.500 67.500 110Z"/><path d="M80 112.500V116" fill="none" stroke="#1C263B" stroke-width="1.2" stroke-linecap="round" /></g>
+</g>
+<g data-layer="lapel">
+  <g transform="translate(0 -3)"><path d="M80 116V166" fill="none" stroke="#1C263B" stroke-width="1.4" stroke-linecap="round" /><circle cx="80" cy="124" r="1.700" fill="#31405F"/><circle cx="79.600" cy="123.6" r="0.600" fill="#FFFFFF" fill-opacity="0.300"/><circle cx="80" cy="136" r="1.700" fill="#31405F"/><circle cx="79.600" cy="135.6" r="0.600" fill="#FFFFFF" fill-opacity="0.300"/><circle cx="80" cy="148" r="1.700" fill="#31405F"/><circle cx="79.600" cy="147.6" r="0.600" fill="#FFFFFF" fill-opacity="0.300"/><circle cx="80" cy="160" r="1.700" fill="#31405F"/><circle cx="79.600" cy="159.6" r="0.600" fill="#FFFFFF" fill-opacity="0.300"/><path d="M54 140H66" fill="none" stroke="#1C263B" stroke-width="1.2" stroke-linecap="round" /></g>
+</g>
+</svg>

@@ -51,6 +51,7 @@ export function composeAvatar(pack: AvatarPackData, resolved: ResolvedAvatar, { 
     part("hair", recipe.hair, "hair-drape") +
     part("base", "standard", "ears") +
     part("face", recipe.face, "face") +
+    part("mark", recipe.mark, "mark") +
     part("nose", recipe.nose, "nose") +
     part("beard", recipe.beard, "beard") +
     `<g data-part="mouth-rest">${mouth}</g><g data-part="mouth-hover" opacity="0">${smile}</g>` +

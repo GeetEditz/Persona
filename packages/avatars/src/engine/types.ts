@@ -6,7 +6,7 @@ export type AvatarMotion = "auto" | "hover" | "always" | "off";
 export type AvatarShape = "auto" | "circle" | "squircle" | "square";
 export type AvatarState = "idle" | "talking" | "thinking" | "listening" | "happy";
 
-export const PART_SLOTS = ["face", "eyes", "brows", "nose", "mouth", "hair", "beard", "glasses", "earrings", "outfit", "tie"] as const;
+export const PART_SLOTS = ["face", "eyes", "brows", "nose", "mouth", "mark", "hair", "beard", "glasses", "earrings", "outfit", "tie"] as const;
 export const COLOR_SLOTS = ["skin", "hairColor", "iris", "outfitColor", "shirtColor", "tieColor", "metal", "frameColor", "background"] as const;
 
 export type PartSlot = (typeof PART_SLOTS)[number];

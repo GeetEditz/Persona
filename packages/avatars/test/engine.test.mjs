@@ -50,11 +50,12 @@ test("adding one part reassigns only about its share of seeds", (t) => {
       assert.equal(after.recipe.hair, "pixie", "a seed may only move to the new part");
     }
   }
-  // The soft family had 2 hair options; "natural" is limited to some skin tones, so the
-  // expected share is between 1/3 (both open) and 1/2 (only bob open).
+  // One new equal-weight option should take about 1/(total weight + 1); tone-limited hair raises the
+  // share for seeds it is closed to, so allow some room above.
+  const share = 1 / (Object.values(EXECUTIVE_PACK.families.soft.hair).reduce((sum, w) => sum + w, 0) + 1);
   const rate = moved / inFamily;
   t.diagnostic(`reassigned ${(rate * 100).toFixed(1)}% of the family, ${((moved / seeds.length) * 100).toFixed(1)}% of all seeds`);
-  assert.ok(rate > 0.3 && rate < 0.52, `rate ${rate}`);
+  assert.ok(rate > share * 0.85 && rate < share * 1.5, `rate ${rate}, expected about ${share}`);
   assert.equal(otherSlotsChanged, 0);
 });
 

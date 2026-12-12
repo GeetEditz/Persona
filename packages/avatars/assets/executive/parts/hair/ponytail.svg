@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="hair-back">
+  <path fill="#2B2220" d="M94 36C112 36 121 52 117 70C113 84 117 96 124 104C110 110 98 100 99 84C100 70 100 56 90 46Z"/><path d="M103 46C112 58 108 76 107 86C107 92 110 98 115 101" fill="none" stroke="#17100F" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.6" />
+</g>
+<g data-layer="hair-front">
+  <path fill="#2B2220" d="M55.800 66C52.600 46 63 31.500 80 31.500S107.400 46 104.200 66C102.600 56 100.500 50 96.500 46.500C88 42.500 72 42.500 63.500 46.500C59.500 50 57.400 56 55.800 66Z"/><path d="M62 45C68 38 74 35.500 80 35.500M98 45C92 38 86 35.500 80 35.500M70 43.500C73 39 76 37 80 36.500" fill="none" stroke="#17100F" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.6" /><path fill="#FFFFFF" fill-opacity="0.12" d="M66 39C72 33.500 88 33.500 94 39C86 36.500 74 36.500 66 39Z"/>
+</g>
+</svg>

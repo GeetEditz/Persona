@@ -13,7 +13,8 @@
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+html { background: var(--paper); scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 button, input { font: inherit; color: inherit; }

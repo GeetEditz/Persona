@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="glasses">
+  <defs><clipPath id="__uid__-lens"><path d="M62.500 62.500H77.500C77.500 69 74.500 72.500 70 72.500S62.500 69 62.500 62.500Z"/><path d="M82.500 62.500H97.500C97.500 69 94.500 72.500 90 72.500S82.500 69 82.500 62.500Z"/></clipPath></defs>
+  <g fill="#FFFFFF" fill-opacity="0.08" stroke="#3A3A40" stroke-width="1.100"><path d="M62.500 62.500H77.500C77.500 69 74.500 72.500 70 72.500S62.500 69 62.500 62.500Z"/><path d="M82.500 62.500H97.500C97.500 69 94.500 72.500 90 72.500S82.500 69 82.500 62.500Z"/></g>
+  <path d="M62 62.300H78M82 62.300H98" fill="none" stroke="#3A3A40" stroke-width="2.6" stroke-linecap="round" /><path d="M78 63.500Q80 62 82 63.500M62.500 62.500L55.400 62.500M97.500 62.500L104.600 62.500" fill="none" stroke="#3A3A40" stroke-width="1.1" stroke-linecap="round" /><g clip-path="url(#__uid__-lens)"><g data-part="glint" opacity="0"><path fill="#FFFFFF" fill-opacity="0.600" d="M55 76L62 56H66L59 76Z"/><path fill="#FFFFFF" fill-opacity="0.350" d="M62 76L69 56H70.600L63.600 76Z"/></g></g>
+</g>
+</svg>

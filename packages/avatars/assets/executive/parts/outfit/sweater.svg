@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="body">
+  <g transform="translate(0 -3)"><path fill="#27344F" d="M18 166C19 139 29 124 48 118L70 108L80 134L90 108L112 118C131 124 141 139 142 166Z"/><path fill="#1C263B" d="M112 118C131 124 141 139 142 166H119C120 144 113 129 101 113Z"/><path d="M44 131C41 142 40 154 40.500 166M116 131C119 142 120 154 119.500 166" fill="none" stroke="#1C263B" stroke-width="1.1" stroke-linecap="round" /><path fill="#F4F2EE" d="M69 105L80 134L91 105L87 103H73Z"/><path fill="#DAD6CF" d="M87 103L91 105L80 134V124Z"/></g>
+</g>
+<g data-layer="collar">
+  <g transform="translate(0 -3)"><path fill="#F4F2EE" d="M70.600 100.600L80 112.600L73.500 118L66.500 106.500Z"/><path fill="#F4F2EE" d="M89.400 100.600L80 112.600L86.500 118L93.500 106.500Z"/></g>
+</g>
+<g data-layer="lapel">
+  <g transform="translate(0 -3)"><path d="M68.500 107L80 134.500L91.500 107" fill="none" stroke="#31405F" stroke-width="4" stroke-linecap="round" /><path d="M66 108L80 141L94 108" fill="none" stroke="#1C263B" stroke-width="1" stroke-linecap="round" /></g>
+</g>
+</svg>

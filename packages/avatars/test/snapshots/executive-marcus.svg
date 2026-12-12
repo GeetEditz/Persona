@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" aria-hidden="true" data-pa="executive" data-pa-motion="auto" data-pa-state="idle" data-pa-shape="auto" data-pa-phase="1">
+<defs>
+<clipPath id="pa-tuknv-frame">
+<circle cx="80" cy="80" r="80"/>
+</clipPath>
+</defs>
+<g clip-path="url(#pa-tuknv-frame)">
+<rect width="160" height="160" fill="#DEDCD8"/>
+<circle cx="80" cy="80" r="72" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
+<g data-part="lift">
+<g data-part="bust">
+<g data-part="head">
+<g data-part="pose">
+</g>
+</g>
+<g transform="translate(0 -3)">
+<path fill="#56593C" d="M18 166C19 138 28 123.5 47 117.5L69 108L80 113L91 108L113 117.5C132 123.5 141 138 142 166Z"/>
+<path fill="#3F422B" d="M113 117.5C132 123.5 141 138 142 166H118C119.5 143 113 128 101 112.3Z"/>
+<path d="M41 130C37.6 141 36.6 153 37 166" fill="none" stroke="#3F422B" stroke-width="1.1"/>
+<path d="M119 130C122.4 141 123.4 153 123 166" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1.1"/>
+<path fill="#CFDEEC" d="M68.6 108.4L80 152L91.4 108.4L87 104H73Z"/>
+<path fill="#B0C3D8" d="M87 104L91.4 108.4L80 152V140Z"/>
+<path d="M80 118V150" fill="none" stroke="#B0C3D8" stroke-width="0.9"/>
+</g>
+<path fill="#96623F" d="M70 78V103C70 108.5 76 115 80 118C84 115 90 108.5 90 103V78Z"/>
+<path fill="#7A4C30" d="M70 84C72 97 78 101.5 83 100.5C87 99.5 89.5 95 90 89V80H70Z"/>
+<g transform="translate(0 -3)">
+<path fill="#000000" fill-opacity="0.12" d="M70.4 102L80 114.6L73 121L65 108ZM89.6 102L80 114.6L87 121L95 108Z"/>
+<path fill="#CFDEEC" d="M70.6 100.6L80 112.6L73 118.8L65.8 106.4Z"/>
+<path fill="#CFDEEC" d="M89.4 100.6L80 112.6L87 118.8L94.2 106.4Z"/>
+<path fill="#B0C3D8" d="M89.4 100.6L94.2 106.4L87 118.8L86.4 118Z"/>
+</g>
+<g transform="translate(0 -3)">
+<path fill="#7B2D3A" d="M78 117.6H82L86.4 143L80 152L73.6 143Z"/>
+<path fill="#5F222D" d="M80 117.6H82L86.4 143L80 152Z"/>
+<path fill="#7B2D3A" d="M75.8 111.6H84.2L82.4 118.6H77.6Z"/>
+<path fill="#5F222D" d="M80 111.6H84.2L82.4 118.6H80Z"/>
+</g>
+<g transform="translate(0 -3)">
+<path fill="#676A49" d="M69.4 108L62.6 111.4L65.4 122.6L59.6 125.4C64 135 72 147 80 157V150C75.4 137 71.6 122 69.4 108Z"/>
+<path fill="#676A49" d="M90.6 108L97.4 111.4L94.6 122.6L100.4 125.4C96 135 88 147 80 157V150C84.6 137 88.4 122 90.6 108Z"/>
+<path fill="#000000" fill-opacity="0.16" d="M90.6 108L97.4 111.4L94.6 122.6L100.4 125.4C96 135 88 147 80 157V153C86 144 92 133 95.8 126.4L91.6 122.4L93.8 112.6Z"/>
+<circle cx="80" cy="159" r="2.1" fill="#3F422B"/>
+<circle cx="79.5" cy="158.5" r="0.7" fill="#FFFFFF" fill-opacity="0.3"/>
+</g>
+<g data-part="head">
+<g data-part="pose">
+<g transform="translate(1.3 0)">
+<path fill="#96623F" d="M59 63.5C54.5 60 50.5 62.5 51 68C51.5 73.5 54.5 78.5 59.5 77.5Z"/>
+<path fill="#7A4C30" d="M57 66C54.4 64.8 53 66.6 53.6 69.8C54.1 72.6 55.6 74.6 57.6 74.4C56.2 73 55.6 71.2 55.8 69.4C56 68 56.6 66.8 57 66Z"/>
+</g>
+<g transform="translate(-1.3 0)">
+<path fill="#96623F" d="M101 63.5C105.5 60 109.5 62.5 109 68C108.5 73.5 105.5 78.5 100.5 77.5Z"/>
+<path fill="#000000" fill-opacity="0.07" d="M101 63.5C105.5 60 109.5 62.5 109 68C108.5 73.5 105.5 78.5 100.5 77.5Z"/>
+<path fill="#7A4C30" d="M103 66C105.6 64.8 107 66.6 106.4 69.8C105.9 72.6 104.4 74.6 102.4 74.4C103.8 73 104.4 71.2 104.2 69.4C104 68 103.4 66.8 103 66Z"/>
+</g>
+<path fill="#96623F" d="M80 36C95 36 104 46 104 61L103.3 73C102.6 79.5 100 84.5 95 89L89 93.5C86 95.5 74 95.5 71 93.5L65 89C60 84.5 57.4 79.5 56.7 73L56 61C56 46 65 36 80 36Z"/>
+<path fill="#7A4C30" fill-opacity="0.75" d="M93 39.5C100 45 104 52 104 61L103.3 73C102.6 79.5 100 84.5 95 89L89 93.5C87.5 94.5 84 95 81 95L91.5 87C95.5 83.5 97.5 78 98 71C99 60 98 48 93 39.5Z"/>
+<ellipse cx="66.5" cy="75" rx="5" ry="2.8" fill="#8C3F36" fill-opacity="0.16"/>
+<ellipse cx="93.5" cy="75" rx="4.8" ry="2.8" fill="#8C3F36" fill-opacity="0.13"/>
+<path d="M82.4 67C82.8 70.5 84 72.6 84.8 74.6C86 77.4 83.8 78.8 81.2 78.2Q80 79.2 78.6 78.2C76 78.8 74.2 77.2 75.4 74.8" fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="79.6" cy="74.4" rx="2" ry="1.3" fill="#FFFFFF" fill-opacity="0.09"/>
+<path fill="#221C1D" fill-opacity="0.9" d="M56.4 68C57 76 58.6 81.5 61.5 85.5L65 89L71 93.5C74 95.8 86 95.8 89 93.5L95 89L98.5 85.5C101.4 81.5 103 76 103.6 68C102 72.5 100.6 76 98.6 79C96 82.6 92.4 83 90.4 82.4C88.4 79.6 84 79 80 79.6C76 79 71.6 79.6 69.6 82.4C67.6 83 64 82.6 61.4 79C59.4 76 58 72.5 56.4 68Z"/>
+<path fill="#96623F" fill-opacity="0.55" d="M72.8 84.6C75 81.6 85 81.6 87.2 84.6C85 88.8 75 88.8 72.8 84.6Z"/>
+<path fill="#221C1D" fill-opacity="0.9" d="M72.4 83.2C74.8 80.4 78 80.2 80 81.2C82 80.2 85.2 80.4 87.6 83.2C84.6 82.4 82 82.2 80 82.8C78 82.2 75.4 82.4 72.4 83.2Z"/>
+<path fill="#110D0E" fill-opacity="0.4" d="M103.6 68C103 76 101.4 81.5 98.5 85.5L95 89L89 93.5C87 95 84 95.4 81 95.4C89.5 91.5 95.5 85 98.6 79C100.6 76 102 72.5 103.6 68Z"/>
+<g data-part="mouth-rest">
+<g data-mouth="neutral">
+<path fill="#773D39" d="M73 84C75.6 81.8 78.4 81 80 82.2C81.6 81 84.4 81.8 87 84C84 84.8 76 84.8 73 84Z"/>
+<path fill="#773D39" fill-opacity="0.72" d="M74 84.6C76.5 89 83.5 89 86 84.6C82 85.5 78 85.5 74 84.6Z"/>
+</g>
+<g data-mouth="smile" opacity="0">
+<path fill="#773D39" d="M72.2 82.4C75.5 83.4 78 82.4 80 83.2C82 82.4 84.5 83.4 87.8 82.4C84.5 85.6 75.5 85.6 72.2 82.4Z"/>
+<path fill="#773D39" fill-opacity="0.72" d="M75 85C77.5 88.2 82.5 88.2 85 85C81.8 85.9 78.2 85.9 75 85Z"/>
+</g>
+<g data-mouth="talk1" opacity="0">
+<path fill="#773D39" d="M73.8 84C76.5 82 78.5 82 80 82.6C81.5 82 83.5 82 86.2 84C84.5 88 75.5 88 73.8 84Z"/>
+<path fill="#5B2B2E" d="M75.6 84Q80 83.2 84.4 84Q80 86.4 75.6 84Z"/>
+</g>
+<g data-mouth="talk2" opacity="0">
+<path fill="#773D39" d="M73.6 84C76 81.8 78.5 81.8 80 82.4C81.5 81.8 84 81.8 86.4 84C85.5 90.8 74.5 90.8 73.6 84Z"/>
+<path fill="#5B2B2E" d="M75.4 84Q80 83 84.6 84C83.6 88.8 76.4 88.8 75.4 84Z"/>
+<path fill="#FBF8F4" d="M76.4 84Q80 83.2 83.6 84Q80 85.4 76.4 84Z"/>
+</g>
+<g data-mouth="talk3" opacity="0">
+<ellipse cx="80" cy="85.4" rx="4.6" ry="4.2" fill="#773D39"/>
+<ellipse cx="80" cy="85.4" rx="3" ry="2.8" fill="#5B2B2E"/>
+</g>
+</g>
+<g data-part="mouth-hover" opacity="0">
+<path fill="#773D39" d="M72.2 82.4C75.5 83.4 78 82.4 80 83.2C82 82.4 84.5 83.4 87.8 82.4C84.5 85.6 75.5 85.6 72.2 82.4Z"/>
+<path fill="#773D39" fill-opacity="0.72" d="M75 85C77.5 88.2 82.5 88.2 85 85C81.8 85.9 78.2 85.9 75 85Z"/>
+</g>
+<path d="M66 61.6Q70.5 59.3 75 61.4" fill="none" stroke="#7A4C30" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M85 61.4Q89.5 59.3 94 61.6" fill="none" stroke="#7A4C30" stroke-width="0.9" stroke-linecap="round"/>
+<defs>
+<clipPath id="pa-tuknv-eye-l">
+<path d="M65.6 66.3Q70.5 61 75.4 66Q70.5 70 65.6 66.3Z"/>
+</clipPath>
+<clipPath id="pa-tuknv-eye-r">
+<path d="M84.6 66Q89.5 61 94.4 66.3Q89.5 70 84.6 66Z"/>
+</clipPath>
+</defs>
+<g data-part="eyes">
+<path fill="#F6F3F0" d="M65.6 66.3Q70.5 61 75.4 66Q70.5 70 65.6 66.3Z"/>
+<path fill="#F6F3F0" d="M84.6 66Q89.5 61 94.4 66.3Q89.5 70 84.6 66Z"/>
+<g clip-path="url(#pa-tuknv-eye-l)">
+<g data-part="gaze">
+<g data-part="iris">
+<circle cx="70.6" cy="65.6" r="2.7" fill="#3A2318"/>
+<circle cx="70.6" cy="65.6" r="1.25" fill="#241816"/>
+<circle cx="69.7" cy="64.6" r="0.74" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<g clip-path="url(#pa-tuknv-eye-r)">
+<g data-part="gaze">
+<g data-part="iris">
+<circle cx="89.4" cy="65.6" r="2.7" fill="#3A2318"/>
+<circle cx="89.4" cy="65.6" r="1.25" fill="#241816"/>
+<circle cx="88.5" cy="64.6" r="0.74" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<path d="M65.1 66.6Q70.3 60.4 75.6 65.9" fill="none" stroke="#241816" stroke-width="1.28" stroke-linecap="round"/>
+<path d="M84.4 65.9Q89.7 60.4 94.9 66.6" fill="none" stroke="#241816" stroke-width="1.28" stroke-linecap="round"/>
+</g>
+<g data-part="brows">
+<path fill="#1D1718" d="M63.6 59.3C66 56.3 71.5 55.6 76.4 57.1L76.1 58.9C71.6 58.1 67.4 58.3 63.6 59.3Z"/>
+<path fill="#1D1718" d="M96.4 59.3C94 56.3 88.5 55.6 83.6 57.1L83.9 58.9C88.4 58.1 92.6 58.3 96.4 59.3Z"/>
+</g>
+<defs>
+<clipPath id="pa-tuknv-lens">
+<circle cx="70.3" cy="65.8" r="7.4"/>
+<circle cx="89.7" cy="65.8" r="7.4"/>
+</clipPath>
+</defs>
+<g fill="#FFFFFF" fill-opacity="0.08" stroke="#35363C" stroke-width="1.15">
+<circle cx="70.3" cy="65.8" r="7.4"/>
+<circle cx="89.7" cy="65.8" r="7.4"/>
+</g>
+<path d="M77.6 64.4Q80 62.6 82.4 64.4M62.9 65L55.4 63.2M97.1 65L104.6 63.2" fill="none" stroke="#35363C" stroke-width="1.1" stroke-linecap="round"/>
+<g clip-path="url(#pa-tuknv-lens)">
+<g data-part="glint" opacity="0">
+<path fill="#FFFFFF" fill-opacity="0.6" d="M55 76L62 56H66L59 76Z"/>
+<path fill="#FFFFFF" fill-opacity="0.35" d="M62 76L69 56H70.6L63.6 76Z"/>
+</g>
+</g>
+<path fill="#221C1D" fill-opacity="0.5" d="M56.200 66C54.500 54 55.500 45 60.500 40L62.500 47C59.800 52 58.600 58 58.200 66Z"/>
+<path fill="#221C1D" fill-opacity="0.5" d="M103.800 66C105.500 54 104.500 45 99.500 40L97.500 47C100.200 52 101.400 58 101.800 66Z"/>
+<path fill="#221C1D" d="M59.500 47C59 35 68.500 30 80 30S101 35 100.500 47C94 43 87 41.500 80 41.500S66 43 59.500 47Z"/>
+<path fill="#FFFFFF" fill-opacity="0.1" d="M68 35.500C74 32 86 32 93 36C85 35 76 35.500 70 38.500Z"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

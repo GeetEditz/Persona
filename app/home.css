@@ -1,6 +1,5 @@
-.hero { --floor-gap-hero: calc(clamp(22px, 3vw, 40px) + env(safe-area-inset-bottom, 0px)); position: relative; height: 100svh; overflow: hidden; isolation: isolate; }
+.hero { --floor-gap-hero: 0px; position: relative; height: 100svh; overflow: hidden; isolation: isolate; }
 .hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgb(244 241 234 / 0.11) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 10%, transparent 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 10%, transparent 100%); pointer-events: none; }
-.hero-shelf { position: absolute; inset-inline: 0; bottom: var(--floor-gap-hero); height: 1px; background: linear-gradient(90deg, transparent 3%, rgb(244 241 234 / 0.06) 18%, rgb(244 241 234 / 0.14) 50%, rgb(244 241 234 / 0.06) 82%, transparent 97%); pointer-events: none; }
 .hero-copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; padding: clamp(96px, 17vh, 170px) 20px 0; text-align: center; pointer-events: none; }
 .hero-copy :is(a, button) { pointer-events: auto; }
 .headline { display: grid; gap: 6px; margin: 0; font: 800 clamp(38px, 6.4vw, 78px)/1.08 var(--font-display); letter-spacing: -0.045em; }

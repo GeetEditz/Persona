@@ -13,7 +13,7 @@ const tones = JSON.parse(await readFile(path.join(assets, "tones.json"), "utf8")
 // Sentinel colours used in the sources, swapped for tokens at compile time.
 const TOKENS = new Map(Object.entries(tones.sentinels).map(([name, hex]) => [hex.toUpperCase(), name]));
 const FIXED = new Set(tones.fixed.map((c) => c.toUpperCase()));
-const LAYERS = new Set(["hair-back", "body", "neck", "collar", "tie", "lapel", "hair-drape", "ears", "face", "nose", "beard", "mouth", "lids", "eyes", "brows", "glasses", "hair-front", "earrings"]);
+const LAYERS = new Set(["hair-back", "body", "neck", "collar", "tie", "lapel", "hair-drape", "ears", "face", "mark", "nose", "beard", "mouth", "lids", "eyes", "brows", "glasses", "hair-front", "earrings"]);
 const REQUIRED = {
   eyes: ['data-part="eyes"', 'data-part="gaze"', 'data-part="iris"'],
   brows: ['data-part="brows"'],

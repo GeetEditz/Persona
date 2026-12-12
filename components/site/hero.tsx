@@ -47,7 +47,6 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-dots" aria-hidden="true" />
-      <div className="hero-shelf" aria-hidden="true" />
       <div className="hero-copy">
         <h1 className="headline">
           <span className="blur-in">Every name,</span>

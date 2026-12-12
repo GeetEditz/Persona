@@ -60,7 +60,7 @@ const allowed = (candidates: Weights, tones: Readonly<Record<string, readonly st
 
 function composeRecipe(pack: AvatarPackData, seed: string): { recipe: AvatarRecipe; family: string } {
   // A family keeps the parts coherent; every slot then hashes on its own.
-  const family = rendezvous(seed, "family", optionIds(pack.families));
+  const family = rendezvous(seed, "family", optionIds(pack.families, pack.rules.weights.family));
   const pools = pack.families[family];
   const skin = rendezvous(seed, "skin", optionIds(pack.colors.skin));
   const recipe = { skin } as AvatarRecipe;

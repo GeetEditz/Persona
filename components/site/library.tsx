@@ -15,7 +15,7 @@ const SECTIONS = [["try", "Try a name"], ["shapes", "Shapes"], ["executive", "Ex
 const FILTERS = [
   { id: "skin", label: "Skin tone", options: ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"], match: (r: Record<string, string>, v: string) => r.skin === v },
   { id: "accessory", label: "Accessory", options: ["glasses", "earrings", "tie", "beard"], match: (r: Record<string, string>, v: string) => r[v] !== "none" },
-  { id: "outfit", label: "Outfit", options: ["blazer", "turtleneck", "blouse"], match: (r: Record<string, string>, v: string) => r.outfit === v },
+  { id: "outfit", label: "Outfit", options: ["blazer", "turtleneck", "blouse", "sweater", "mandarin"], match: (r: Record<string, string>, v: string) => r.outfit === v },
 ];
 
 function query(params: Record<string, string | undefined>) {
