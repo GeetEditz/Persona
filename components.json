@@ -17,6 +17,7 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@beui": "https://beui.dev/r/{name}.json"
+    "@beui": "https://beui.dev/r/{name}.json",
+    "@magicui": "https://magicui.design/r/{name}"
   }
 }

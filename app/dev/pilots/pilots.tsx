@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Avatar, type AvatarMotion, type AvatarShape, type AvatarState } from "@persona/avatars";
 import catalog from "@persona/avatars/catalog";
+import MarkPilot from "./mark-pilot";
 import styles from "./pilots.module.css";
 
 const STATES: AvatarState[] = ["idle", "talking", "thinking", "listening", "happy"];
@@ -44,6 +45,8 @@ export default function Pilots() {
 
   return (
     <main className="shell">
+      <MarkPilot />
+
       <h1>Pilot avatars</h1>
       <p className={styles.hint}>Move the pointer, hover a face, click it (or Tab to it and press Enter). Blinks, glances, smiles and the glasses glint are on their own timers.</p>
       {reduced && motion === "auto" && <p className={styles.warning}>Your system asks for reduced motion, so “auto” is still. Choose “always” to preview movement.</p>}

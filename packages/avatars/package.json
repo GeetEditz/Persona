@@ -8,7 +8,8 @@
     "node": ">=18.0.0"
   },
   "sideEffects": [
-    "./dist/styles.css"
+    "./dist/styles.css",
+    "./dist/web.js"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -24,6 +25,14 @@
     "./executive": {
       "types": "./dist/executive.d.ts",
       "import": "./dist/executive.js"
+    },
+    "./mark": {
+      "types": "./dist/mark.d.ts",
+      "import": "./dist/mark.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
     },
     "./styles.css": "./dist/styles.css",
     "./catalog": "./catalog.json",

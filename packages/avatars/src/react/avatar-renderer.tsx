@@ -13,6 +13,7 @@ import { trackPointer } from "../engine/tracker.js";
 import type { AvatarPackData } from "../engine/types.js";
 import { useAvatarConfig } from "./config.js";
 import { useHydrated, useSharedStyle } from "./style-registry.js";
+import { usePop } from "./use-pop.js";
 
 export interface AvatarProps
   extends Omit<SVGProps<SVGSVGElement>, "name" | "color" | "children" | "title" | "width" | "height" | "amplitude">,
@@ -41,7 +42,7 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
     const hydrated = useHydrated();
     const reactId = useId();
     const svgRef = useRef<SVGSVGElement | null>(null);
-    const popTimer = useRef<number | undefined>(undefined);
+    const nod = usePop(svgRef);
     const [failedSrc, setFailedSrc] = useState<string | null>(null);
     const showImage = Boolean(src) && failedSrc !== src;
 
@@ -71,19 +72,6 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
       if (!interactive || !el) return;
       return trackPointer(el, motion);
     }, [interactive, motion, showImage]);
-
-    useEffect(() => () => window.clearTimeout(popTimer.current), []);
-
-    const nod = useCallback(() => {
-      const el = svgRef.current;
-      if (!el) return;
-      const flag = `data-${BRAND.prefix}-pop`;
-      window.clearTimeout(popTimer.current);
-      el.removeAttribute(flag);
-      void el.getBoundingClientRect();
-      el.setAttribute(flag, "");
-      popTimer.current = window.setTimeout(() => el.removeAttribute(flag), 650);
-    }, []);
 
     const handleClick = useCallback((event: MouseEvent<SVGSVGElement>) => {
       if (interactive) nod();

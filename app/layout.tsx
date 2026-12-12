@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, Manrope } from "next/font/google";
+import Cursor from "@/components/site/cursor";
 import SiteNav from "@/components/site/site-nav";
 import Toaster from "@/components/site/toaster";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import ThemeProvider from "@/components/site/theme-provider";
+import "@persona/avatars/styles.css";
 import "./tailwind.css";
 import "./globals.css";
 
@@ -14,6 +16,7 @@ const hand = Caveat({ subsets: ["latin"], variable: "--font-hand" });
 export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: professional animated SVG avatars`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
+  twitter: { card: "summary_large_image", creator: "@geetmore__" },
 };
 
 export const viewport: Viewport = { themeColor: "#000000" };
@@ -27,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteNav />
             {children}
           </Toaster>
+          <Cursor />
         </ThemeProvider>
       </body>
     </html>

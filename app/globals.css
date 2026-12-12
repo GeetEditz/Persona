@@ -8,7 +8,6 @@
   --muted: #9b9ea6;
   --line: rgb(242 242 240 / 0.12);
   --ok: #6ee7a8;
-  --glow: #0d1a36;
   --code-bg: #08090b;
   --tk-k: #c792ea; --tk-s: #7fd88f; --tk-t: #82aaff; --tk-a: #f7a86b; --tk-c: #6b7280; --tk-n: #89ddff;
   --goo-left: #f4f1ea; --goo-left-hover: #ffffff; --goo-left-fg: #181719;
@@ -27,7 +26,6 @@
   --muted: #67656b;
   --line: rgb(29 28 31 / 0.12);
   --ok: #1f7a4a;
-  --glow: #dde6fb;
   --code-bg: #ffffff;
   --tk-k: #8a3ebf; --tk-s: #1d7a3c; --tk-t: #2458c5; --tk-a: #a8540f; --tk-c: #767a85; --tk-n: #0f6f86;
   --goo-left: #252324; --goo-left-hover: #121113; --goo-left-fg: #fcfbf9;
@@ -88,6 +86,15 @@ svg[aria-hidden="true"]:focus { outline: none; }
 .ghost { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12.5px; cursor: pointer; text-decoration: none; }
 .ghost:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 
+.status-page { display: grid; place-content: center; justify-items: center; gap: 16px; min-height: 80svh; padding: 24px; text-align: center; }
+.status-page h1 { margin: 8px 0 0; font: 750 clamp(24px, 4vw, 36px)/1.15 var(--font-display); letter-spacing: -0.03em; }
+.footer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: -72px; padding: 0 20px 100px; color: var(--muted); font-size: 13px; }
+/* While the smooth cursor runs, hide the native one; text fields keep their caret pointer. */
+html[data-smooth-cursor], html[data-smooth-cursor] * { cursor: none !important; }
+html[data-smooth-cursor] :is(input:not([type="range"], [type="checkbox"]), textarea) { cursor: text !important; }
+
+.nav-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--muted); }
+.nav-icon:hover { color: var(--ink); background: var(--surface-2); }
 .toasts { position: fixed; right: 20px; bottom: 90px; z-index: 60; }
 @media (max-width: 560px) { .nav { grid-template-columns: auto 1fr auto; padding-inline: 12px; } .nav-links { justify-self: end; margin-right: 4px; } .nav-links a { padding: 8px; } .nav-end { gap: 2px; } .toasts { left: 12px; right: 12px; } }
 

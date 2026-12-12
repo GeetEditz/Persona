@@ -1,5 +1,5 @@
 import { BRAND } from "../brand.js";
-import { BLINK_GAPS, BLINK_MS, BREATHE, GLANCE, GLINT, PHASES, POSES, SMILE, TALK } from "./timeline.js";
+import { BLINK_GAPS, BLINK_MS, BREATHE, GLANCE, GLINT, MARK, PHASES, POSES, SMILE, TALK } from "./timeline.js";
 import type { AvatarMotion, AvatarState } from "./types.js";
 
 const P = BRAND.prefix;
@@ -145,4 +145,70 @@ export function buildAvatarStylesheet({ motions = ["auto", "hover", "always"] }:
     css += transitions(s) + loops(s) + reactions(s);
   }
   return css + keyframes();
+}
+
+/**
+ * What the brand mark does differently. Loaded after buildAvatarStylesheet(), which supplies the blinks,
+ * glances, talking, thinking, pointer following and hover transitions.
+ */
+export function buildMarkStylesheet({ motions = ["auto", "hover", "always"] }: AvatarStylesheetOptions = {}): string {
+  const M = `${ROOT}[data-${P}="mark"]`;
+  const [fx, fy] = MARK.foot;
+  const { loading, confused } = MARK;
+  const inState = (s: string, state: string) => `${s}${attr("state", state)}`;
+
+  let css =
+    `${M}{overflow:visible}` +
+    `${M} ${part("head")},${M} ${part("bust")},${M} ${part("intro")}{transform-origin:${fx}px ${fy}px}` +
+    `${M} ${part("eye-right")},${M} ${part("wake")}{transform-box:fill-box;transform-origin:center}` +
+    `${inState(M, "loading")} ${part("gaze")}{transform:translate(${loading.gaze[0]}px,${loading.gaze[1]}px)}` +
+    `${inState(M, "loading")} ${part("iris")},${inState(M, "confused")} ${part("iris")}{transform:none}` +
+    `${inState(M, "loading")} ${part("brows")}{transform:translateY(${loading.brows}px)}` +
+    `${inState(M, "confused")} ${part("brows")}{transform:translateY(${confused.brows}px)}`;
+
+  const looping = (s: string) =>
+    `${s} ${part("bust")}{animation:${P}-squish ${BREATHE.seconds}s ease-in-out infinite;animation-delay:calc(var(--${P}-phase,0s) * -1)}` +
+    // The mark smiles on hover and once on arrival, not on the portraits' timer.
+    `${inState(s, "idle")}:not(${attr("mouth")}) [data-mouth]{animation:none}` +
+    `${inState(s, "loading")} ${part("eyes")}{animation:${P}-beat ${loading.beatSeconds}s linear infinite}` +
+    `${inState(s, "loading")} ${part("brows")}{animation:${P}-raise ${loading.raiseSeconds}s ease-in-out infinite}` +
+    `${inState(s, "confused")} ${part("gaze")}{animation:${P}-search ${confused.seconds}s ease-in-out infinite}`;
+
+  const reacting = (s: string) =>
+    `${s}:is(:hover,:focus-visible) ${part("lift")}{translate:0 ${MARK.hoverLift}px}` +
+    `${s}:is(:hover,:focus-visible) ${part("brows")}{translate:0 ${MARK.hoverBrows}px}` +
+    `${s}${attr("pop")} ${part("head")}{animation:${P}-bounce .6s cubic-bezier(.3,0,.2,1)}` +
+    `${s}${attr("pop")} ${part("eye-right")}{animation:${P}-wink .45s ease-in-out}` +
+    `${s}${attr("pop")} ${part("mouth-rest")}{opacity:0}${s}${attr("pop")} ${part("mouth-hover")}{opacity:1}`;
+
+  const scoped: string[] = [];
+  if (motions.includes("auto") || motions.includes("hover")) {
+    const loops = [motions.includes("auto") && attr("motion", "auto"), motions.includes("hover") && `${attr("motion", "hover")}:is(:hover,:focus-visible)`].filter(Boolean).join(",");
+    const reacts = [motions.includes("auto") && attr("motion", "auto"), motions.includes("hover") && attr("motion", "hover")].filter(Boolean).join(",");
+    scoped.push(`@media (prefers-reduced-motion:no-preference){${looping(`${M}:is(${loops})`)}${reacting(`${M}:is(${reacts})`)}}`);
+  }
+  if (motions.includes("always")) scoped.push(looping(`${M}${attr("motion", "always")}`) + reacting(`${M}${attr("motion", "always")}`));
+  if (!scoped.length) return css;
+
+  const intro = `${M}${attr("intro")}`;
+  const once = `${MARK.introSeconds}s both`;
+  css +=
+    scoped.join("") +
+    `@media (prefers-reduced-motion:no-preference){` +
+    `${intro} ${part("intro")}{animation:${P}-arrive ${once}}` +
+    `${intro} ${part("wake")}{animation:${P}-wake ${once}}` +
+    `${intro} ${part("mouth-rest")}{animation:${P}-hello-out ${once}}` +
+    `${intro} ${part("mouth-hover")}{animation:${P}-hello-in ${once}}}`;
+
+  return css +
+    `@keyframes ${P}-squish{0%,100%{transform:scaleY(1)}50%{transform:scaleY(${MARK.squish})}}` +
+    `@keyframes ${P}-beat{0%,86%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}` +
+    `@keyframes ${P}-raise{0%,100%{transform:translateY(0)}45%,75%{transform:translateY(${loading.brows}px)}}` +
+    `@keyframes ${P}-search{0%,100%{transform:translate(0,0)}20%,40%{transform:translate(-${confused.gaze}px,0)}65%,85%{transform:translate(${confused.gaze}px,0)}}` +
+    `@keyframes ${P}-wink{0%,100%{transform:scaleY(1)}35%,65%{transform:scaleY(.1)}}` +
+    `@keyframes ${P}-bounce{0%,100%{translate:0 0}30%{translate:0 -2.4px}55%{translate:0 .5px}75%{translate:0 -.6px}}` +
+    `@keyframes ${P}-arrive{0%{transform:scale(.9)}35%{transform:scale(1.03)}55%,100%{transform:scale(1)}}` +
+    `@keyframes ${P}-wake{0%,22%{transform:scaleY(.08)}34%{transform:scaleY(1)}40%{transform:scaleY(.08)}48%,100%{transform:scaleY(1)}}` +
+    `@keyframes ${P}-hello-out{0%,52%,100%{opacity:1}62%,88%{opacity:0}}` +
+    `@keyframes ${P}-hello-in{0%,52%,100%{opacity:0}62%,88%{opacity:1}}`;
 }

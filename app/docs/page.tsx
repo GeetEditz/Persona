@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar, PALETTES, type PaletteName } from "@persona/avatars";
 import CodeBlock from "@/components/site/code-block";
-import { DocsRail, DocsTitle, Note, StateDemo } from "@/components/site/docs-demos";
+import SiteFooter from "@/components/site/footer";
+import { DocsRail, DocsTitle, MarkDemo, Note, StateDemo } from "@/components/site/docs-demos";
 import { INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
 import "./docs.css";
 
@@ -64,8 +65,15 @@ const API: [string, string][] = [
   ["download", "1 sends the file as an attachment."],
 ];
 
+const MARK = `import { PersonaMark } from "${PACKAGE_NAME}/mark";
+
+<PersonaMark size={28} interactive />
+<PersonaMark size={64} state="thinking" />
+<PersonaMark size={48} state="loading" />`;
+
 export default function DocsPage() {
   return (
+    <>
     <main className="page">
       <DocsRail />
       <DocsTitle text="Docs" />
@@ -151,6 +159,15 @@ export default function DocsPage() {
           </table>
         </div>
       </section>
+
+      <section id="brand-mark" className="section" data-chapter="Mark">
+        <h2>Brand mark</h2>
+        <p>The logo uses the same rig as the portraits, so it can stand in for a chatbot or a spinner.</p>
+        <MarkDemo />
+        <CodeBlock lang="TSX" code={MARK} />
+      </section>
     </main>
+    <SiteFooter />
+    </>
   );
 }

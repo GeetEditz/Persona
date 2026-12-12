@@ -41,3 +41,15 @@ export const TALK = { seconds: 0.72, frames: ["talk1", "talk2", "talk1", "talk3"
 
 /** Animation start offsets, one per data-pa-phase value, so a group never moves in step. */
 export const PHASES = [0, 1.7, 3.1, 4.9, 6.3, 7.8, 9.4, 11.2] as const;
+
+/** The brand mark reuses the values above; these are the few it adds. Units are its 64 unit grid. */
+export const MARK = {
+  squish: 1.015,
+  /** Lean and breathing pivot: the bottom of the blob. */
+  foot: [32, 62] as const,
+  hoverLift: -1.2,
+  hoverBrows: -1.6,
+  loading: { gaze: [2.6, -2.4] as const, brows: -1.8, beatSeconds: 1.6, raiseSeconds: 3.2 },
+  confused: { gaze: 1.8, brows: -2, seconds: 2.8 },
+  introSeconds: 1.2,
+};

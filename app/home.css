@@ -1,4 +1,4 @@
-.hero { --floor-gap-hero: 0px; position: relative; height: 100svh; overflow: hidden; isolation: isolate; background: radial-gradient(125% 125% at 50% 90%, var(--paper) 40%, var(--glow) 100%); }
+.hero { --floor-gap-hero: 0px; position: relative; height: 100svh; overflow: hidden; isolation: isolate; background: var(--paper); }
 .hero-dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 10%, transparent 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 10%, transparent 100%); pointer-events: none; }
 .hero-copy { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: clamp(58px, 9dvh, 96px) clamp(16px, 4vw, 48px) calc(clamp(20px, 6dvh, 64px) + clamp(32px, 16dvh, 168px)); text-align: center; pointer-events: none; }
 .hero-copy :is(a, button) { pointer-events: auto; }
@@ -44,3 +44,6 @@
 /* one screen, like a poster: no scrolling unless the window is too short for it */
 @media (min-height: 520px) { html:has(.hero), body:has(.hero) { height: 100%; overflow: hidden; overscroll-behavior: none; } }
 @media (max-height: 519px) { .hero { height: auto; min-height: 520px; } }
+.headline-wrap { position: relative; }
+.hero-mark { position: absolute; top: 50%; right: calc(100% + 28px); translate: 0 -50%; display: block; line-height: 0; pointer-events: auto; }
+@media (max-width: 900px), (max-height: 520px) { .hero-mark { position: static; translate: none; margin-bottom: 8px; } .hero-mark svg { width: 76px; height: 76px; } }

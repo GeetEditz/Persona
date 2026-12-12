@@ -85,7 +85,24 @@ async function compilePack(pack) {
   return { id: pack, parts, colors: tones.colors, families: data.families, rules: data.rules, presets: data.presets };
 }
 
+// The brand mark obeys the same rules as the avatar art.
+async function compileMark() {
+  const file = "brand/persona-mark.svg";
+  const source = await readFile(path.join(assets, file), "utf8");
+  for (const rule of FORBIDDEN) if (rule.test(source)) throw new Error(`${file}: forbidden markup ${rule}`);
+  if (!source.includes('viewBox="0 0 64 64"')) throw new Error(`${file}: viewBox must be 0 0 64 64`);
+  const needed = ["intro", "lift", "head", "pose", "bust", "eyes", "eye-left", "eye-right", "gaze", "iris", "brows", "mouth-neutral", "mouth-smile"];
+  for (const part of needed) if (!source.includes(`data-part="${part}"`)) throw new Error(`${file}: missing data-part="${part}"`);
+  const body = source.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/)?.[1];
+  return minify(body).replace(/#[0-9a-fA-F]{3,8}\b/g, (hex) => {
+    const token = { "#8162F8": "mark", "#0B0910": "ink" }[hex.toUpperCase()];
+    if (!token) throw new Error(`${file}: unknown colour ${hex}`);
+    return `__t:${token}__`;
+  });
+}
+
 await mkdir(outDir, { recursive: true });
+const mark = await compileMark();
 const executive = await compilePack("executive");
 
 const write = async (name, content) => {
@@ -97,6 +114,8 @@ const union = (list) => list.map((v) => JSON.stringify(v)).join(" | ");
 
 await write("executive.ts", `${header}import type { AvatarPackData } from "../engine/types.js";\n\nexport const EXECUTIVE_PACK: AvatarPackData = ${JSON.stringify(executive)};\n`);
 await write("ids.ts", `${header}export type ExecutiveAvatarId = ${union(executive.presets.map((p) => `executive/${p.id}`))};\n`);
+
+await write("mark.ts", `${header}export const MARK_MARKUP = ${JSON.stringify(mark)};\n`);
 
 const catalog = executive.presets.map((p) => ({ id: `executive/${p.id}`, slug: p.id, pack: "executive", name: p.name, recipe: p.recipe }));
 const catalogPath = path.join(pkgDir, "catalog.json");

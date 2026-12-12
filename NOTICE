@@ -32,3 +32,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 The nav's GitHub star button is also adapted from Winkfold.
 The theme toggle in components/motion is from beUI (https://beui.dev), MIT.
+The cursor in components/ui/smooth-cursor.tsx is from Magic UI (https://magicui.design), MIT.

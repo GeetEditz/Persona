@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Avatar } from "@persona/avatars";
 import { SAMPLE_NAMES } from "@/lib/site";
+import BrandMark from "./brand-mark";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import PillActions from "./pill-actions";
 
@@ -51,30 +52,35 @@ export default function Hero() {
     <section className="hero">
       <div className="hero-dots" aria-hidden="true" />
       <div className="hero-copy">
-        <h1 className="headline">
-          <span className="blur-in">Every name,</span>
-          <span>
-            <span className="blur-in" style={{ animationDelay: "0.25s" }}>a</span>{" "}
-            <button
-              type="button"
-              className="headline-face"
-              data-shape={shape}
-              aria-label={`Toss ${name}'s portrait`}
-              onPointerEnter={() => setHeld(true)}
-              onPointerLeave={() => setHeld(false)}
-              onFocus={() => setHeld(true)}
-              onBlur={() => setHeld(false)}
-              onClick={(e) => {
-                launch.current?.({ id: name, name, shape }, e.currentTarget);
-                setIndex((i) => i + 1);
-              }}
-            >
-              <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
-              <span className="headline-tag">{name} <em>Click to toss</em></span>
-            </button>{" "}
-            <span className="blur-in" style={{ animationDelay: "0.35s" }}>real face.</span>
+        <div className="headline-wrap">
+          <span className="hero-mark">
+            <BrandMark size={150} interactive intro />
           </span>
-        </h1>
+          <h1 className="headline">
+            <span className="blur-in">Every name,</span>
+            <span>
+              <span className="blur-in" style={{ animationDelay: "0.25s" }}>a</span>{" "}
+              <button
+                type="button"
+                className="headline-face"
+                data-shape={shape}
+                aria-label={`Toss ${name}'s portrait`}
+                onPointerEnter={() => setHeld(true)}
+                onPointerLeave={() => setHeld(false)}
+                onFocus={() => setHeld(true)}
+                onBlur={() => setHeld(false)}
+                onClick={(e) => {
+                  launch.current?.({ id: name, name, shape }, e.currentTarget);
+                  setIndex((i) => i + 1);
+                }}
+              >
+                <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
+                <span className="headline-tag">{name} <em>Click to toss</em></span>
+              </button>{" "}
+              <span className="blur-in" style={{ animationDelay: "0.35s" }}>real face.</span>
+            </span>
+          </h1>
+        </div>
         <p className="hero-sub blur-in" style={{ animationDelay: "0.45s" }}>
           Professional animated SVG portraits{" "}
           <span className="rotator">

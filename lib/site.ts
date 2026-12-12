@@ -13,3 +13,5 @@ export const SAMPLE_NAMES = [
   "Elena Petrova", "Mateo Silva", "Aisha Khan", "Noah Berg", "Wei Zhang", "Nia Johnson",
   "Ravi Iyer", "Marta Kowalska", "Yusuf Demir", "Grace Okafor", "Ines Fernandez", "Sam Carter",
 ];
+
+export const X_URL = "https://x.com/geetmore__";

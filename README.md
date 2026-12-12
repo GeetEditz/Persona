@@ -84,6 +84,21 @@ import "@persona/avatars/styles.css";
 
 <p align="center"><img src="docs/readme/palettes.svg" width="100%" alt="The seven background palettes" /></p>
 
+## Brand mark
+
+The logo is built on the same rig: it blinks, follows the pointer, winks when clicked, and has `thinking`, `talking` and `loading` states.
+
+<p align="center"><img src="public/brand/persona-mark.gif" width="180" alt="The Persona logo blinking, glancing and smiling" /></p>
+
+```tsx
+import { PersonaMark } from "@persona/avatars/mark";
+
+<PersonaMark size={28} interactive />
+<PersonaMark size={48} state="loading" />
+```
+
+Without React, `import "@persona/avatars/web"` and use `<persona-mark size="64" interactive></persona-mark>`.
+
 ## Props
 
 | Prop | Values | Default |
@@ -138,6 +153,7 @@ Open http://localhost:3000, then `/library` to browse and download, or `/docs` f
 | `npm run typecheck` / `npm run lint` | Static checks |
 | `npm run build` | Production build |
 | `npm run readme-art` | Redraw the artwork in this file |
+| `npm run brand-assets` | Rebuild icons, social card, GIF and MP4 (needs ffmpeg) |
 
 ```
 app/                 Next.js site and image API
@@ -153,6 +169,10 @@ packages/avatars/    the library: art, engine, React renderer, tests
 - [ ] `/create` builder with SVG, PNG, GIF and React export
 - [ ] `<persona-avatar>` web component
 - [ ] First npm release
+
+## Author
+
+Made by [@GeetEditz](https://github.com/GeetEditz) · [@geetmore__ on X](https://x.com/geetmore__)
 
 ## Credits and licence
 
