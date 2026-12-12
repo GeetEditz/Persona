@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/runtime%20dependencies-0-8162F8" alt="No runtime dependencies" />
   <img src="https://img.shields.io/badge/TypeScript-ready-8162F8" alt="TypeScript" />
   <img src="https://img.shields.io/badge/React-18%2B-8162F8" alt="React 18+" />
-  <img src="https://img.shields.io/badge/npm-not%20published%20yet-6b7280" alt="Not published to npm yet" />
+  <a href="https://www.npmjs.com/package/persona-avatars"><img src="https://img.shields.io/npm/v/persona-avatars?color=8162F8" alt="persona-avatars on npm" /></a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@ Give it a name, an email or a user ID and you get a portrait that is always the 
 ## Quick start
 
 ```bash
-npm i persona-avatars   # once published
+npm i persona-avatars
 ```
 
 ```tsx
@@ -169,7 +169,7 @@ packages/avatars/    the library: art, engine, React renderer, tests
 - [ ] Assistant pack
 - [ ] `/create` builder with SVG, PNG, GIF and React export
 - [ ] `<persona-avatar>` web component
-- [ ] First npm release
+- [x] First npm release
 
 ## Author
 

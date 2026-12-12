@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Avatar, type AvatarState } from "persona-avatars";
 import { ChapterRail } from "@/components/chapter-rail";
 import { FitTitle } from "@/components/fit-title";
-import { HangingFootnote } from "@/components/hanging-footnote";
 import type { MarkState } from "persona-avatars/mark";
 import BrandMark from "./brand-mark";
 
@@ -20,10 +19,6 @@ export function DocsTitle({ text }: { text: string }) {
 
 export function DocsRail() {
   return <ChapterRail minWidth={1240} sizeLarge={28} sizeSmall={12} sizeColumn={15} right={72} rulerWidth={44} fontWeight={800} backdrop={false} uppercase={false} />;
-}
-
-export function Note({ children, note }: { children: string; note: string }) {
-  return <HangingFootnote note={note} cardStyle={{ background: "var(--surface-2)", color: "var(--ink)", border: "1px solid var(--line)" }}>{children}</HangingFootnote>;
 }
 
 export function StateDemo() {

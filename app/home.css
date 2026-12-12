@@ -41,7 +41,6 @@
 .goo-badge svg { width: 16px; height: 16px; }
 .goo[data-status="copied"] .goo-badge { color: var(--ok); }
 .goo-status { position: absolute; right: 10px; top: calc(100% + 6px); color: var(--muted); font-size: 12px; }
-.hero-note { margin: 16px 0 0; color: var(--muted); font-size: 12px; opacity: 0.8; }
 
 @media (prefers-reduced-motion: reduce) { .rotator > span, .blur-in { animation: none; } }
 /* one screen, like a poster: no scrolling unless the window is too short for it */

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Avatar, PALETTES, type PaletteName } from "persona-avatars";
 import CodeBlock from "@/components/site/code-block";
 import SiteFooter from "@/components/site/footer";
-import { DocsRail, DocsTitle, MarkDemo, Note, StateDemo } from "@/components/site/docs-demos";
+import { DocsRail, DocsTitle, MarkDemo, StateDemo } from "@/components/site/docs-demos";
 import { INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
 import "./docs.css";
 
@@ -87,7 +87,6 @@ export default function DocsPage() {
       <section id="installation" className="section" data-chapter="Install">
         <h2>Installation</h2>
         <CodeBlock lang="Bash" code={INSTALL_COMMAND} />
-        <p><Note note="The package has not been published yet, so this command will not work until the first release. Inside this repository it is linked as an npm workspace.">Pre-release</Note></p>
       </section>
 
       <section id="usage" className="section" data-chapter="Usage">

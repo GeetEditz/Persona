@@ -91,7 +91,6 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <p className="hero-note">Pre-release: not published to npm yet.</p>
       </div>
       <FaceField pieces={PIECES} pool={POOL} launchRef={launch} colliderRef={actions} onColliderImpact={impact} />
     </section>
