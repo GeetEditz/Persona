@@ -7,6 +7,7 @@ import {
 import { BRAND } from "../brand.js";
 import { escapeXml } from "../engine/color.js";
 import { mouthLevel } from "../engine/compose.js";
+import { frameAvatar, isControlled, type FrameControls } from "../engine/frame.js";
 import { resolveShape } from "../engine/resolve.js";
 import { buildAvatarSvg, type AvatarBaseOptions } from "../engine/serialize.js";
 import { trackPointer } from "../engine/tracker.js";
@@ -17,7 +18,8 @@ import { usePop } from "./use-pop.js";
 
 export interface AvatarProps
   extends Omit<SVGProps<SVGSVGElement>, "name" | "color" | "children" | "title" | "width" | "height" | "amplitude">,
-    Omit<AvatarBaseOptions, "idPrefix"> {
+    Omit<AvatarBaseOptions, "idPrefix">,
+    FrameControls {
   /** Eye tracking, click and keyboard nod. */
   interactive?: boolean;
   /** Photo URL. Falls back to the avatar if missing or broken. */
@@ -33,7 +35,8 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
     const {
       name, variant, avatar, parts, size = 40, colors, shape, square, motion = "auto", state = "idle",
       amplitude, interactive = false, background, title = false, embedStyles, nonce,
-      src, alt, imgProps, onImageError, className, style, onClick, onKeyDown, ...svgProps
+      src, alt, imgProps, onImageError, className, style, onClick, onKeyDown,
+      time, lookAt, smile, blink, ...svgProps
     } = props as AvatarProps;
 
     const config = useAvatarConfig();
@@ -45,6 +48,9 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
     const nod = usePop(svgRef);
     const [failedSrc, setFailedSrc] = useState<string | null>(null);
     const showImage = Boolean(src) && failedSrc !== src;
+    // Frame controls make the component a still of that moment: no stylesheet, no listeners.
+    const controls: FrameControls = { time, lookAt, smile, blink };
+    const controlled = isControlled(controls);
 
     // Only baked (motion="off") markup depends on the state, so other changes leave the DOM in place.
     const bakedState = motion === "off" ? state : "idle";
@@ -65,13 +71,13 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
       [name, variant, avatar, partsKey, colorsKey, shape, square, background, motion, title, bakedState, bakedAmplitude, embed, reactId],
     );
 
-    useSharedStyle(!showImage && embed === true && hydrated, motion, built.css, styleNonce);
+    useSharedStyle(!controlled && !showImage && embed === true && hydrated, motion, built.css, styleNonce);
 
     useEffect(() => {
       const el = svgRef.current;
-      if (!interactive || !el) return;
+      if (!interactive || controlled || !el) return;
       return trackPointer(el, motion);
-    }, [interactive, motion, showImage]);
+    }, [interactive, motion, showImage, controlled]);
 
     const handleClick = useCallback((event: MouseEvent<SVGSVGElement>) => {
       if (interactive) nod();
@@ -93,12 +99,13 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
     }, [forwardedRef]);
 
     // Server markup and the first client render carry their own <style>; after that the shared one is used.
-    const inlineCss = embed === "inline" || (embed === true && !hydrated) ? built.css : "";
+    const posed = controlled ? frameAvatar(built, { ...controls, state, amplitude }) : built;
+    const inlineCss = controlled ? "" : embed === "inline" || (embed === true && !hydrated) ? built.css : "";
     const html = useMemo(() => {
       const titleTag = built.titleText ? `<title>${escapeXml(built.titleText)}</title>` : "";
       const nonceAttr = styleNonce ? ` nonce="${escapeXml(styleNonce)}"` : "";
-      return { __html: `${titleTag}${inlineCss ? `<style${nonceAttr}>${inlineCss}</style>` : ""}${built.innerMarkup}` };
-    }, [built, inlineCss, styleNonce]);
+      return { __html: `${titleTag}${inlineCss ? `<style${nonceAttr}>${inlineCss}</style>` : ""}${posed.innerMarkup}` };
+    }, [built, posed.innerMarkup, inlineCss, styleNonce]);
 
     if (showImage && src) {
       return (
@@ -132,12 +139,12 @@ export function createAvatarComponent<P extends AvatarProps = AvatarProps>(pack:
         width={size}
         height={size}
         fill="none"
-        {...built.dataAttributes}
-        {...{
+        {...posed.dataAttributes}
+        {...(controlled ? {} : {
           [`data-${BRAND.prefix}-state`]: state,
           [`data-${BRAND.prefix}-mouth`]: level,
           [`data-${BRAND.prefix}-interactive`]: interactive ? "" : undefined,
-        }}
+        })}
         role={clickable ? "button" : label ? "img" : undefined}
         aria-label={label}
         aria-hidden={label ? undefined : true}

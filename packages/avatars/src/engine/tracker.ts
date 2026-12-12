@@ -3,10 +3,10 @@
  * by every avatar on the page. Only CSS custom properties are written (CSSOM, so strict CSP is fine).
  */
 import { BRAND } from "../brand.js";
+import { irisOffset, MARK_TRACK, TRACK as LIMITS } from "./timeline.js";
 import type { AvatarMotion } from "./types.js";
 
 const P = BRAND.prefix;
-const LIMITS = { ix: 1.8, iy: 1.1, rot: 3, hx: 0.9, hy: 0.7 };
 const EASE = 0.14;
 
 interface Entry {
@@ -53,8 +53,9 @@ function step() {
       entry.y = ty;
     }
     const { style } = entry.el;
-    style.setProperty(`--${P}-ix`, `${(entry.x * LIMITS.ix).toFixed(2)}px`);
-    style.setProperty(`--${P}-iy`, `${(entry.y * LIMITS.iy).toFixed(2)}px`);
+    const [ix, iy] = irisOffset(entry.x, entry.y, entry.el.getAttribute(`data-${P}`) === "mark" ? MARK_TRACK : LIMITS);
+    style.setProperty(`--${P}-ix`, `${ix.toFixed(2)}px`);
+    style.setProperty(`--${P}-iy`, `${iy.toFixed(2)}px`);
     style.setProperty(`--${P}-rot`, `${(entry.x * LIMITS.rot).toFixed(2)}deg`);
     style.setProperty(`--${P}-hx`, `${(entry.x * LIMITS.hx).toFixed(2)}px`);
     style.setProperty(`--${P}-hy`, `${(entry.y * LIMITS.hy).toFixed(2)}px`);

@@ -70,9 +70,9 @@ import "persona-avatars/styles.css";
 
 ## The Executive pack
 
-32 pinned portraits, plus endless ones composed from the same 48 parts.
+33 pinned portraits, plus endless ones composed from the same 48 parts.
 
-<p align="center"><img src="docs/readme/pack.svg" width="100%" alt="The 32 Executive portraits" /></p>
+<p align="center"><img src="docs/readme/pack.svg" width="100%" alt="The 33 Executive portraits" /></p>
 
 ## States, shapes and palettes
 

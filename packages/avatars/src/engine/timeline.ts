@@ -22,6 +22,20 @@ export const POSES: Readonly<Record<AvatarState, Pose>> = {
 export const BREATHE = { seconds: 4.5, lift: 1.5 };
 export const BLINK_MS = 110;
 
+/** How far the eyes and head move when following a point: viewBox units and degrees. */
+export const TRACK = { ix: 1.5, down: 0.6, up: 0.35, rot: 3, hx: 0.9, hy: 0.7 };
+
+/** The brand mark's eyes have no lids to hide behind, so its dots travel further. */
+export const MARK_TRACK = { ix: 1.8, down: 1.1, up: 1.1 };
+
+/** The catch-light moves this share of the iris travel, so it reads as a fixed light. */
+export const CATCH = 0.3;
+
+/** Iris offset for a gaze of -1 to 1 on each axis. Far less vertical travel, least of all upward. */
+export function irisOffset(x: number, y: number, range: { ix: number; down: number; up: number } = TRACK): [number, number] {
+  return [x * range.ix, y * (y < 0 ? range.up : range.down)];
+}
+
 /** Seconds between blinks, per loop. Irregular on purpose; every gap is within 2.5-6.5s. */
 export const BLINK_GAPS: readonly (readonly number[])[] = [
   [3.1, 5.6, 2.7],

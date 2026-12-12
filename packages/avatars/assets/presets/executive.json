@@ -248,8 +248,8 @@
       "family": {
         "tailored": 10,
         "soft": 10,
-        "covered": 1.2,
-        "turbaned": 0.8
+        "covered": 0,
+        "turbaned": 0
       }
     }
   },
@@ -1115,6 +1115,33 @@
         "tie": "none",
         "tieColor": "burgundy",
         "background": "sand",
+        "mark": "none"
+      }
+    },
+    {
+      "id": "samira",
+      "name": "Samira",
+      "recipe": {
+        "skin": "t6",
+        "face": "soft",
+        "eyes": "almond",
+        "iris": "green",
+        "brows": "soft",
+        "nose": "straight",
+        "mouth": "full",
+        "hair": "hijab",
+        "hairColor": "darkbrown",
+        "beard": "none",
+        "glasses": "rectangular",
+        "frameColor": "tortoise",
+        "earrings": "none",
+        "metal": "silver",
+        "outfit": "mandarin",
+        "outfitColor": "burgundy",
+        "shirtColor": "white",
+        "tie": "none",
+        "tieColor": "navy",
+        "background": "stone",
         "mark": "none"
       }
     }

@@ -70,6 +70,7 @@ test("presets pin by id or slug, and parts override single slots", () => {
 test("cultural rules: hashed faces respect part and hair-colour tone rules", () => {
   for (const name of seeds.slice(0, 4000)) {
     const { recipe } = resolveAvatar({ name });
+    assert.ok(!["hijab", "turban"].includes(recipe.hair) && recipe.mark !== "bindi", `${name} was given ${recipe.hair}/${recipe.mark}`);
     if (recipe.hair === "natural") assert.ok(["t5", "t6", "t7", "t8"].includes(recipe.skin));
     if (recipe.hairColor === "blonde") assert.ok(["t1", "t2", "t3"].includes(recipe.skin));
   }

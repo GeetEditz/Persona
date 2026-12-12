@@ -35,7 +35,7 @@ const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 | Prop | Values | Default |
 | --- | --- | --- |
 | `name` | any string; the seed | |
-| `avatar` | `executive/<id>`, one of 32 pinned portraits | |
+| `avatar` | `executive/<id>`, one of 33 pinned portraits | |
 | `size` | number or CSS length | `40` |
 | `shape` | `auto`, `circle`, `squircle`, `square` | `auto` |
 | `colors` | palette name or a list of colours | |

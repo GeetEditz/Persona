@@ -926,5 +926,34 @@
       "background": "sand",
       "mark": "none"
     }
+  },
+  {
+    "id": "executive/samira",
+    "slug": "samira",
+    "pack": "executive",
+    "name": "Samira",
+    "recipe": {
+      "skin": "t6",
+      "face": "soft",
+      "eyes": "almond",
+      "iris": "green",
+      "brows": "soft",
+      "nose": "straight",
+      "mouth": "full",
+      "hair": "hijab",
+      "hairColor": "darkbrown",
+      "beard": "none",
+      "glasses": "rectangular",
+      "frameColor": "tortoise",
+      "earrings": "none",
+      "metal": "silver",
+      "outfit": "mandarin",
+      "outfitColor": "burgundy",
+      "shirtColor": "white",
+      "tie": "none",
+      "tieColor": "navy",
+      "background": "stone",
+      "mark": "none"
+    }
   }
 ]

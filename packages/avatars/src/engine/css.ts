@@ -1,5 +1,5 @@
 import { BRAND } from "../brand.js";
-import { BLINK_GAPS, BLINK_MS, BREATHE, GLANCE, GLINT, MARK, PHASES, POSES, SMILE, TALK } from "./timeline.js";
+import { BLINK_GAPS, BLINK_MS, BREATHE, CATCH, GLANCE, GLINT, MARK, PHASES, POSES, SMILE, TALK } from "./timeline.js";
 import type { AvatarMotion, AvatarState } from "./types.js";
 
 const P = BRAND.prefix;
@@ -10,6 +10,9 @@ const mouth = (name: string) => `[data-mouth="${name}"]`;
 const SPRING = "cubic-bezier(.34,1.56,.64,1)";
 const pct = (value: number) => `${+value.toFixed(3)}%`;
 const loopSeconds = (gaps: readonly number[]) => +gaps.reduce((a, b) => a + b, 0).toFixed(2);
+
+/** How far the catch-light moves back against an eye movement. */
+const back = (v: number) => +(-v * (1 - CATCH)).toFixed(3);
 
 function keyframes(): string {
   const blinks = BLINK_GAPS.map((gaps, i) => {
@@ -27,6 +30,8 @@ function keyframes(): string {
 
   const glance = GLANCE.stops.map(([at, x, y]) => `${at}%{transform:translate(${x}px,${y}px)}`).join("");
 
+  const still = GLANCE.stops.map(([at, x, y]) => `${at}%{transform:translate(${back(x)}px,${back(y)}px)}`).join("");
+
   const slot = 100 / TALK.frames.length;
   // With step-end timing each keyframe holds until the next one.
   const talk = [...new Set(TALK.frames)]
@@ -38,6 +43,7 @@ function keyframes(): string {
     talk +
     `@keyframes ${P}-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-${BREATHE.lift}px)}}` +
     `@keyframes ${P}-glance{${glance}}` +
+    `@keyframes ${P}-glance-catch{${still}}` +
     `@keyframes ${P}-smile-in{0%,${SMILE.inAt}%{opacity:0}${SMILE.holdFrom}%,${SMILE.holdTo}%{opacity:1}${SMILE.outAt}%,100%{opacity:0}}` +
     `@keyframes ${P}-smile-out{0%,${SMILE.inAt}%{opacity:1}${SMILE.holdFrom}%,${SMILE.holdTo}%{opacity:0}${SMILE.outAt}%,100%{opacity:1}}` +
     `@keyframes ${P}-glint{0%{opacity:1;transform:translateX(0)}${GLINT.sweepTo}%{opacity:1;transform:translateX(${GLINT.travel}px)}${GLINT.sweepTo + 0.1}%,100%{opacity:0;transform:translateX(0)}}` +
@@ -56,6 +62,7 @@ function loops(s: string): string {
     `${s} ${part("eyes")}{animation:var(--${P}-blink,${P}-blink-0 11.4s) linear infinite;${delay(1.3)}}` +
     `${s} ${part("glint")}{animation:${P}-glint ${GLINT.seconds}s ease-in-out infinite;${delay(0.7)}}` +
     `${idle} ${part("gaze")}{animation:${P}-glance ${GLANCE.seconds}s ease-in-out infinite;${delay(1.1)}}` +
+    `${idle} ${part("catch")}{animation:${P}-glance-catch ${GLANCE.seconds}s ease-in-out infinite;${delay(1.1)}}` +
     `${idle}:not(${attr("mouth")}) ${mouth("smile")}{animation:${P}-smile-in ${SMILE.seconds}s ease-in-out infinite;${delay(1.6)}}` +
     `${idle}:not(${attr("mouth")}) ${mouth("neutral")}{animation:${P}-smile-out ${SMILE.seconds}s ease-in-out infinite;${delay(1.6)}}` +
     [...new Set(TALK.frames)]
@@ -63,7 +70,7 @@ function loops(s: string): string {
       .join("") +
     `${inState("thinking")} ${part("brows")}{animation:${P}-think 3.6s ease-in-out infinite}` +
     // While the pointer is being followed, the idle glance would fight it.
-    `${s}${attr("tracking")} ${part("gaze")}{animation:none}`
+    `${s}${attr("tracking")} ${part("gaze")},${s}${attr("tracking")} ${part("catch")}{animation:none}`
   );
 }
 
@@ -88,7 +95,10 @@ function poses(): string {
   let css = "";
   for (const state of ["thinking", "listening"] as const) {
     const pose = POSES[state];
-    if (pose.gaze) css += `${inState(state)} ${part("gaze")}{transform:translate(${pose.gaze[0]}px,${pose.gaze[1]}px)}`;
+    if (pose.gaze) {
+      css += `${inState(state)} ${part("gaze")}{transform:translate(${pose.gaze[0]}px,${pose.gaze[1]}px)}`;
+      css += `${inState(state)} ${part("catch")}{transform:translate(${back(pose.gaze[0])}px,${back(pose.gaze[1])}px)}`;
+    }
     if (pose.brows) css += `${inState(state)} ${part("brows")}{transform:translateY(${pose.brows}px)}`;
     if (pose.tilt) css += `${inState(state)} ${part("pose")}{transform:translate(80px,92px) rotate(${pose.tilt}deg) translate(-80px,-92px)}`;
   }
@@ -116,6 +126,7 @@ export function buildAvatarStylesheet({ motions = ["auto", "hover", "always"] }:
     `${ROOT} ${part("head")}{transform-origin:80px 92px;rotate:var(--${P}-rot,0deg);translate:var(--${P}-hx,0px) var(--${P}-hy,0px)}` +
     `${ROOT} ${part("iris")}{transform:translate(var(--${P}-ix,0px),var(--${P}-iy,0px))}` +
     `${ROOT}${attr("state", "thinking")} ${part("iris")}{transform:none}` +
+    `${ROOT} ${part("catch")}{transform:translate(calc(var(--${P}-ix,0px) * ${-(1 - CATCH)}),calc(var(--${P}-iy,0px) * ${-(1 - CATCH)}))}` +
     PHASES.map((seconds, i) => {
       const loop = i % BLINK_GAPS.length;
       return `${ROOT}${attr("phase", String(i))}{--${P}-phase:${seconds}s;--${P}-blink:${P}-blink-${loop} ${loopSeconds(BLINK_GAPS[loop])}s}`;
