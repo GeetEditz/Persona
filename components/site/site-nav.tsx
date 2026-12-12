@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { RollText } from "@/components/roll-text";
 import { SITE_NAME } from "@/lib/site";
+import Logo from "./logo";
 import NavActions from "./nav-actions";
 
 const LINKS = [
@@ -16,11 +17,7 @@ export default function SiteNav() {
   return (
     <header className="nav" data-home={path === "/"}>
       <Link href="/" className="brand">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="var(--ink)" />
-          <circle cx="12" cy="10" r="4" fill="var(--paper)" />
-          <path d="M5 20c1-4 4-5.5 7-5.5s6 1.500 7 5.500a11 11 0 0 1-14 0z" fill="var(--paper)" />
-        </svg>
+        <Logo />
         {SITE_NAME.toLowerCase()}
       </Link>
       <nav className="nav-links" aria-label="Main">
