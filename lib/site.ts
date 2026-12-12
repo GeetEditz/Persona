@@ -4,8 +4,8 @@ export const SITE_NAME = BRAND.name;
 export const PACKAGE_NAME = BRAND.packageName;
 export const INSTALL_COMMAND = `npm i ${BRAND.packageName}`;
 export const SITE_DESCRIPTION = "Professional animated SVG portraits, made from a name or an ID. For team pages, SaaS products and assistants.";
-/** Set once the repository is public; the nav shows a GitHub button when it is. */
-export const REPO_URL: string = process.env.NEXT_PUBLIC_REPO_URL ?? "";
+/** The nav pill links here and shows its star count. */
+export const REPO_URL: string = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/GeetEditz/Persona";
 
 export const SAMPLE_NAMES = [
   "Priya Nair", "Omar Haddad", "Sofia Rossi", "Kenji Watanabe", "Zanele Dube", "Daniel Cohen",
