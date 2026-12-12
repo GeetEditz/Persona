@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, Manrope } from "next/font/google";
 import SiteNav from "@/components/site/site-nav";
@@ -30,6 +32,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </Toaster>
         </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
