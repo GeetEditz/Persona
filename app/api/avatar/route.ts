@@ -1,0 +1,53 @@
+import { createHash } from "node:crypto";
+import type { NextRequest } from "next/server";
+import { Resvg } from "@resvg/resvg-js";
+import { renderAvatarSvg, resolveAvatar } from "@persona/avatars/core";
+import { parseColors, parseMotion, parseShape, parseSize, parseState } from "@/lib/avatar-api";
+
+export const runtime = "nodejs";
+
+export function GET(request: NextRequest) {
+  const params = request.nextUrl.searchParams;
+  const format = params.get("format")?.trim().toLowerCase() || "svg";
+  if (format !== "svg" && format !== "png") {
+    return Response.json({ error: "format must be svg or png (gif is not available yet)" }, { status: 400 });
+  }
+  const pack = (params.get("pack") ?? params.get("variant"))?.trim().toLowerCase();
+  if (pack && pack !== "all" && pack !== "executive") {
+    return Response.json({ error: "pack must be executive (studio and assistant are not available yet)" }, { status: 400 });
+  }
+
+  const rawTitle = params.get("title");
+  const options = {
+    name: params.get("name")?.slice(0, 120) || undefined,
+    avatar: params.get("avatar")?.slice(0, 80) || undefined,
+    size: parseSize(params.get("size")),
+    shape: parseShape(params.get("shape")),
+    colors: parseColors(params.get("colors"), params.get("palette")),
+    background: params.get("background")?.slice(0, 40) || undefined,
+    state: parseState(params.get("state")),
+    motion: format === "png" ? ("off" as const) : parseMotion(params.get("motion")),
+    title: rawTitle === "false" || rawTitle === "0" ? false : rawTitle === null || rawTitle === "true" || rawTitle === "1" ? true : rawTitle.slice(0, 120),
+  };
+
+  const svg = renderAvatarSvg({ ...options, embedStyles: format === "svg" });
+  const body = format === "png"
+    ? Uint8Array.from(new Resvg(svg, { fitTo: { mode: "width", value: options.size }, font: { loadSystemFonts: false } }).render().asPng())
+    : svg;
+
+  const etag = `"${createHash("sha256").update(body).digest("base64url").slice(0, 20)}"`;
+  const headers: Record<string, string> = {
+    "Content-Type": format === "png" ? "image/png" : "image/svg+xml; charset=utf-8",
+    // Art can change between releases, so revalidate rather than cache forever.
+    "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+    "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    ETag: etag,
+  };
+  if (format === "svg") headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+  if (params.get("download") === "1") {
+    headers["Content-Disposition"] = `attachment; filename="persona-${resolveAvatar(options).slug}.${format}"`;
+  }
+  if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
+  return new Response(body, { headers });
+}

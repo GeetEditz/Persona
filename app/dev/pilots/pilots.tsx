@@ -27,15 +27,10 @@ export default function Pilots() {
   const [state, setState] = useState<AvatarState>("idle");
   const [motion, setMotion] = useState<AvatarMotion>("auto");
   const [shape, setShape] = useState<AvatarShape>("circle");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [lipSync, setLipSync] = useState(false);
   const [amplitude, setAmplitude] = useState(0);
   const [seed, setSeed] = useState("Maria Mitchell");
   const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   useEffect(() => {
     const query = matchMedia("(prefers-reduced-motion: reduce)");
@@ -57,7 +52,6 @@ export default function Pilots() {
         <Choice label="State" options={STATES} value={state} onChange={setState} />
         <Choice label="Motion" options={MOTIONS} value={motion} onChange={setMotion} />
         <Choice label="Shape" options={SHAPES} value={shape} onChange={setShape} />
-        <Choice label="Theme" options={["light", "dark"] as const} value={theme} onChange={setTheme} />
         <fieldset className={styles.group}>
           <legend>Lip sync</legend>
           <label>

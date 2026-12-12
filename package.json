@@ -3,7 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "predev": "node scripts/prepare-art.mjs",
     "dev": "next dev",
@@ -19,11 +21,14 @@
   },
   "dependencies": {
     "@persona/avatars": "0.1.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "matter-js": "^0.20.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/matter-js": "^0.20.2",
     "@types/node": "^22.15.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -31,5 +36,7 @@
     "eslint-config-next": "16.5.0",
     "typescript": "~5.9.3"
   },
-  "engines": { "node": ">=20.9.0" }
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }
