@@ -21,7 +21,7 @@ export function DocsRail() {
 }
 
 export function Note({ children, note }: { children: string; note: string }) {
-  return <HangingFootnote note={note} cardStyle={{ background: "#16171b", color: "#f2f2f0", border: "1px solid rgb(242 242 240 / 0.14)" }}>{children}</HangingFootnote>;
+  return <HangingFootnote note={note} cardStyle={{ background: "var(--surface-2)", color: "var(--ink)", border: "1px solid var(--line)" }}>{children}</HangingFootnote>;
 }
 
 export function StateDemo() {
