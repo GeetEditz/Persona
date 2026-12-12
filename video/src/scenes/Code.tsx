@@ -15,14 +15,12 @@ const USAGE: Token[] = [["<Avatar", TK.tag], [" name", TK.attr], ["=", TK.plain]
 
 /** A line of code, typed up to `shown` (0 to 1). */
 function Line({ tokens, shown }: { tokens: Token[]; shown: number }) {
-  let left = Math.round(tokens.reduce((n, [text]) => n + text.length, 0) * shown);
+  const typed = Math.round(tokens.reduce((n, [text]) => n + text.length, 0) * shown);
+  // How many characters come before each token.
+  const before = tokens.map((_, i) => tokens.slice(0, i).reduce((n, [text]) => n + text.length, 0));
   return (
     <div style={{ whiteSpace: "pre", height: 96, lineHeight: "96px" }}>
-      {tokens.map(([text, color], i) => {
-        const part = text.slice(0, Math.max(0, left));
-        left -= text.length;
-        return <span key={i} style={{ color }}>{part}</span>;
-      })}
+      {tokens.map(([text, color], i) => <span key={i} style={{ color }}>{text.slice(0, Math.max(0, typed - before[i]))}</span>)}
     </div>
   );
 }
