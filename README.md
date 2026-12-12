@@ -130,8 +130,9 @@ GET /api/avatars
 
 ## The site
 
-<p align="center"><img src="docs/readme/home.jpg" width="100%" alt="Home page with falling portraits" /></p>
-<p align="center"><img src="docs/readme/library.jpg" width="100%" alt="Library page with filters and shape dock" /></p>
+<p align="center"><img src="docs/readme/home.jpg" width="100%" alt="Home page in dark mode, with portraits piled along the bottom" /></p>
+<p align="center"><img src="docs/readme/home-light.jpg" width="100%" alt="Home page in light mode" /></p>
+<p align="center"><img src="docs/readme/library.jpg" width="100%" alt="Library page with filters, portraits and the shape and palette toolbar" /></p>
 
 ## Run the site
 

@@ -44,6 +44,3 @@
 /* one screen, like a poster: no scrolling unless the window is too short for it */
 @media (min-height: 520px) { html:has(.hero), body:has(.hero) { height: 100%; overflow: hidden; overscroll-behavior: none; } }
 @media (max-height: 519px) { .hero { height: auto; min-height: 520px; } }
-.headline-wrap { position: relative; }
-.hero-mark { position: absolute; top: 50%; right: calc(100% + 28px); translate: 0 -50%; display: block; line-height: 0; pointer-events: auto; }
-@media (max-width: 900px), (max-height: 520px) { .hero-mark { position: static; translate: none; margin-bottom: 8px; } .hero-mark svg { width: 76px; height: 76px; } }
