@@ -68,3 +68,12 @@ export const SCENES = {
 export const HERO = { avatar: "samira", name: "Samira Haddad" };
 export const TYPED_NAME = "Priya Nair";
 export const SITE_HOST = "persona.aceternal.in";
+
+/** Frame sizes of the three cuts, designed at 1080p. */
+export const SIZES = { wide: SIZE, square: { width: 1080, height: 1080 }, vertical: { width: 1080, height: 1920 } };
+
+/** The short vertical cut: shots and how long each is kept, about 30 seconds in all. */
+export const VERTICAL_CUT = [["ColdOpen", 4], ["EveryName", 5], ["Assemble", 6], ["Macro", 6], ["Team", 7], ["EndCard", 4]] as const;
+
+/** The website hero background: the team wall, seamless. */
+export const HERO_LOOP = { seconds: 9, blend: 1 };

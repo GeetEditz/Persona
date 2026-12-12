@@ -1,7 +1,8 @@
 import { Avatar } from "persona-avatars";
 import { Easing, interpolate } from "remotion";
-import { HERO, SCENES, SIZE } from "../config";
+import { HERO, SCENES } from "../config";
 import { Cursor } from "../lib/cursor";
+import { useLayout } from "../lib/layout";
 import { Highlight, progress, Stage, useSeconds, Words } from "../lib/motion";
 
 const S = SCENES.macro;
@@ -9,8 +10,6 @@ const S = SCENES.macro;
 const UNIT = 20;
 /** The point between the eyes, in drawing units, and where it sits on screen. */
 const EYES = { x: 80, y: 64.5 };
-const AT = { x: SIZE.width / 2, y: 450 };
-const WINDOW = { width: 1180, height: 640 };
 /** Half width and height of the cursor's orbit, in drawing units. It clears the eyes, brows and lenses. */
 const ORBIT = { x: 21, y: 13.5 };
 
@@ -29,6 +28,9 @@ function cursorAt(t: number) {
 /** Close on the eyes. They follow the cursor. */
 export function Macro() {
   const t = useSeconds();
+  const { width, pick } = useLayout();
+  const AT = { x: width / 2, y: pick(450, 450, 820) };
+  const WINDOW = { width: pick(1180, 1000, 1000), height: pick(640, 640, 780) };
   const dot = cursorAt(t);
   // The eyes trail the cursor slightly, the way the live tracker eases toward the pointer.
   const seen = cursorAt(t - 0.12);
@@ -46,7 +48,7 @@ export function Macro() {
       </div>
       {/* The cursor rides the same zoom as the face, so it never drifts onto the eyes. */}
       <Cursor x={AT.x + dot.x * UNIT * zoom} y={AT.y + dot.y * UNIT * zoom} opacity={progress(t, [0.4, 0.9])} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 862 }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: pick(862, 872, 1360) }}>
         <Words text="Eyes that follow." at={S.captionAt} size={84} />
       </div>
     </Stage>

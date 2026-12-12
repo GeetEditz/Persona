@@ -3,13 +3,11 @@ import { avatarPose, EXECUTIVE_PACK, poseAvatar } from "persona-avatars/core";
 import { AbsoluteFill, Easing } from "remotion";
 import { SCENES, TYPED_NAME } from "../config";
 import { Svg, useBuilt } from "../lib/face";
+import { useLayout } from "../lib/layout";
 import { Highlight, progress, Stage, useSeconds, Words } from "../lib/motion";
 import { COLORS, FONTS } from "../lib/theme";
 
 const S = SCENES.assemble;
-const FACE = 540;
-/** 6 screen pixels, in drawing units. */
-const SLIDE = (6 * 160) / FACE;
 
 /** The library's own back-to-front order, as [part slot, layer]. Each row arrives as one step. */
 const STEPS: [string, string][][] = [
@@ -61,6 +59,11 @@ function cut(markup: string, recipe: Record<string, string>, tokens: Record<stri
 /** A name is typed, and the face it makes is drawn back to front. */
 export function Assemble() {
   const t = useSeconds();
+  const { pick } = useLayout();
+  const face = pick(540, 540, 780);
+  const at = { field: pick(80, 80, 320), face: pick(260, 260, 560), caption: pick(850, 850, 1460), text: pick(72, 72, 80) };
+  // 6 screen pixels, in drawing units.
+  const slide = (6 * 160) / face;
   const built = useBuilt({ name: TYPED_NAME, shape: "circle" });
   const steps = useMemo(() => cut(built.innerMarkup, built.resolved.recipe as unknown as Record<string, string>, built.resolved.tokens), [built]);
 
@@ -69,7 +72,7 @@ export function Assemble() {
   steps.forEach((pieces, i) => {
     const start = S.layers.from + i * S.layers.stagger;
     const p = progress(t, [start, start + S.layers.each]);
-    for (const piece of pieces) markup = markup.replace(piece, () => `<g opacity="${p.toFixed(3)}" transform="translate(0 ${((1 - p) * SLIDE).toFixed(3)})">${piece}</g>`);
+    for (const piece of pieces) markup = markup.replace(piece, () => `<g opacity="${p.toFixed(3)}" transform="translate(0 ${((1 - p) * slide).toFixed(3)})">${piece}</g>`);
   });
   const smile = progress(t, S.smile, Easing.inOut(Easing.cubic)) * 0.8;
   markup = poseAvatar(markup, avatarPose({ time: t, lookAt: { x: 0, y: 0 }, smile }, built.phase));
@@ -80,8 +83,8 @@ export function Assemble() {
 
   return (
     <Stage fadeIn={S.fadeIn} fadeOut={S.fadeOut}>
-      <Highlight y="530px" opacity={backdrop} />
-      <div style={{ position: "absolute", left: 610, top: 80, width: 700, height: 108, boxSizing: "border-box", borderRadius: 999, border: `2px solid rgba(242,242,240,${0.16 + press * 0.5})`, background: "#0e0f12", transform: `scale(${1 - press * 0.02})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 30px 0 46px", fontFamily: FONTS.text, fontSize: 56, fontWeight: 500, color: COLORS.white }}>
+      <Highlight y={`${at.face + face / 2}px`} opacity={backdrop} />
+      <div style={{ position: "absolute", left: "50%", marginLeft: -350, top: at.field, width: 700, height: 108, boxSizing: "border-box", borderRadius: 999, border: `2px solid rgba(242,242,240,${0.16 + press * 0.5})`, background: "#0e0f12", transform: `scale(${1 - press * 0.02})`, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 30px 0 46px", fontFamily: FONTS.text, fontSize: 56, fontWeight: 500, color: COLORS.white }}>
         <span style={{ whiteSpace: "pre" }}>
           {typed}
           <span style={{ display: "inline-block", width: 3, height: 56, marginLeft: 3, verticalAlign: "-10px", background: COLORS.white, opacity: caret ? 1 : 0 }} />
@@ -89,13 +92,13 @@ export function Assemble() {
         <span style={{ fontSize: 40, color: press > 0 ? COLORS.white : COLORS.grey }}>↵</span>
       </div>
       <AbsoluteFill style={{ alignItems: "center" }}>
-        <div style={{ marginTop: 260, opacity: backdrop }}>
-          <Svg markup={markup} size={FACE} />
+        <div style={{ marginTop: at.face, opacity: backdrop }}>
+          <Svg markup={markup} size={face} />
         </div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 850 }}>
-        <Words text="Generated from a name." at={S.captionAt} size={72} />
-        <Words text="The same, every time." at={S.captionAt + 0.45} size={72} color={COLORS.grey} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: at.caption }}>
+        <Words text="Generated from a name." at={S.captionAt} size={at.text} />
+        <Words text="The same, every time." at={S.captionAt + 0.45} size={at.text} color={COLORS.grey} />
       </div>
     </Stage>
   );

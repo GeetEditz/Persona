@@ -1,11 +1,12 @@
 import { Composition, Series } from "remotion";
-import { FPS, SCENES, SIZE } from "./config";
+import { FPS, HERO_LOOP, SCENES, SIZES, VERTICAL_CUT } from "./config";
 import { Assemble } from "./scenes/Assemble";
 import { Code } from "./scenes/Code";
 import { ColdOpen } from "./scenes/ColdOpen";
 import { EndCard } from "./scenes/EndCard";
 import { EveryName } from "./scenes/EveryName";
 import { Expressions } from "./scenes/Expressions";
+import { HeroLoop } from "./scenes/HeroLoop";
 import { Macro } from "./scenes/Macro";
 import { Product } from "./scenes/Product";
 import { Team } from "./scenes/Team";
@@ -25,22 +26,31 @@ const SHOTS = [
   ["EndCard", EndCard, SCENES.end],
 ] as const;
 
-function Film() {
+const FULL = SHOTS.map(([id, , scene]) => [id, scene.seconds] as const);
+const total = (cut: readonly (readonly [string, number])[]) => cut.reduce((n, [, seconds]) => n + frames(seconds), 0);
+
+function Cut({ cut }: { cut: readonly (readonly [string, number])[] }) {
   return (
     <Series>
-      {SHOTS.map(([id, Shot, scene]) => (
-        <Series.Sequence key={id} durationInFrames={frames(scene.seconds)}><Shot /></Series.Sequence>
-      ))}
+      {cut.map(([id, seconds]) => {
+        const Shot = SHOTS.find((shot) => shot[0] === id)![1];
+        return <Series.Sequence key={id} durationInFrames={frames(seconds)}><Shot /></Series.Sequence>;
+      })}
     </Series>
   );
 }
+const Film = () => <Cut cut={FULL} />;
+const Vertical = () => <Cut cut={VERTICAL_CUT} />;
 
 export function Root() {
-  const shared = { fps: FPS, ...SIZE };
+  const shared = { fps: FPS, ...SIZES.wide };
   return (
     <>
       {SHOTS.map(([id, Shot, scene]) => <Composition key={id} id={id} component={Shot} durationInFrames={frames(scene.seconds)} {...shared} />)}
-      <Composition id="Film" component={Film} durationInFrames={SHOTS.reduce((n, [, , scene]) => n + frames(scene.seconds), 0)} {...shared} />
+      <Composition id="Film" component={Film} durationInFrames={total(FULL)} {...shared} />
+      <Composition id="FilmSquare" component={Film} durationInFrames={total(FULL)} fps={FPS} {...SIZES.square} />
+      <Composition id="FilmVertical" component={Vertical} durationInFrames={total(VERTICAL_CUT)} fps={FPS} {...SIZES.vertical} />
+      <Composition id="HeroLoop" component={HeroLoop} durationInFrames={frames(HERO_LOOP.seconds)} {...shared} />
     </>
   );
 }

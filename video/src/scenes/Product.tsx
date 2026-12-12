@@ -3,6 +3,7 @@ import catalog from "persona-avatars/catalog";
 import { Easing, interpolate } from "remotion";
 import { SCENES, SITE_HOST } from "../config";
 import { Face } from "../lib/face";
+import { useLayout } from "../lib/layout";
 import { progress, Stage, useSeconds, Words } from "../lib/motion";
 import { FONTS } from "../lib/theme";
 
@@ -11,9 +12,6 @@ const INK = "#f2f2f0";
 const MUTED = "#9b9ea6";
 const LINE = "rgba(242,242,240,0.12)";
 const SHAPES: AvatarShape[] = ["auto", "circle", "squircle", "square"];
-const BROWSER = { width: 1500, height: 800 };
-/** Where the cursor goes, in browser pixels: the squircle button, the palette button, ocean. */
-const AT = { shape: { x: 735, y: 742 }, menu: { x: 975, y: 742 }, ocean: { x: 915, y: 566 } };
 
 const Dots = ({ colors }: { colors: readonly string[] }) => (
   <span style={{ display: "inline-flex" }}>
@@ -25,6 +23,17 @@ const pill = { display: "flex", alignItems: "center", gap: 10, height: 62, boxSi
 /** The /library page, rebuilt with real portraits. */
 export function Product() {
   const t = useSeconds();
+  const { width, kind, pick } = useLayout();
+  const wide = kind === "wide";
+  const BROWSER = { width: pick(1500, 1000, 1000), height: pick(800, 910, 1200) };
+  const dockTop = BROWSER.height - 90;
+  // The dock is centred: a 398px shape pill, a gap, a 190px palette pill. The cursor aims from that.
+  const left = (BROWSER.width - 602) / 2;
+  const AT = {
+    shape: { x: left + 296, y: dockTop + 32 },
+    menu: { x: left + 507, y: dockTop + 32 },
+    ocean: { x: left + 477, y: dockTop - 142 },
+  };
   const shape: AvatarShape = t >= S.shapeAt ? "squircle" : "auto";
   const colors = t >= S.paletteAt ? ("ocean" as const) : undefined;
   const menu = t >= S.menuAt && t < S.paletteAt;
@@ -36,14 +45,14 @@ export function Product() {
 
   return (
     <Stage fadeIn={S.fadeIn} fadeOut={S.fadeOut}>
-      <div style={{ position: "absolute", left: (1920 - BROWSER.width) / 2, top: 80, ...BROWSER, perspective: 2400 }}>
+      <div style={{ position: "absolute", left: (width - BROWSER.width) / 2, top: pick(80, 24, 240), ...BROWSER, perspective: 2400 }}>
         <div style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", borderRadius: 24, border: "1px solid rgba(255,255,255,0.18)", background: "#000", fontFamily: FONTS.text, color: INK, transform: `rotateY(${interpolate(glide, [0, 1], [-7, 5])}deg) rotateX(2deg) scale(${interpolate(glide, [0, 1], [0.97, 1.02])})` }}>
           <div style={{ height: 58, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", background: "#0e0f12", borderBottom: `1px solid ${LINE}` }}>
             {[0, 1, 2].map((i) => <i key={i} style={{ width: 14, height: 14, borderRadius: 7, background: "#2c2c30" }} />)}
             <span style={{ margin: "0 auto", padding: "7px 90px", borderRadius: 999, background: "#16171b", color: MUTED, fontSize: 19 }}>{SITE_HOST}/library</span>
           </div>
 
-          <div style={{ position: "absolute", left: 110, top: 96, width: 600 }}>
+          <div style={{ position: "absolute", left: wide ? 110 : 60, top: 96, width: wide ? 600 : 880 }}>
             <div style={{ fontFamily: FONTS.title, fontWeight: 800, fontSize: 82, letterSpacing: "-0.04em", lineHeight: 1 }}>Library</div>
             <div style={{ display: "flex", gap: 18, marginTop: 16, fontSize: 19, color: MUTED }}><span>persona-avatars</span><span>{catalog.length} pinned portraits</span><span>endless from names</span></div>
             <div style={{ marginTop: 44, fontFamily: FONTS.title, fontWeight: 700, fontSize: 28 }}>Try a name</div>
@@ -53,10 +62,10 @@ export function Product() {
             </div>
           </div>
 
-          <div style={{ position: "absolute", left: 800, top: 112, width: 600 }}>
+          <div style={{ position: "absolute", left: wide ? 800 : 60, top: wide ? 112 : 612, width: wide ? 600 : 880 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: FONTS.title, fontWeight: 700, fontSize: 28 }}>Executive <span style={{ fontFamily: FONTS.text, fontWeight: 400, fontSize: 19, color: MUTED }}>{catalog.length} of {catalog.length}</span></div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", rowGap: 30, marginTop: 30, justifyItems: "center" }}>
-              {catalog.slice(0, 16).map((entry, i) => (
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${wide ? 4 : 6}, 1fr)`, rowGap: 30, marginTop: 30, justifyItems: "center" }}>
+              {catalog.slice(0, pick(16, 12, 24)).map((entry, i) => (
                 <div key={entry.id} style={{ display: "grid", justifyItems: "center", gap: 10 }}>
                   <Face look={{ avatar: entry.id, shape, colors }} size={112} controls={{ time: t + i * 0.41 }} />
                   <span style={{ fontSize: 18, color: MUTED }}>{entry.name}</span>
@@ -65,7 +74,7 @@ export function Product() {
             </div>
           </div>
 
-          <div style={{ position: "absolute", left: 0, right: 0, top: 710, display: "flex", justifyContent: "center", gap: 14 }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: dockTop, display: "flex", justifyContent: "center", gap: 14 }}>
             <div style={pill}>
               <span style={{ width: 120, textAlign: "center", fontFamily: FONTS.title, fontWeight: 700, fontSize: 20, textTransform: "capitalize" }}>{shape}</span>
               {SHAPES.map((option) => (
@@ -80,19 +89,19 @@ export function Product() {
             </div>
           </div>
           {menu && (
-            <div style={{ position: "absolute", left: 790, top: 484, width: 280, padding: 10, borderRadius: 24, border: `1px solid ${LINE}`, background: "#0e0f12", display: "grid", gap: 4, fontFamily: FONTS.title, fontWeight: 600, fontSize: 19, textTransform: "capitalize", opacity: progress(t, [S.menuAt, S.menuAt + 0.15]) }}>
+            <div style={{ position: "absolute", left: AT.menu.x - 140, top: dockTop - 226, width: 280, padding: 10, borderRadius: 24, border: `1px solid ${LINE}`, background: "#0e0f12", display: "grid", gap: 4, fontFamily: FONTS.title, fontWeight: 600, fontSize: 19, textTransform: "capitalize", opacity: progress(t, [S.menuAt, S.menuAt + 0.15]) }}>
               {(["editorial", "ocean", "earth"] as const).map((key) => (
                 <span key={key} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 18px", borderRadius: 14, background: key === "ocean" && t > S.paletteAt - 0.3 ? "#26272c" : "transparent" }}><Dots colors={PALETTES[key]} />{key}</span>
               ))}
             </div>
           )}
-          <svg width="34" height="34" viewBox="0 0 24 24" style={{ position: "absolute", left: move("x", 1200), top: move("y", 520), transform: `scale(${pressed ? 0.85 : 1})`, transformOrigin: "0 0" }}>
+          <svg width="34" height="34" viewBox="0 0 24 24" style={{ position: "absolute", left: move("x", BROWSER.width * 0.8), top: move("y", BROWSER.height * 0.6), transform: `scale(${pressed ? 0.85 : 1})`, transformOrigin: "0 0" }}>
             <path d="M3 2l7.5 19 2.4-7.6L20.5 11z" fill="#fff" stroke="#000" strokeWidth="1.4" strokeLinejoin="round" />
           </svg>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 938 }}>
-        <Words text="Make yours." at={S.captionAt} size={80} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: pick(938, 966, 1540) }}>
+        <Words text="Make yours." at={S.captionAt} size={pick(80, 76, 112)} />
       </div>
     </Stage>
   );
