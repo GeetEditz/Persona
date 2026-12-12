@@ -34,6 +34,17 @@ interface Props {
 
 export default function LibraryDock({ shape, palette, onShape, onPalette }: Props) {
   const [open, setOpen] = useState(false);
+  // Small at the top of the page; full size once the visitor scrolls, points at it or tabs into it.
+  const [scrolled, setScrolled] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  const compact = !scrolled && !engaged && !open;
+
+  useEffect(() => {
+    const update = () => setScrolled(scrollY > 120);
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, []);
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -57,10 +68,17 @@ export default function LibraryDock({ shape, palette, onShape, onPalette }: Prop
   }, [open]);
 
   return (
-    <div className="dock">
+    <div
+      className="dock"
+      data-compact={compact ? "" : undefined}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setEngaged(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setEngaged(false)}
+      onFocus={() => setEngaged(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setEngaged(false)}
+    >
       <div className="dock-pill">
         <span className="dock-label" aria-hidden="true">{shape}</span>
-        <div className="dock-switch" role="group" aria-label="Avatar shape" style={{ "--i": SHAPES.indexOf(shape) } as CSSProperties}>
+        <div className="dock-switch" role="group" aria-label="Avatar shape" style={{ "--i": compact ? 0 : SHAPES.indexOf(shape) } as CSSProperties}>
           <span className="dock-thumb" aria-hidden="true" />
           {SHAPES.map((option) => (
             <button key={option} type="button" aria-pressed={shape === option} aria-label={option} title={option} onClick={() => onShape(option)}>
@@ -83,7 +101,7 @@ export default function LibraryDock({ shape, palette, onShape, onPalette }: Prop
         )}
         <button ref={trigger} type="button" className="dock-palette" aria-expanded={open} aria-label={`Colour palette: ${palette}`} onClick={() => setOpen((o) => !o)}>
           <Dots of={palette} />
-          <span>{palette}</span>
+          <span className="dock-name">{palette}</span>
           <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m2.5 7.5 3.5-3.5 3.5 3.5" />
           </svg>
