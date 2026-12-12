@@ -1,0 +1,43 @@
+/**
+ * Every motion value lives here. CSS keyframes are generated from it (css.ts), and frame-by-frame
+ * export will read the same tables, so the two cannot drift apart.
+ */
+import type { AvatarState } from "./types.js";
+
+export interface Pose {
+  gaze?: readonly [number, number];
+  brows?: number;
+  /** Head tilt in degrees. */
+  tilt?: number;
+}
+
+export const POSES: Readonly<Record<AvatarState, Pose>> = {
+  idle: {},
+  happy: {},
+  talking: {},
+  thinking: { gaze: [1.7, -1.4], brows: -1.4 },
+  listening: { brows: -1, tilt: 3 },
+};
+
+export const BREATHE = { seconds: 4.5, lift: 1.5 };
+export const BLINK_MS = 110;
+
+/** Seconds between blinks, per loop. Irregular on purpose; every gap is within 2.5-6.5s. */
+export const BLINK_GAPS: readonly (readonly number[])[] = [
+  [3.1, 5.6, 2.7],
+  [4.4, 2.6, 6.2, 3.3],
+  [5.9, 3.4, 4.8, 2.9],
+  [2.8, 6.4, 3.7, 5.1, 2.5],
+];
+
+/** [percent of loop, x, y] */
+export const GLANCE = {
+  seconds: 11,
+  stops: [[0, 0, 0], [22, 0, 0], [24, 1.3, 0], [33, 1.3, 0], [35, 0, 0], [61, 0, 0], [63, -1.3, 0.3], [70, -1.3, 0.3], [72, 0, 0], [100, 0, 0]] as const,
+};
+export const SMILE = { seconds: 14, inAt: 62, holdFrom: 65, holdTo: 80, outAt: 83 };
+export const GLINT = { seconds: 6, sweepTo: 12, travel: 52 };
+export const TALK = { seconds: 0.72, frames: ["talk1", "talk2", "talk1", "talk3", "talk2", "neutral"] as const };
+
+/** Animation start offsets, one per data-pa-phase value, so a group never moves in step. */
+export const PHASES = [0, 1.7, 3.1, 4.9, 6.3, 7.8, 9.4, 11.2] as const;

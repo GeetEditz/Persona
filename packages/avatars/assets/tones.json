@@ -1,0 +1,225 @@
+{
+  "sentinels": {
+    "skin": "#E2AD88",
+    "skinShade": "#C98F6C",
+    "blush": "#D9837A",
+    "lip": "#B8706A",
+    "hair": "#2B2220",
+    "hairShade": "#17100F",
+    "brow": "#2A1F1C",
+    "iris": "#4A3023",
+    "outfit": "#27344F",
+    "outfitShade": "#1C263B",
+    "outfitLight": "#31405F",
+    "shirt": "#F4F2EE",
+    "shirtShade": "#DAD6CF",
+    "tie": "#7B2D3A",
+    "tieShade": "#5F222D",
+    "accent": "#C9A45C",
+    "frame": "#3A3A40"
+  },
+  "fixed": [
+    "#FFFFFF",
+    "#000000",
+    "#F6F3F0",
+    "#241816",
+    "#5B2B2E",
+    "#FBF8F4"
+  ],
+  "colors": {
+    "skin": {
+      "t1": {
+        "skin": "#F6D5C0",
+        "skinShade": "#E5B79D",
+        "blush": "#E58F86",
+        "lip": "#C97A74"
+      },
+      "t2": {
+        "skin": "#EFC7A8",
+        "skinShade": "#D9A684",
+        "blush": "#DF857A",
+        "lip": "#BF716A"
+      },
+      "t3": {
+        "skin": "#E2AD88",
+        "skinShade": "#C98F6C",
+        "blush": "#D3766C",
+        "lip": "#AF635C"
+      },
+      "t4": {
+        "skin": "#CE956C",
+        "skinShade": "#B07752",
+        "blush": "#BE655A",
+        "lip": "#9C5750"
+      },
+      "t5": {
+        "skin": "#B47C57",
+        "skinShade": "#966241",
+        "blush": "#A55246",
+        "lip": "#8A4A45"
+      },
+      "t6": {
+        "skin": "#96623F",
+        "skinShade": "#7A4C30",
+        "blush": "#8C3F36",
+        "lip": "#773D39"
+      },
+      "t7": {
+        "skin": "#7A4B32",
+        "skinShade": "#603825",
+        "blush": "#78332D",
+        "lip": "#6A3331"
+      },
+      "t8": {
+        "skin": "#5C3826",
+        "skinShade": "#45281B",
+        "blush": "#672B27",
+        "lip": "#7A403C"
+      }
+    },
+    "hairColor": {
+      "black": {
+        "hair": "#221C1D",
+        "hairShade": "#110D0E",
+        "brow": "#1D1718"
+      },
+      "darkbrown": {
+        "hair": "#3B2A22",
+        "hairShade": "#241812",
+        "brow": "#2E201A"
+      },
+      "brown": {
+        "hair": "#5E4030",
+        "hairShade": "#43291E",
+        "brow": "#4A3025"
+      },
+      "auburn": {
+        "hair": "#7A3E2B",
+        "hairShade": "#57291D",
+        "brow": "#5E3224"
+      },
+      "blonde": {
+        "hair": "#C39A5F",
+        "hairShade": "#9C7643",
+        "brow": "#8A6B42"
+      },
+      "grey": {
+        "hair": "#A7A5A3",
+        "hairShade": "#807D7C",
+        "brow": "#6F6B69"
+      }
+    },
+    "iris": {
+      "darkbrown": {
+        "iris": "#3A2318"
+      },
+      "brown": {
+        "iris": "#63402A"
+      },
+      "hazel": {
+        "iris": "#7A6235"
+      },
+      "blue": {
+        "iris": "#4C6E8E"
+      },
+      "green": {
+        "iris": "#57705A"
+      }
+    },
+    "outfitColor": {
+      "navy": {
+        "outfit": "#27344F",
+        "outfitShade": "#1B253B",
+        "outfitLight": "#33436A"
+      },
+      "charcoal": {
+        "outfit": "#3B3E45",
+        "outfitShade": "#2A2C32",
+        "outfitLight": "#4A4E57"
+      },
+      "olive": {
+        "outfit": "#56593C",
+        "outfitShade": "#3F422B",
+        "outfitLight": "#676A49"
+      },
+      "burgundy": {
+        "outfit": "#6E2F3D",
+        "outfitShade": "#53212C",
+        "outfitLight": "#833B4B"
+      },
+      "camel": {
+        "outfit": "#B08A5E",
+        "outfitShade": "#916F47",
+        "outfitLight": "#C09A6D"
+      }
+    },
+    "shirtColor": {
+      "white": {
+        "shirt": "#F4F2EE",
+        "shirtShade": "#D6D2CB"
+      },
+      "ivory": {
+        "shirt": "#EDE3D0",
+        "shirtShade": "#D2C5AC"
+      },
+      "paleblue": {
+        "shirt": "#CFDEEC",
+        "shirtShade": "#B0C3D8"
+      }
+    },
+    "tieColor": {
+      "burgundy": {
+        "tie": "#7B2D3A",
+        "tieShade": "#5F222D"
+      },
+      "navy": {
+        "tie": "#263A66",
+        "tieShade": "#1B2A4C"
+      },
+      "slate": {
+        "tie": "#54606E",
+        "tieShade": "#3F4853"
+      },
+      "olive": {
+        "tie": "#5C6134",
+        "tieShade": "#444826"
+      }
+    },
+    "metal": {
+      "gold": {
+        "accent": "#C9A45C"
+      },
+      "silver": {
+        "accent": "#B9BEC6"
+      }
+    },
+    "frameColor": {
+      "graphite": {
+        "frame": "#35363C"
+      },
+      "tortoise": {
+        "frame": "#6B4631"
+      },
+      "steel": {
+        "frame": "#6E7682"
+      }
+    },
+    "background": {
+      "mist": {
+        "bg": "#D9E2EB"
+      },
+      "sand": {
+        "bg": "#EADFCD"
+      },
+      "sage": {
+        "bg": "#D5E0D4"
+      },
+      "blush": {
+        "bg": "#EDD9D5"
+      },
+      "stone": {
+        "bg": "#DEDCD8"
+      }
+    }
+  }
+}

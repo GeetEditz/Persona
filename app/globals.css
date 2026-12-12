@@ -1,0 +1,5 @@
+:root { color-scheme: light; --page: #ffffff; --ink: #1a1c20; --soft: #6b7079; --line: #e3e5e9; --card: #f7f8f9; }
+:root[data-theme="dark"] { color-scheme: dark; --page: #111317; --ink: #e7e9ee; --soft: #9aa0ab; --line: #2a2e36; --card: #181b20; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+a { color: inherit; }
+.shell { max-width: 1400px; margin: 0 auto; padding: 32px 20px 96px; }

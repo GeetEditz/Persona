@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="body">
+<g transform="translate(0 -3)">
+  <path fill="#27344F" d="M18 166C19 138 28 123.5 47 117.5L69 108L80 113L91 108L113 117.5C132 123.5 141 138 142 166Z"/>
+  <path fill="#1C263B" d="M113 117.5C132 123.5 141 138 142 166H118C119.5 143 113 128 101 112.3Z"/>
+  <path d="M41 130C37.6 141 36.6 153 37 166" fill="none" stroke="#1C263B" stroke-width="1.1"/>
+  <path d="M119 130C122.4 141 123.4 153 123 166" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1.1"/>
+  <path fill="#F4F2EE" d="M68.6 108.4L80 152L91.4 108.4L87 104H73Z"/>
+  <path fill="#DAD6CF" d="M87 104L91.4 108.4L80 152V140Z"/>
+  <path d="M80 118V150" fill="none" stroke="#DAD6CF" stroke-width="0.9"/>
+</g>
+</g>
+<g data-layer="collar">
+<g transform="translate(0 -3)">
+  <path fill="#000000" fill-opacity="0.12" d="M70.4 102L80 114.6L73 121L65 108ZM89.6 102L80 114.6L87 121L95 108Z"/>
+  <path fill="#F4F2EE" d="M70.6 100.6L80 112.6L73 118.8L65.8 106.4Z"/>
+  <path fill="#F4F2EE" d="M89.4 100.6L80 112.6L87 118.8L94.2 106.4Z"/>
+  <path fill="#DAD6CF" d="M89.4 100.6L94.2 106.4L87 118.8L86.4 118Z"/>
+</g>
+</g>
+<g data-layer="lapel">
+<g transform="translate(0 -3)">
+  <path fill="#31405F" d="M69.4 108L62.6 111.4L65.4 122.6L59.6 125.4C64 135 72 147 80 157V150C75.4 137 71.6 122 69.4 108Z"/>
+  <path fill="#31405F" d="M90.6 108L97.4 111.4L94.6 122.6L100.4 125.4C96 135 88 147 80 157V150C84.6 137 88.4 122 90.6 108Z"/>
+  <path fill="#000000" fill-opacity="0.16" d="M90.6 108L97.4 111.4L94.6 122.6L100.4 125.4C96 135 88 147 80 157V153C86 144 92 133 95.8 126.4L91.6 122.4L93.8 112.6Z"/>
+  <circle cx="80" cy="159" r="2.1" fill="#1C263B"/><circle cx="79.5" cy="158.5" r="0.7" fill="#FFFFFF" fill-opacity="0.3"/>
+</g>
+</g>
+</svg>

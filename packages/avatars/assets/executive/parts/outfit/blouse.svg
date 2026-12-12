@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="body">
+<g transform="translate(0 -3)">
+  <path fill="#27344F" d="M18 166C19 139 29 125 48 119L70 108L80 134L90 108L112 119C131 125 141 139 142 166Z"/>
+  <path fill="#1C263B" d="M112 119C131 125 141 139 142 166H119C120 144 113 129 101 113.4Z"/>
+  <path d="M45 132C42 142 41 154 41.4 166M115 132C118 142 119 154 118.6 166" fill="none" stroke="#1C263B" stroke-width="1.1"/>
+  <path d="M80 134V166" fill="none" stroke="#1C263B" stroke-width="1"/>
+  <path fill="#E2AD88" d="M70 101C70.6 111 74 123 80 134C86 123 89.4 111 90 101Z"/>
+  <path fill="#C98F6C" fill-opacity="0.5" d="M90 101C89.4 111 86 123 80 134C84 122 86.4 112 86.6 101Z"/>
+  <circle cx="80" cy="141" r="1.3" fill="#31405F"/><circle cx="80" cy="152" r="1.3" fill="#31405F"/>
+</g>
+</g>
+<g data-layer="collar">
+<g transform="translate(0 -3)">
+  <path fill="#31405F" d="M70.4 101.6C71 110 74.6 122 80 134L72.6 132C66.6 126 63.6 117 63.4 110.4Z"/>
+  <path fill="#31405F" d="M89.6 101.6C89 110 85.4 122 80 134L87.4 132C93.4 126 96.4 117 96.6 110.4Z"/>
+  <path fill="#000000" fill-opacity="0.14" d="M89.6 101.6L96.6 110.4C96.4 117 93.4 126 87.4 132L80 134C90 126 94 114 89.6 101.6Z"/>
+</g>
+</g>
+</svg>

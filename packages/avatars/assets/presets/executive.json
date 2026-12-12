@@ -1,0 +1,226 @@
+{
+  "families": {
+    "tailored": {
+      "hair": {
+        "side-part": 1,
+        "swept": 1
+      },
+      "beard": {
+        "none": 3,
+        "short": 1,
+        "stubble": 1
+      },
+      "outfit": {
+        "blazer": 1
+      },
+      "tie": {
+        "none": 1,
+        "classic": 1
+      },
+      "glasses": {
+        "none": 3,
+        "rectangular": 1,
+        "round": 1
+      },
+      "earrings": {
+        "none": 1
+      },
+      "face": {
+        "angular": 2,
+        "oval": 1
+      },
+      "brows": {
+        "straight": 2,
+        "soft": 1
+      },
+      "mouth": {
+        "natural": 1
+      }
+    },
+    "soft": {
+      "hair": {
+        "bob": 1,
+        "natural": 1
+      },
+      "beard": {
+        "none": 1
+      },
+      "outfit": {
+        "blazer": 1,
+        "blouse": 1,
+        "turtleneck": 1
+      },
+      "tie": {
+        "none": 1
+      },
+      "glasses": {
+        "none": 3,
+        "rectangular": 1,
+        "round": 1
+      },
+      "earrings": {
+        "none": 1,
+        "studs": 2,
+        "hoops": 1
+      },
+      "face": {
+        "soft": 2,
+        "oval": 1
+      },
+      "brows": {
+        "arched": 1,
+        "soft": 1
+      },
+      "mouth": {
+        "natural": 1,
+        "full": 1
+      }
+    }
+  },
+  "rules": {
+    "partTones": {
+      "hair": {
+        "natural": [
+          "t5",
+          "t6",
+          "t7",
+          "t8"
+        ]
+      }
+    },
+    "hairColorTones": {
+      "brown": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "auburn": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "blonde": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "weights": {
+      "hairColor": {
+        "black": 4,
+        "darkbrown": 3,
+        "brown": 2,
+        "auburn": 1,
+        "blonde": 2,
+        "grey": 1
+      }
+    }
+  },
+  "presets": [
+    {
+      "id": "aarav",
+      "name": "Aarav",
+      "recipe": {
+        "skin": "t4",
+        "face": "angular",
+        "eyes": "almond",
+        "iris": "darkbrown",
+        "brows": "straight",
+        "nose": "straight",
+        "mouth": "natural",
+        "hair": "side-part",
+        "hairColor": "black",
+        "beard": "short",
+        "glasses": "none",
+        "frameColor": "graphite",
+        "earrings": "none",
+        "metal": "silver",
+        "outfit": "blazer",
+        "outfitColor": "navy",
+        "shirtColor": "white",
+        "tie": "classic",
+        "tieColor": "burgundy",
+        "background": "mist"
+      }
+    },
+    {
+      "id": "mei",
+      "name": "Mei",
+      "recipe": {
+        "skin": "t2",
+        "face": "soft",
+        "eyes": "soft",
+        "iris": "darkbrown",
+        "brows": "soft",
+        "nose": "straight",
+        "mouth": "natural",
+        "hair": "bob",
+        "hairColor": "black",
+        "beard": "none",
+        "glasses": "round",
+        "frameColor": "tortoise",
+        "earrings": "studs",
+        "metal": "silver",
+        "outfit": "turtleneck",
+        "outfitColor": "charcoal",
+        "shirtColor": "ivory",
+        "tie": "none",
+        "tieColor": "slate",
+        "background": "sand"
+      }
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "recipe": {
+        "skin": "t7",
+        "face": "oval",
+        "eyes": "almond",
+        "iris": "darkbrown",
+        "brows": "arched",
+        "nose": "broad",
+        "mouth": "full",
+        "hair": "natural",
+        "hairColor": "black",
+        "beard": "none",
+        "glasses": "none",
+        "frameColor": "graphite",
+        "earrings": "hoops",
+        "metal": "gold",
+        "outfit": "blouse",
+        "outfitColor": "burgundy",
+        "shirtColor": "ivory",
+        "tie": "none",
+        "tieColor": "burgundy",
+        "background": "sage"
+      }
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas",
+      "recipe": {
+        "skin": "t1",
+        "face": "angular",
+        "eyes": "almond",
+        "iris": "blue",
+        "brows": "straight",
+        "nose": "straight",
+        "mouth": "natural",
+        "hair": "swept",
+        "hairColor": "grey",
+        "beard": "none",
+        "glasses": "rectangular",
+        "frameColor": "graphite",
+        "earrings": "none",
+        "metal": "silver",
+        "outfit": "blazer",
+        "outfitColor": "camel",
+        "shirtColor": "paleblue",
+        "tie": "none",
+        "tieColor": "navy",
+        "background": "stone"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g data-layer="glasses">
+  <defs><clipPath id="__uid__-lens"><circle cx="70.3" cy="65.8" r="7.4"/><circle cx="89.7" cy="65.8" r="7.4"/></clipPath></defs>
+  <g fill="#FFFFFF" fill-opacity="0.08" stroke="#3A3A40" stroke-width="1.15">
+    <circle cx="70.3" cy="65.8" r="7.4"/><circle cx="89.7" cy="65.8" r="7.4"/>
+  </g>
+  <path d="M77.6 64.4Q80 62.6 82.4 64.4M62.9 65L55.4 63.2M97.1 65L104.6 63.2" fill="none" stroke="#3A3A40" stroke-width="1.1" stroke-linecap="round"/>
+  <g clip-path="url(#__uid__-lens)"><g data-part="glint" opacity="0"><path fill="#FFFFFF" fill-opacity="0.6" d="M55 76L62 56H66L59 76Z"/><path fill="#FFFFFF" fill-opacity="0.35" d="M62 76L69 56H70.6L63.6 76Z"/></g></g>
+</g>
+</svg>
