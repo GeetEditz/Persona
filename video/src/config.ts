@@ -17,7 +17,7 @@ export const SCENES = {
     /** The push-in ends here; shot 2 starts from the same framing. */
     endScale: 1.06,
   },
-  everyName: { seconds: 5, pull: [0, 3.4], first: 1.0, second: 2.3, fadeOut: [4.6, 5] },
+  everyName: { seconds: 5, pull: [0, 2.2], first: 1.8, second: 2.8, fadeOut: [4.6, 5] },
   assemble: {
     seconds: 6,
     fadeIn: [0, 0.3],
