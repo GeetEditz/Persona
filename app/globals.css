@@ -96,3 +96,11 @@ svg[aria-hidden="true"]:focus { outline: none; }
 /* dev pages */
 :root { --page: var(--paper); --soft: var(--muted); --card: var(--surface-2); }
 .shell { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+@media (max-width: 480px) {
+  .nav { padding: 0 12px; }
+  .nav .brand { font-size: 0; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 9px; }
+  .nav .gh { width: 34px; padding: 0 0 1px; justify-content: center; gap: 0; font-size: 0; }
+}

@@ -3,8 +3,7 @@
 // Joined "Docs" + install control. Adapted from Winkfold (MIT, see NOTICE).
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
-import { STAR_NUDGE_EVENT } from "./github-button";
+import { COPIED_EVENT, INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
 
 export default function PillActions() {
   const [hover, setHover] = useState<"docs" | "command" | null>(null);
@@ -21,7 +20,7 @@ export default function PillActions() {
       result = "error";
     }
     setStatus(result);
-    if (result === "copied") dispatchEvent(new Event(STAR_NUDGE_EVENT));
+    if (result === "copied") dispatchEvent(new Event(COPIED_EVENT));
     window.clearTimeout(reset.current);
     reset.current = window.setTimeout(() => setStatus("idle"), 1800);
   };

@@ -84,6 +84,19 @@ import "persona-avatars/styles.css";
 
 <p align="center"><img src="docs/readme/palettes.svg" width="100%" alt="The seven background palettes" /></p>
 
+## Blips: mascots for AI agents
+
+Eight soft blobs with idle, thinking, talking, listening, happy, working and error states.
+
+```tsx
+import Avatar from "persona-avatars/blips";
+
+<Avatar avatar="blips/chatty" state="thinking" interactive />
+<Avatar agent="research" />
+```
+
+See them at [persona.aceternal.in/blips](https://persona.aceternal.in/blips).
+
 ## Brand mark
 
 The logo is built on the same rig: it blinks, follows the pointer, winks when clicked, and has `thinking`, `talking` and `loading` states.
@@ -166,7 +179,7 @@ packages/avatars/    the library: art, engine, React renderer, tests
 
 - [x] Executive pack
 - [ ] Studio pack for very small sizes
-- [ ] Assistant pack
+- [x] Blips: mascots for AI agents
 - [ ] `/create` builder with SVG, PNG, GIF and React export
 - [ ] `<persona-avatar>` web component
 - [x] First npm release

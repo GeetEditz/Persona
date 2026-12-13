@@ -8,6 +8,7 @@ import { SketchFace } from "./sketch-face";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import Mascot from "./mascot";
 import PillActions from "./pill-actions";
+import { BlipsAnnounce } from "./blips-announce";
 
 const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
 // Sharp squares look heavy next to the round shapes, so the homepage leaves them to the library.
@@ -58,6 +59,7 @@ export default function Hero() {
     <section className="hero">
       <div className="hero-dots" aria-hidden="true" />
       <div className="hero-copy">
+        <BlipsAnnounce />
         <h1 className="headline">
           <span className="blur-in">Every name,</span>
           <span>

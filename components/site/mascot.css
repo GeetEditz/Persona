@@ -9,3 +9,12 @@
 .mascot-sole, .mascot-cuff { fill: #CFC4FF; stroke: var(--mascot-ink); stroke-width: 1.7; stroke-linejoin: round; }
 .mascot-seam { fill: none; stroke: var(--mascot-ink); stroke-width: 1.2; stroke-linecap: round; }
 .mascot-ink { fill: none; stroke: #0B0910; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Out on the banner it sits above the card, and lets the pointer through so the card stays open. */
+.mascot[data-out] > svg g { pointer-events: none; }
+.actions-wrap:has(.mascot[data-out]) { position: relative; z-index: 41; }
+.mascot-rope path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mascot-rope-shadow { stroke: rgb(20 10 60 / 0.28); stroke-width: 7; translate: 4px 6px; }
+.mascot-rope-edge { stroke: #5c3d1e; stroke-width: 7.4; }
+.mascot-rope-core { stroke: #c89b5e; stroke-width: 4.8; }
+.mascot-rope-dark { stroke: #7a5328; stroke-width: 1.7; }
+.mascot-rope-light { stroke: #efd7a6; stroke-width: 1.5; }

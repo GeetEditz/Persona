@@ -1,0 +1,42 @@
+/* The banner keeps its own sky in both site themes. */
+.blips-hero { position: relative; container-type: inline-size; height: clamp(440px, 80vh, 780px); margin: 0 16px; overflow: hidden; border-radius: 28px; isolation: isolate; }
+.blips-sky { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#4b2bff 0%, #a36bff 48%, #ffe9f3 100%); }
+.blips-word { display: flex; justify-content: center; margin: 0; padding-top: 2.5cqw; color: #fff; font-size: min(23cqw, 34vh); line-height: 1; letter-spacing: -0.035em; }
+.blips-letter { position: relative; display: inline-block; white-space: pre; }
+/* Sits where the letter's own dot would be. */
+.blips-dot { position: absolute; left: calc(50% + 0.0175em); top: 0.072em; width: 0.21em; height: 0.21em; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ff9a86, #ff6f59 70%); box-shadow: 0 0 0.05em rgb(255 111 89 / 0.8); }
+.blips-dot::after { content: ""; position: absolute; inset: 0; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
+.blips-word:hover .blips-dot { filter: brightness(1.25); }
+
+/* They peek up from the bottom edge, placed as on the artwork. */
+.blips-row { display: contents; }
+.blips-cast { position: absolute; bottom: 0; left: calc(var(--x) - var(--w) / 2); width: var(--w); margin-bottom: calc(var(--w) * var(--cut) * -1); rotate: var(--tilt); }
+.blips-tempo { --x: 9%; --w: 25%; --cut: 0.24; --tilt: -9deg; z-index: 1; }
+.blips-seeker { --x: 28%; --w: 29%; --cut: 0.17; --tilt: -8deg; z-index: 2; }
+.blips-chatty { --x: 50%; --w: 37%; --cut: 0.13; --tilt: -4deg; z-index: 3; }
+.blips-spark { --x: 72%; --w: 31%; --cut: 0.18; --tilt: 8deg; z-index: 2; }
+.blips-coder { --x: 91.5%; --w: 26%; --cut: 0.24; --tilt: 8deg; z-index: 1; }
+
+@media (max-width: 640px) {
+  .blips-hero { height: clamp(360px, 122vw, 560px); margin: 0 8px; }
+  .blips-word { font-size: 38cqw; padding-top: 10cqw; }
+  .blips-tempo, .blips-coder { display: none; }
+  .blips-seeker { --x: 17%; --w: 60%; }
+  .blips-chatty { --x: 50%; --w: 86%; }
+  .blips-spark { --x: 84%; --w: 62%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blips-sky { animation: blips-hue 20s ease-in-out infinite alternate; }
+  .blips-letter { animation: blips-rise 700ms var(--ease) calc(var(--i) * 40ms) backwards; }
+  .blips-cast { animation: blips-pop 800ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(250ms + var(--order) * 90ms) backwards; }
+  .blips-dot { animation: blips-glow 2.4s ease-in-out 1.2s infinite, blips-drop 600ms cubic-bezier(0.34, 1.8, 0.64, 1) 900ms backwards; }
+  .blips-word:hover .blips-dot::after { animation: blips-ripple 700ms ease-out; }
+}
+.blips-hero[data-off] * { animation-play-state: paused !important; }
+@keyframes blips-hue { from { filter: hue-rotate(-6deg); } to { filter: hue-rotate(6deg); } }
+@keyframes blips-rise { from { opacity: 0; translate: 0 0.25em; filter: blur(10px); } }
+@keyframes blips-pop { from { translate: 0 110%; scale: 0.9 1.1; } }
+@keyframes blips-glow { 50% { scale: 1.06; box-shadow: 0 0 0.09em rgb(255 111 89 / 0.6); } }
+@keyframes blips-drop { from { opacity: 0; translate: -50% -0.5em; } }
+@keyframes blips-ripple { from { opacity: 0.9; scale: 1; } to { opacity: 0; scale: 2.6; } }

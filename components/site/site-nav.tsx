@@ -9,6 +9,7 @@ import NavActions from "./nav-actions";
 
 const LINKS = [
   { href: "/library", label: "Library" },
+  { href: "/blips", label: "Blips" },
   { href: "/docs", label: "Docs" },
 ];
 

@@ -15,3 +15,9 @@ export const SAMPLE_NAMES = [
 ];
 
 export const X_URL = "https://x.com/geetmore__";
+/** Fired when the install command is copied, so the mascot can cheer. */
+export const COPIED_EVENT = "persona:copied";
+/** Sent with the Blips banner element when it opens, and with null when it closes. */
+export const BANNER_EVENT = "persona:banner";
+/** Sent with the id of the Blip the mascot is standing on, or null. */
+export const REACH_EVENT = "persona:reach";

@@ -2,13 +2,15 @@
 
 // The brand mark with legs and gloves, living on the hero buttons: it peeks out from behind Docs,
 // climbs up, walks, trips into the join, picks itself up, hops out and sits down. Clicking it gets a
-// run of cute faces.
+// run of cute faces, and while the Blips banner is showing it goes over for a walk on them.
 //
 // The routine and its timing are adapted from Winkfold's bridge-walker (MIT, Copyright (c) 2026
 // Aditya, see NOTICE). The character, gloves, shoes and drawing code are Persona's.
 import { memo, useEffect, useRef } from "react";
 import BrandMark from "./brand-mark";
-import { STAR_NUDGE_EVENT } from "./github-button";
+import { createOuting } from "./mascot-outing";
+import { ropePaths } from "./mascot-rope";
+import { BANNER_EVENT, COPIED_EVENT, REACH_EVENT } from "@/lib/site";
 import "./mascot.css";
 
 /** Screen pixels per drawing unit. Drawing units start at the hips. */
@@ -170,6 +172,8 @@ export default function Mascot() {
     const shoes = all<SVGGElement>("[data-shoe]");
     const soles = all<SVGGElement>("[data-sole]");
     const gloves = all<SVGGElement>("[data-glove]");
+    const [rope] = all<SVGGElement>("[data-rope]");
+    const strands = all<SVGPathElement>("[data-rope] > path");
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const found = new Map<string, Element | null>();
@@ -189,26 +193,30 @@ export default function Mascot() {
     let previous = 0;
     let cheeredAt = -Infinity;
     let pointer: Point | null = null;
+    const outing = createOuting(SCALE, nav, () => keys[keys.length - 1].hip, (id) => dispatchEvent(new CustomEvent(REACH_EVENT, { detail: id })));
 
     const set = (node: Element | null | undefined, name: string, value: string | number) => node?.setAttribute(name, String(value));
 
     function draw(time: number, now: number) {
+      const trip = outing.pose(now);
+      el.toggleAttribute("data-out", trip !== null);
       const found = keys.findIndex((pose) => pose.at > time);
       const next = found < 0 ? keys.length - 1 : Math.max(1, found);
-      const b = keys[next];
-      const a = found < 0 ? b : keys[next - 1];
+      // Away from the buttons, the trip's pose stands in for the keyframes.
+      const b: Pose = trip ? { ...trip, at: time, action: "cross" } : keys[next];
+      const a = trip || found < 0 ? b : keys[next - 1];
       const t = a === b ? 0 : clamp((time - a.at) / (b.at - a.at));
       const mix = (from: number, to: number) => from + (to - from) * t;
       const point = (p: Point, q: Point): Point => [mix(p[0], q[0]), mix(p[1], q[1])];
 
       const [x, y] = point(a.hip, b.hip);
-      const seated = found < 0;
+      const seated = !trip && found < 0;
       const since = now - cheeredAt;
-      const happy = since < CHEER_MS;
+      const happy = !trip && since < CHEER_MS;
       const jump = happy && !still && seated ? Math.sin(Math.PI * Math.min(1, since / 450)) : 0;
       const reach = happy && !still && seated ? Math.max(0, Math.min(1, since / 140, (CHEER_MS - since) / 240)) : 0;
       const moodFor = now - moodAt;
-      const mood: Mood | null = !happy && moodFor < MOOD_MS ? MOODS[moodIndex] : null;
+      const mood: Mood | null = !trip && !happy && moodFor < MOOD_MS ? MOODS[moodIndex] : null;
       // Eases into the mood's gesture and back out of it.
       const held = mood ? clamp(Math.min(moodFor / 180, (MOOD_MS - moodFor) / 250)) : 0;
       const giggle = mood === "giggle" && !still ? Math.sin(moodFor / 55) : 0;
@@ -216,6 +224,13 @@ export default function Mascot() {
       const hop = still || !mood ? 0 : Math.sin(Math.PI * Math.min(1, moodFor / 340)) * 7;
       el.style.transform = `translate3d(${(nav!.offsetLeft + x).toFixed(1)}px, ${(nav!.offsetTop + y - 8 * jump - hop).toFixed(1)}px, 0)`;
       el.dataset.ready = "";
+      // Drawn in the mascot's own units, so measured from the hips.
+      const cord = trip?.rope;
+      const local = ([px, py]: Point): Point => [(px - x) / SCALE, (py - y) / SCALE];
+      const paths = cord ? ropePaths(local(cord.top), local(cord.bottom), cord.slack / SCALE) : null;
+      set(rope, "opacity", cord ? cord.opacity.toFixed(2) : 0);
+      // In drawing order: shadow, edge, body, then the two lays of the twist.
+      strands.forEach((strand, i) => set(strand, "d", paths ? [paths.line, paths.line, paths.line, paths.dark, paths.light][i] : ""));
 
       // Once seated the legs dangle over the front and swing.
       const swing = seated && !still ? Math.cos(((time - a.at) * 2 * Math.PI) / 1600) : 0;
@@ -247,7 +262,7 @@ export default function Mascot() {
         const hip = i ? 5 : -5;
         const knee = (hip + fx) / 2 + (seated ? 0 : Math.max(0, 16 - fy) * 0.65);
         set(legs[i], "d", fallen ? "" : `M${hip} -3Q${knee} ${fy / 2} ${fx} ${fy - 5}`);
-        const backwards = a.action !== "cross" && !i ? -1 : 1;
+        const backwards = trip ? trip.flip : a.action !== "cross" && !i ? -1 : 1;
         const roll = seated ? (fy - 15) * 5 : Math.min(0, (fy - 13) * 3);
         set(shoes[i], "transform", `translate(${fx} ${fy - 4}) rotate(${roll}) scale(${backwards} 1)`);
         set(shoes[i], "display", fallen ? "none" : "inline");
@@ -274,7 +289,7 @@ export default function Mascot() {
       const face: Face | "happy" | Mood = happy ? "happy" : (mood ?? a.face);
       const blinking = !still && seated && !mood && (time % 3600) > 3450;
       const closed = face === "blink" || blinking ? 1 : 0;
-      const wink = face === "wink" && seated && time - a.at < 700;
+      const wink = face === "wink" && (trip !== null || (seated && time - a.at < 700));
       const smile = face === "happy" || face === "love" || face === "giggle" || face === "cheeky" || wink ? 1 : 0;
       const hidden = face === "wince" || face === "happy" || face === "love" || face === "giggle" || face === "shy";
       const squash = (cx: number, cy: number, amount: number) => `translate(${cx} ${cy}) scale(1 ${1 - 0.9 * amount}) translate(${-cx} ${-cy})`;
@@ -306,7 +321,7 @@ export default function Mascot() {
       }
 
       // Eyes follow the pointer once it is settled.
-      let look: Point = a.action === "cross" ? [1, 0] : [0, 0];
+      let look: Point = a.action === "cross" ? [trip?.flip ?? 1, 0] : [0, 0];
       if (pointer && seated) look = pointer;
       for (const eye of ["eye-left", "eye-right"]) set(find(`[data-part="${eye}"] [data-part="iris"]`), "transform", `translate(${look[0] * 1.8} ${look[1] * 1.1})`);
     }
@@ -317,7 +332,7 @@ export default function Mascot() {
       previous = now;
       const end = keys[keys.length - 1].at;
       // Sitting quietly needs only half the frames.
-      if ((elapsed >= 0 || still) && (elapsed < end || now - drawnAt >= 32)) {
+      if ((elapsed >= 0 || still) && (elapsed < end || outing.out || now - drawnAt >= 32)) {
         drawnAt = now;
         draw(still ? end : elapsed, now);
       }
@@ -345,6 +360,14 @@ export default function Mascot() {
       const box = el.getBoundingClientRect();
       pointer = [clamp((event.clientX - box.left) / 260, -1, 1), clamp((event.clientY - box.top + 30) / 260, -1, 1)];
     };
+    const banner = (event: Event) => {
+      const card = (event as CustomEvent<Element | null>).detail;
+      if (still) return;
+      if (!card) return outing.stop(performance.now());
+      // Called early: get to the seat first.
+      elapsed = Math.max(elapsed, keys[keys.length - 1].at);
+      outing.start(card, performance.now());
+    };
     const resize = new ResizeObserver(() => {
       keys = choreography(docs, command);
       if (still) draw(keys[keys.length - 1].at, performance.now());
@@ -352,13 +375,15 @@ export default function Mascot() {
 
     resize.observe(nav);
     frame = requestAnimationFrame(tick);
-    addEventListener(STAR_NUDGE_EVENT, cheer);
+    addEventListener(COPIED_EVENT, cheer);
+    addEventListener(BANNER_EVENT, banner);
     addEventListener("pointermove", move, { passive: true });
     el.addEventListener("pointerdown", poke);
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
-      removeEventListener(STAR_NUDGE_EVENT, cheer);
+      removeEventListener(COPIED_EVENT, cheer);
+      removeEventListener(BANNER_EVENT, banner);
       removeEventListener("pointermove", move);
       el.removeEventListener("pointerdown", poke);
       window.clearTimeout(redraw);
@@ -373,6 +398,9 @@ export default function Mascot() {
             <rect x="-80" y="-160" width="170" height="160" />
           </clipPath>
         </defs>
+        <g data-rope className="mascot-rope">
+          {["shadow", "edge", "core", "dark", "light"].map((part) => <path key={part} className={`mascot-rope-${part}`} />)}
+        </g>
         <g data-clipped>
           {[0, 1].map((i) => <path key={i} data-leg className="mascot-limb" />)}
           {[0, 1].map((i) => <path key={i} data-arm className="mascot-limb" />)}

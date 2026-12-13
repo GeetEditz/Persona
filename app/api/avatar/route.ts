@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { Resvg } from "@resvg/resvg-js";
+import { BLIP_STATES, renderBlipSvg, resolveBlip, type BlipAgent, type BlipState } from "persona-avatars/blips/core";
 import { renderAvatarSvg, resolveAvatar } from "persona-avatars/core";
 import { parseColors, parseMotion, parseShape, parseSize, parseState } from "@/lib/avatar-api";
 
@@ -13,9 +14,11 @@ export function GET(request: NextRequest) {
     return Response.json({ error: "format must be svg or png (gif is not available yet)" }, { status: 400 });
   }
   const pack = (params.get("pack") ?? params.get("variant"))?.trim().toLowerCase();
-  if (pack && pack !== "all" && pack !== "executive") {
-    return Response.json({ error: "pack must be executive (studio and assistant are not available yet)" }, { status: 400 });
+  if (pack && pack !== "all" && pack !== "executive" && pack !== "blips") {
+    return Response.json({ error: "pack must be executive or blips" }, { status: 400 });
   }
+  const agent = params.get("agent")?.trim().toLowerCase() as BlipAgent | undefined;
+  const blips = pack === "blips" || Boolean(agent) || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("blips/"));
 
   const rawTitle = params.get("title");
   const options = {
@@ -30,7 +33,11 @@ export function GET(request: NextRequest) {
     title: rawTitle === "false" || rawTitle === "0" ? false : rawTitle === null || rawTitle === "true" || rawTitle === "1" ? true : rawTitle.slice(0, 120),
   };
 
-  const svg = renderAvatarSvg({ ...options, embedStyles: format === "svg" });
+  const blip = { ...options, agent, state: BLIP_STATES.find((s: BlipState) => s === params.get("state")?.trim().toLowerCase()) };
+  // A PNG is drawn by resvg, which has the filter but no stylesheet; an SVG carries both.
+  const svg = blips
+    ? renderBlipSvg({ ...blip, embedStyles: format === "svg", flat: false })
+    : renderAvatarSvg({ ...options, embedStyles: format === "svg" });
   const body = format === "png"
     ? Uint8Array.from(new Resvg(svg, { fitTo: { mode: "width", value: options.size }, font: { loadSystemFonts: false } }).render().asPng())
     : svg;
@@ -46,7 +53,7 @@ export function GET(request: NextRequest) {
   };
   if (format === "svg") headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
   if (params.get("download") === "1") {
-    headers["Content-Disposition"] = `attachment; filename="persona-${resolveAvatar(options).slug}.${format}"`;
+    headers["Content-Disposition"] = `attachment; filename="persona-${blips ? resolveBlip(blip).id : resolveAvatar(options).slug}.${format}"`;
   }
   if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
   return new Response(body, { headers });
