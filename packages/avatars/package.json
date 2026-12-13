@@ -9,7 +9,9 @@
   },
   "sideEffects": [
     "./dist/styles.css",
-    "./dist/web.js"
+    "./dist/blips.css",
+    "./dist/web.js",
+    "./dist/blips-web.js"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -34,6 +36,18 @@
       "types": "./dist/web.d.ts",
       "import": "./dist/web.js"
     },
+    "./blips": {
+      "types": "./dist/blips.d.ts",
+      "import": "./dist/blips.js"
+    },
+    "./blips/core": {
+      "types": "./dist/engine/blips.d.ts",
+      "import": "./dist/engine/blips.js"
+    },
+    "./blips/web": {
+      "types": "./dist/blips-web.d.ts",
+      "import": "./dist/blips-web.js"
+    },
     "./sketch": {
       "types": "./dist/sketch/index.d.ts",
       "import": "./dist/sketch/index.js"
@@ -51,6 +65,7 @@
       "import": "./dist/generated/sketch/*.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./styles/blips.css": "./dist/blips.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
   },
@@ -64,7 +79,7 @@
   },
   "scripts": {
     "compile:art": "node scripts/compile-art.mjs",
-    "build": "node scripts/compile-art.mjs && node scripts/compile-sketch.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
+    "build": "node scripts/compile-art.mjs && node scripts/compile-sketch.mjs && node scripts/draw-blips.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm run build && npm test"
   },

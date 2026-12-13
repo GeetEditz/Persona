@@ -47,6 +47,36 @@ const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 | `title` | accessible name | `false` |
 | `src`, `alt` | photo, with the portrait as fallback | |
 
+## Blips: mascots for AI agents
+
+Eight soft blobs for chatbots, copilots and agents, opt-in from their own path.
+
+```tsx
+import Avatar from "persona-avatars/blips";
+
+<Avatar avatar="blips/chatty" state="thinking" interactive />;
+<Avatar agent="research" />;          // by job
+<Avatar name="bot-42" />;             // made from a name
+<Avatar avatar="blips/chatty" state="talking" amplitude={level} />; // lip sync, 0 to 1
+```
+
+| Blip | `agent` | Colour |
+| --- | --- | --- |
+| Chatty | `chat` | `#FF6F59` |
+| Seeker | `research` | `#5A9BFF` |
+| Coder | `coding` | `#3FE08F` |
+| Scribe | `writing` | `#FFCB45` |
+| Tally | `data` | `#C66BFF` |
+| Warden | `security` | `#2CD3C6` |
+| Tempo | `scheduler` | `#FF6FA8` |
+| Spark | `ideas` | `#FF9F3A` |
+
+`state` is `idle`, `thinking`, `talking`, `listening`, `happy`, `working` or `error`. Without `interactive`
+or `onClick` a Blip is plain SVG and CSS. Without React, use `renderBlipSvg` from
+`persona-avatars/blips/core`, or `import "persona-avatars/blips/web"` and write
+`<persona-blip avatar="blips/chatty"></persona-blip>`. For strict Content Security Policies pass
+`embedStyles={false}` and load `persona-avatars/styles/blips.css`; the soft edge becomes a flat rim.
+
 ## Hand-drawn characters
 
 67 sticker-style people that breathe, blink and follow the pointer. Import only the ones you use; each
