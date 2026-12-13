@@ -162,7 +162,9 @@ export function buildBlipStylesheet({ motions = ["auto", "hover", "always"] }: {
   const hovered = `${B}${attr("interactive")}:hover:is(${attr("state", "idle")},${attr("state", "listening")})`;
 
   const css =
-    `${B}{overflow:visible}` +
+    `${B}{overflow:visible;-webkit-tap-highlight-color:transparent}` +
+    // A click focuses an SVG and Chrome boxes it in; keep the ring for the keyboard only.
+    `${B}:focus:not(:focus-visible){outline:none}` +
     `${B} ${part("head")}{transform-origin:${foot};translate:calc(var(--${P}-hx,0px) * 2.4) var(--${P}-hy,0px)}` +
     `${B} ${part("bust")},${B} ${part("work")}{transform-origin:${foot}}` +
     `${B} ${part("iris")}{transform:translate(calc(var(--${P}-ix,0px) * 3.2),calc(var(--${P}-iy,0px) * 3.2))}` +
