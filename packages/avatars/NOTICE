@@ -4,6 +4,7 @@ The architecture, API shape, build pipeline and site structure follow Winkfold
 (https://github.com/AdityaKodez/winkfold) by Aditya (adityakodez), used under
 the MIT License reproduced below. All artwork, character names, copy and
 branding in this project are original; none of Winkfold's art is included.
+The hand-drawn characters were generated with an AI image tool for this project.
 The joined Docs and install control and the falling-faces physics on the
 home page (lib/physics-simulation.ts, components/site/face-field.*) are
 adapted from Winkfold's source.

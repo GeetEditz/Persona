@@ -47,6 +47,23 @@ const svg = renderAvatarSvg({ name: "Maria Mitchell", size: 128 });
 | `title` | accessible name | `false` |
 | `src`, `alt` | photo, with the portrait as fallback | |
 
+## Hand-drawn characters
+
+67 sticker-style people that breathe, blink and follow the pointer. Import only the ones you use; each
+carries its own picture (about 30 KB).
+
+```tsx
+import SketchAvatar from "persona-avatars/sketch/react";
+import arjun from "persona-avatars/sketch/faces/arjun";
+
+<SketchAvatar face={arjun} size={96} title={arjun.name} interactive />;
+```
+
+Without React, `renderSketchSvg(arjun, { size: 96 })` from `persona-avatars/sketch` returns the SVG.
+`SKETCH_SLUGS` in the same place lists every character, and `persona-avatars/sketch/faces` loads all of
+them at once (about 2 MB). Characters drawn with closed eyes breathe and turn but do not blink. Add `tile`
+for a light rounded background.
+
 ## Strict Content Security Policy
 
 Load the stylesheet yourself and turn off the inline styles:
@@ -82,4 +99,4 @@ Without React:
 
 Source and documentation: https://github.com/GeetEditz/Persona
 
-MIT. The architecture and API shape come from [Winkfold](https://github.com/AdityaKodez/winkfold); see NOTICE. The portrait art is original.
+MIT. The architecture and API shape come from [Winkfold](https://github.com/AdityaKodez/winkfold); see NOTICE. The portrait art is original. The hand-drawn characters were generated with an AI image tool.

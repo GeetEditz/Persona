@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { trackPointer } from "persona-avatars";
-import { renderSketchSvg } from "@/lib/sketch";
+import { SketchAvatar } from "persona-avatars/sketch/react";
+import { sketchFace } from "@/lib/sketch";
 
 /** A hand-drawn character that blinks and follows the pointer. */
 export function SketchFace({ slug, tile }: { slug: string; tile?: boolean }) {
-  const host = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const svg = host.current?.querySelector("svg");
-    return svg ? trackPointer(svg) : undefined;
-  }, [slug]);
-  return <span ref={host} className="sketch-live" dangerouslySetInnerHTML={{ __html: renderSketchSvg(slug, { tile }) }} />;
+  return (
+    <span className="sketch-live">
+      <SketchAvatar face={sketchFace(slug)} tile={tile} interactive embedStyles={false} size="100%" />
+    </span>
+  );
 }

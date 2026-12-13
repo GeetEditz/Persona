@@ -1,6 +1,6 @@
 {
   "name": "persona-avatars",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Professional animated, deterministic SVG avatars for React and the web.",
   "license": "MIT",
   "type": "module",
@@ -34,6 +34,22 @@
       "types": "./dist/web.d.ts",
       "import": "./dist/web.js"
     },
+    "./sketch": {
+      "types": "./dist/sketch/index.d.ts",
+      "import": "./dist/sketch/index.js"
+    },
+    "./sketch/react": {
+      "types": "./dist/sketch/react.d.ts",
+      "import": "./dist/sketch/react.js"
+    },
+    "./sketch/faces": {
+      "types": "./dist/generated/sketch/all.d.ts",
+      "import": "./dist/generated/sketch/all.js"
+    },
+    "./sketch/faces/*": {
+      "types": "./dist/generated/sketch/*.d.ts",
+      "import": "./dist/generated/sketch/*.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
@@ -48,7 +64,7 @@
   },
   "scripts": {
     "compile:art": "node scripts/compile-art.mjs",
-    "build": "node scripts/compile-art.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
+    "build": "node scripts/compile-art.mjs && node scripts/compile-sketch.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm run build && npm test"
   },

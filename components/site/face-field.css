@@ -116,4 +116,4 @@
 /* The portrait ends at the chest; let it dissolve there, not stop on a ruled edge. */
 .piece-art > svg { -webkit-mask-image: linear-gradient(#000 66%, transparent 97%); mask-image: linear-gradient(#000 66%, transparent 97%); }
 /* Hand-drawn people are whole stickers: no bottom fade, a little less zoom. */
-.piece-art > svg.sk { display: block; width: 100%; height: 100%; scale: 1.15; -webkit-mask-image: none; mask-image: none; }
+.piece-art > svg.pa-sk { display: block; width: 100%; height: 100%; scale: 1.15; -webkit-mask-image: none; mask-image: none; }

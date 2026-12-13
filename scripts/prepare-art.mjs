@@ -10,6 +10,7 @@ const pkg = path.join(root, "packages", "avatars");
 const run = (args) => execFileSync(process.execPath, args, { cwd: pkg, stdio: "inherit" });
 
 run([path.join(pkg, "scripts", "compile-art.mjs")]);
+run([path.join(pkg, "scripts", "compile-sketch.mjs")]);
 run([path.join(root, "node_modules", "typescript", "bin", "tsc"), "-p", path.join(pkg, "tsconfig.json")]);
 run([path.join(pkg, "scripts", "build-styles.mjs")]);
 

@@ -136,7 +136,7 @@ export default function Library() {
         <div className="pack-head">
           <h2>Sketch <small>{SKETCH.length} hand-drawn</small></h2>
         </div>
-        <p>Animated on this site; not part of the npm package. Click one to save it as a still image.</p>
+        <p>Blink and follow the pointer. Click one to save it as a still image, or import it from <code>{PACKAGE_NAME}/sketch</code>.</p>
         <ul className="grid">
           {SKETCH.map((face) => (
             <li key={face.slug}>
