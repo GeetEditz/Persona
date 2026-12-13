@@ -5,12 +5,14 @@ import { Avatar, EXECUTIVE_PACK, resolveAvatar, type AvatarShape } from "persona
 import catalog from "persona-avatars/catalog";
 import { FitTitle } from "@/components/fit-title";
 import { PACKAGE_NAME, SAMPLE_NAMES } from "@/lib/site";
+import { SKETCH } from "@/lib/sketch";
+import { SketchFace } from "./sketch-face";
 import CodeBlock from "./code-block";
 import Dropdown from "./dropdown";
 import LibraryDock, { SHAPES, type Palette } from "./library-dock";
 import { useCopy } from "./toaster";
 
-const SECTIONS = [["try", "Try a name"], ["shapes", "Shapes"], ["executive", "Executive"]] as const;
+const SECTIONS = [["try", "Try a name"], ["shapes", "Shapes"], ["executive", "Executive"], ["sketch", "Sketch"]] as const;
 
 const FILTERS = [
   { id: "skin", label: "Skin tone", options: ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"], match: (r: Record<string, string>, v: string) => r.skin === v },
@@ -128,6 +130,23 @@ export default function Library() {
             })}
           </ul>
         )}
+      </section>
+
+      <section id="sketch" className="section">
+        <div className="pack-head">
+          <h2>Sketch <small>{SKETCH.length} hand-drawn</small></h2>
+        </div>
+        <p>Animated on this site; not part of the npm package. Click one to save it as a still image.</p>
+        <ul className="grid">
+          {SKETCH.map((face) => (
+            <li key={face.slug}>
+              <a className="sketch-face" href={face.image} download={`${face.slug}.webp`} aria-label={`Download ${face.name}`}>
+                <SketchFace slug={face.slug} tile />
+              </a>
+              <span className="card-name">{face.name}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <LibraryDock shape={shape} palette={palette} onShape={setShape} onPalette={setPalette} />

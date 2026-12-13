@@ -5,13 +5,15 @@
  * Changes: pieces are inline Persona SVGs that follow the pointer, a plain click drops a face,
  * and a held face is pinned to the pointer instead of hanging from a spring.
  */
+import { renderSketchSvg } from "./sketch";
 import { renderAvatarSvg } from "persona-avatars/core";
 import { trackPointer } from "persona-avatars";
 
 import type MatterNS from "matter-js";
 
 export type PieceShape = "circle" | "squircle" | "square";
-export type PhysicsPiece = { id: string; name: string; shape: PieceShape };
+/** With `sketch`, the piece is that hand-drawn character; without, the portrait drawn from `name`. */
+export type PhysicsPiece = { id: string; name: string; shape: PieceShape; sketch?: string };
 export type LaunchFace = (piece: PhysicsPiece, source: HTMLButtonElement) => void;
 
 type Prop = {
@@ -61,7 +63,11 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 let serial = 0;
 
 /** Draw a portrait into an element and let it follow the pointer. */
-export function mountPortrait(host: HTMLElement, { name, shape }: PhysicsPiece): () => void {
+export function mountPortrait(host: HTMLElement, { name, shape, sketch }: PhysicsPiece): () => void {
+  if (sketch) {
+    host.innerHTML = renderSketchSvg(sketch);
+    return follow(host);
+  }
   host.innerHTML = renderAvatarSvg({ name, size: 100, shape, embedStyles: false, idPrefix: `field${++serial}` });
   const svg = host.querySelector("svg") as SVGSVGElement;
   svg.setAttribute("aria-hidden", "true");

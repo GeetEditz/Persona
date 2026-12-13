@@ -54,3 +54,6 @@
 .headline-crop > svg > g[clip-path] { clip-path: none; }
 .headline-crop > svg > g[clip-path] > :is(rect, circle) { display: none; }
 .headline-crop > svg { -webkit-mask-image: linear-gradient(#000 66%, transparent 97%); mask-image: linear-gradient(#000 66%, transparent 97%); }
+/* The hand-drawn turn: a whole sticker, so no bottom fade. */
+.headline-crop .sketch-live, .headline-crop svg.sk { display: block; width: 100%; height: 100%; overflow: visible; }
+.headline-crop .sketch-live { scale: 1.16; }

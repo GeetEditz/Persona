@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Avatar } from "persona-avatars";
 import { SAMPLE_NAMES } from "@/lib/site";
+import { SKETCH } from "@/lib/sketch";
+import { SketchFace } from "./sketch-face";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import Mascot from "./mascot";
 import PillActions from "./pill-actions";
@@ -11,9 +13,12 @@ const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
 // Sharp squares look heavy next to the round shapes, so the homepage leaves them to the library.
 const SHAPES = ["circle", "squircle"] as const;
 const shapeAt = (i: number) => SHAPES[i % SHAPES.length];
-const POOL: PhysicsPiece[] = SAMPLE_NAMES.map((name, i) => ({ id: name, name, shape: shapeAt(i) }));
+// The crowd is the hand-drawn set. Stepping through it in strides mixes the sheets in the pile.
+const POOL: PhysicsPiece[] = SKETCH.map((_, i) => SKETCH[(i * 17 + 40) % SKETCH.length]).map((face) => ({ id: face.slug, name: face.name, shape: "squircle", sketch: face.slug }));
 const PIECES = POOL.slice(0, 20);
-const HEADLINE = [...SAMPLE_NAMES.slice(20), ...SAMPLE_NAMES.slice(0, 20)];
+// The headline takes turns: a living portrait, then a hand-drawn one.
+const LIVING = [...SAMPLE_NAMES.slice(20), ...SAMPLE_NAMES.slice(0, 20)];
+const HEADLINE: { name: string; sketch?: string }[] = LIVING.flatMap((name, i) => [{ name }, { name: SKETCH[(i * 7 + 3) % SKETCH.length].name, sketch: SKETCH[(i * 7 + 3) % SKETCH.length].slug }]);
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
@@ -22,7 +27,7 @@ export default function Hero() {
   const launch = useRef<LaunchFace | null>(null);
   const actions = useRef<HTMLDivElement>(null);
   const dipTimer = useRef<number | undefined>(undefined);
-  const name = HEADLINE[index % HEADLINE.length];
+  const { name, sketch } = HEADLINE[index % HEADLINE.length];
   const shape = shapeAt(index);
 
   useEffect(() => {
@@ -67,12 +72,16 @@ export default function Hero() {
               onFocus={() => setHeld(true)}
               onBlur={() => setHeld(false)}
               onClick={(e) => {
-                launch.current?.({ id: name, name, shape }, e.currentTarget);
+                launch.current?.({ id: name, name, shape, sketch }, e.currentTarget);
                 setIndex((i) => i + 1);
               }}
             >
               <span className="headline-crop">
-                <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
+                {sketch ? (
+                  <SketchFace key={sketch} slug={sketch} />
+                ) : (
+                  <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
+                )}
               </span>
               <span className="headline-tag">{name} <em>Click to toss</em></span>
             </button>{" "}
