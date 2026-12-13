@@ -47,3 +47,10 @@
 /* one screen, like a poster: no scrolling unless the window is too short for it */
 @media (min-height: 520px) { html:has(.hero), body:has(.hero) { height: 100%; overflow: hidden; overscroll-behavior: none; } }
 @media (max-height: 519px) { .hero { height: auto; min-height: 520px; } }
+
+/* The headline person without a backdrop. */
+.headline-crop { overflow: visible; }
+.headline-crop > svg { width: 112%; height: 112%; margin: -16% 0 0 -6%; }
+.headline-crop > svg > g[clip-path] { clip-path: none; }
+.headline-crop > svg > g[clip-path] > :is(rect, circle) { display: none; }
+.headline-crop > svg { -webkit-mask-image: linear-gradient(#000 66%, transparent 97%); mask-image: linear-gradient(#000 66%, transparent 97%); }

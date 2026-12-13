@@ -107,3 +107,11 @@
   .field-piece.is-spawned[data-exiting] .piece-art { animation: spawn-exit-reduced 160ms var(--ease) forwards; }
 }
 .piece-art > svg { width: 100%; height: 100%; }
+
+/* People without their backdrop or shape. */
+.piece-art svg > g[clip-path] { clip-path: none; }
+.piece-art svg > g[clip-path] > :is(rect, circle) { display: none; }
+.piece-art, .field-piece[data-grabbed] .piece-art { box-shadow: none; }
+.piece-art > svg { scale: 1.35; transform-origin: 50% 62%; overflow: visible; }
+/* The portrait ends at the chest; let it dissolve there, not stop on a ruled edge. */
+.piece-art > svg { -webkit-mask-image: linear-gradient(#000 66%, transparent 97%); mask-image: linear-gradient(#000 66%, transparent 97%); }
