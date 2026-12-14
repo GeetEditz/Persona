@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Avatar, { type BlipId, type BlipState } from "persona-avatars/blips";
+import Avatar, { buildBlipStylesheet, type BlipId, type BlipState } from "persona-avatars/blips";
 import "./blip.css";
+
+// One copy for every Blip on the page, after styles.css.
+const BLIP_CSS = buildBlipStylesheet();
 
 /** One Blip from the package. A click also shows its working animation for a moment; `still` ones ignore it. */
 export function Blip({ id, state = "idle", still = false }: { id: BlipId; state?: BlipState; still?: boolean }) {
@@ -16,7 +19,8 @@ export function Blip({ id, state = "idle", still = false }: { id: BlipId; state?
   };
   return (
     <span className="blip">
-      <Avatar avatar={`blips/${id}`} state={busy ? "working" : state} size="100%" interactive={!still} onClick={still ? undefined : work} />
+      <style href="persona-blips" precedence="default">{BLIP_CSS}</style>
+      <Avatar avatar={`blips/${id}`} state={busy ? "working" : state} size="100%" embedStyles={false} flat={false} interactive={!still} onClick={still ? undefined : work} />
     </span>
   );
 }

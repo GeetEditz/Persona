@@ -21,3 +21,6 @@ export const COPIED_EVENT = "persona:copied";
 export const BANNER_EVENT = "persona:banner";
 /** Sent with the id of the Blip the mascot is standing on, or null. */
 export const REACH_EVENT = "persona:reach";
+/** Where the site is published: canonical links, the sitemap and structured data are built from it. */
+export const SITE_URL: string = process.env.NEXT_PUBLIC_SITE_URL ?? "https://persona.aceternal.in";
+export const NPM_URL = `https://www.npmjs.com/package/${PACKAGE_NAME}`;

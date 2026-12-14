@@ -9,3 +9,4 @@
 .use code { font: 500 0.9em var(--font-mono); }
 .use pre { overflow-x: auto; }
 @media (max-width: 640px) { .head { margin-top: 48px; } .use { margin-top: 72px; } }
+.words { max-width: 680px; margin: 44px auto 0; }

@@ -1,0 +1,20 @@
+# Persona
+
+> Persona (npm: persona-avatars) is an open source, MIT licensed library of animated SVG avatars made from a name, email or ID. It works with React and without it, has no runtime dependencies, renders on the server and respects reduced motion.
+
+Install: `npm i persona-avatars`
+
+It contains three sets: Executive portraits in business dress (`persona-avatars`), illustrated sketch characters (`persona-avatars/sketch`), and Blips, eight mascots for AI agents (`persona-avatars/blips`) with idle, thinking, talking, listening, happy, working and error states. An image URL, https://persona.aceternal.in/api/avatar?name=Ada, returns SVG or PNG.
+
+## Pages
+
+- [Home](https://persona.aceternal.in/): what Persona is and how to start
+- [Library](https://persona.aceternal.in/library): try names, copy code and download avatars
+- [Blips](https://persona.aceternal.in/blips): the mascots for AI agents, their states and usage
+- [Documentation](https://persona.aceternal.in/docs): props, motion, Content Security Policy and the URL API
+- [Executive pack](https://persona.aceternal.in/docs/executive): every part and pinned portrait
+
+## Source
+
+- [GitHub](https://github.com/GeetEditz/Persona)
+- [npm](https://www.npmjs.com/package/persona-avatars)

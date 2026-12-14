@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/site/json-ld";
 import Link from "next/link";
 import { Avatar, PALETTES, type PaletteName } from "persona-avatars";
 import CodeBlock from "@/components/site/code-block";
 import SiteFooter from "@/components/site/footer";
 import { DocsRail, DocsTitle, MarkDemo, StateDemo } from "@/components/site/docs-demos";
-import { INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
+import { INSTALL_COMMAND, PACKAGE_NAME, SITE_URL } from "@/lib/site";
 import "./docs.css";
 
-export const metadata: Metadata = { title: "Docs", description: "Install, props, motion, CSP and the URL API." };
+const DESCRIPTION = "Install persona-avatars and use animated SVG avatars in React or plain HTML: props, states, lip sync, palettes, strict CSP and the image URL API.";
+
+export const metadata: Metadata = { title: "Docs: install and use persona-avatars", description: DESCRIPTION, alternates: { canonical: "/docs" } };
 
 const USAGE = `import Avatar from "${PACKAGE_NAME}";
 
 export function UserAvatar() {
   return <Avatar name="Maria Mitchell" size={56} interactive />;
 }`;
+
+const BLIPS = `import Avatar from "${PACKAGE_NAME}/blips";
+
+<Avatar agent="research" state="thinking" />
+<Avatar avatar="blips/chatty" state="talking" amplitude={level} />`;
 
 const PINNING = `<Avatar avatar="executive/aarav" title="Aarav, Finance" />
 <Avatar name="user_81f3" parts={{ glasses: "round", outfit: "blazer" }} />
@@ -98,6 +106,16 @@ export default function DocsPage() {
         <CodeBlock code={PINNING} />
       </section>
 
+      <section id="blips" className="section" data-chapter="Blips">
+        <h2>Blips for AI agents</h2>
+        <p>
+          Blips are mascots for chatbots and agents, imported from their own path so they add nothing unless you use them. Pick one by
+          job with <code>agent</code>, pin one with <code>avatar</code>, or pass a <code>name</code>. States are idle, thinking,
+          talking, listening, happy, working and error. See <Link className="link" href="/blips">all eight Blips</Link>.
+        </p>
+        <CodeBlock code={BLIPS} />
+      </section>
+
       <section id="boring-avatars" className="section" data-chapter="Migrate">
         <h2>Migrating from boring-avatars</h2>
         <p>
@@ -165,6 +183,7 @@ export default function DocsPage() {
         <MarkDemo />
         <CodeBlock lang="TSX" code={MARK} />
       </section>
+      <JsonLd data={{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Documentation", item: `${SITE_URL}/docs` }] }} />
     </main>
     <SiteFooter />
     </>

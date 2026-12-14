@@ -79,3 +79,6 @@
 .dock[data-compact] .dock-name { max-width: 0; opacity: 0; }
 .dock[data-compact] .dock-palette svg { width: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .dock, .dock * { transition: none !important; } .dock-menu { animation: none; } }
+/* The words under the library share its column, so the grid's own bottom space is not doubled. */
+main.page:has(+ .library-about) { padding-bottom: 24px; }
+.library-about { padding-top: 0; }
