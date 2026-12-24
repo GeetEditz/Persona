@@ -1,0 +1,14 @@
+.presence-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 36px; }
+.presence-tools button { height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.presence-tools button:hover { color: var(--ink); background: var(--surface); }
+.presence-tools button[aria-pressed="true"] { border-color: transparent; background: var(--ink); color: var(--paper); }
+.presence-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.presence-grid li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
+.presence-grid .presence-face { width: 100%; max-width: 132px; }
+.presence-grid .presence-face svg { display: block; width: 100%; height: auto; }
+.presence-grid strong { margin-top: 6px; font: 700 16px var(--font-display); }
+.presence-grid li > span:not(.presence-face) { color: var(--muted); font-size: 12px; line-height: 1.4; max-width: 22ch; }
+.presence-grid li > div { display: flex; gap: 2px; margin-top: 4px; }
+.presence-grid li > div > * { padding: 5px 9px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 12px; text-decoration: none; cursor: pointer; }
+.presence-grid li > div > *:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 640px) { .presence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; } }

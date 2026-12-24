@@ -1,6 +1,6 @@
 {
   "name": "persona-avatars",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Professional animated, deterministic SVG avatars for React and the web.",
   "license": "MIT",
   "type": "module",
@@ -11,7 +11,8 @@
     "./dist/styles.css",
     "./dist/blips.css",
     "./dist/web.js",
-    "./dist/blips-web.js"
+    "./dist/blips-web.js",
+    "./dist/presence.css"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -48,6 +49,14 @@
       "types": "./dist/blips-web.d.ts",
       "import": "./dist/blips-web.js"
     },
+    "./presence": {
+      "types": "./dist/presence.d.ts",
+      "import": "./dist/presence.js"
+    },
+    "./presence/core": {
+      "types": "./dist/engine/presence.d.ts",
+      "import": "./dist/engine/presence.js"
+    },
     "./sketch": {
       "types": "./dist/sketch/index.d.ts",
       "import": "./dist/sketch/index.js"
@@ -66,6 +75,7 @@
     },
     "./styles.css": "./dist/styles.css",
     "./styles/blips.css": "./dist/blips.css",
+    "./styles/presence.css": "./dist/presence.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
   },
@@ -79,7 +89,7 @@
   },
   "scripts": {
     "compile:art": "node scripts/compile-art.mjs",
-    "build": "node scripts/compile-art.mjs && node scripts/compile-sketch.mjs && node scripts/draw-blips.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
+    "build": "node scripts/compile-art.mjs && node scripts/compile-sketch.mjs && node scripts/draw-blips.mjs && node scripts/draw-presence.mjs && tsc -p tsconfig.json && node scripts/build-styles.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm run build && npm test"
   },

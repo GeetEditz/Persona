@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { Resvg } from "@resvg/resvg-js";
 import { BLIP_STATES, renderBlipSvg, resolveBlip, type BlipAgent, type BlipState } from "persona-avatars/blips/core";
 import { renderAvatarSvg, resolveAvatar } from "persona-avatars/core";
+import { renderPresenceSvg, resolvePresence } from "persona-avatars/presence/core";
 import { parseColors, parseMotion, parseShape, parseSize, parseState } from "@/lib/avatar-api";
 
 export const runtime = "nodejs";
@@ -14,11 +15,12 @@ export function GET(request: NextRequest) {
     return Response.json({ error: "format must be svg or png (gif is not available yet)" }, { status: 400 });
   }
   const pack = (params.get("pack") ?? params.get("variant"))?.trim().toLowerCase();
-  if (pack && pack !== "all" && pack !== "executive" && pack !== "blips") {
-    return Response.json({ error: "pack must be executive or blips" }, { status: 400 });
+  if (pack && pack !== "all" && pack !== "executive" && pack !== "blips" && pack !== "presence") {
+    return Response.json({ error: "pack must be executive, blips or presence" }, { status: 400 });
   }
   const agent = params.get("agent")?.trim().toLowerCase() as BlipAgent | undefined;
-  const blips = pack === "blips" || Boolean(agent) || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("blips/"));
+  const presence = pack === "presence" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("presence/"));
+  const blips = !presence && pack === "blips" || Boolean(agent) || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("blips/"));
 
   const rawTitle = params.get("title");
   const options = {
@@ -35,7 +37,9 @@ export function GET(request: NextRequest) {
 
   const blip = { ...options, agent, state: BLIP_STATES.find((s: BlipState) => s === params.get("state")?.trim().toLowerCase()) };
   // A PNG is drawn by resvg, which has the filter but no stylesheet; an SVG carries both.
-  const svg = blips
+  const svg = presence
+    ? renderPresenceSvg({ name: options.name, avatar: options.avatar, size: options.size, motion: options.motion, title: options.title, badge: params.get("badge") !== "false" && params.get("badge") !== "0", embedStyles: format === "svg" })
+    : blips
     ? renderBlipSvg({ ...blip, embedStyles: format === "svg", flat: false })
     : renderAvatarSvg({ ...options, embedStyles: format === "svg" });
   const body = format === "png"
@@ -53,7 +57,7 @@ export function GET(request: NextRequest) {
   };
   if (format === "svg") headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
   if (params.get("download") === "1") {
-    headers["Content-Disposition"] = `attachment; filename="persona-${blips ? resolveBlip(blip).id : resolveAvatar(options).slug}.${format}"`;
+    headers["Content-Disposition"] = `attachment; filename="persona-${presence ? resolvePresence(options).id : blips ? resolveBlip(blip).id : resolveAvatar(options).slug}.${format}"`;
   }
   if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
   return new Response(body, { headers });
