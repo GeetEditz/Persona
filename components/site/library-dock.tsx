@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PALETTES, type AvatarShape, type PaletteName } from "persona-avatars";
+import "./dock.css";
 
 export const SHAPES: AvatarShape[] = ["auto", "circle", "squircle", "square"];
 export type Palette = PaletteName | "default";

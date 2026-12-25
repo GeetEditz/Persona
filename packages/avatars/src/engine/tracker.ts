@@ -56,6 +56,8 @@ function step() {
     const [ix, iy] = irisOffset(entry.x, entry.y, entry.el.getAttribute(`data-${P}`) === "mark" ? MARK_TRACK : LIMITS);
     style.setProperty(`--${P}-ix`, `${ix.toFixed(2)}px`);
     style.setProperty(`--${P}-iy`, `${iy.toFixed(2)}px`);
+    style.setProperty(`--${P}-nx`, entry.x.toFixed(3));
+    style.setProperty(`--${P}-ny`, entry.y.toFixed(3));
     style.setProperty(`--${P}-rot`, `${(entry.x * LIMITS.rot).toFixed(2)}deg`);
     style.setProperty(`--${P}-hx`, `${(entry.x * LIMITS.hx).toFixed(2)}px`);
     style.setProperty(`--${P}-hy`, `${(entry.y * LIMITS.hy).toFixed(2)}px`);
@@ -104,7 +106,7 @@ export function trackPointer(el: SVGSVGElement, motion: AvatarMotion = "auto"): 
   return () => {
     observer?.unobserve(el);
     entries.delete(el);
-    for (const name of ["ix", "iy", "rot", "hx", "hy"]) el.style.removeProperty(`--${P}-${name}`);
+    for (const name of ["ix", "iy", "nx", "ny", "rot", "hx", "hy"]) el.style.removeProperty(`--${P}-${name}`);
     el.removeAttribute(`data-${P}-tracking`);
     if (!entries.size) {
       listen(false);

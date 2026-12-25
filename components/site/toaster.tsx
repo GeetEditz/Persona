@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { NotificationStack, type Notice } from "@/components/notification-stack";
+import { playCopySound } from "@/lib/sound";
 import { SITE_NAME } from "@/lib/site";
 import { useTheme } from "next-themes";
 
@@ -35,6 +36,7 @@ export function useCopy() {
   return useCallback(async (text: string, what: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      playCopySound();
       toast("Copied", what);
     } catch {
       toast("Copy failed", "Your browser blocked clipboard access.");

@@ -3,6 +3,7 @@
 // Joined "Docs" + install control. Adapted from Winkfold (MIT, see NOTICE).
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { playCopySound } from "@/lib/sound";
 import { COPIED_EVENT, INSTALL_COMMAND, PACKAGE_NAME } from "@/lib/site";
 
 export default function PillActions() {
@@ -20,7 +21,10 @@ export default function PillActions() {
       result = "error";
     }
     setStatus(result);
-    if (result === "copied") dispatchEvent(new Event(COPIED_EVENT));
+    if (result === "copied") {
+      playCopySound();
+      dispatchEvent(new Event(COPIED_EVENT));
+    }
     window.clearTimeout(reset.current);
     reset.current = window.setTimeout(() => setStatus("idle"), 1800);
   };

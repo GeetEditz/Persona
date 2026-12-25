@@ -10,6 +10,7 @@ import NavActions from "./nav-actions";
 const LINKS = [
   { href: "/library", label: "Library" },
   { href: "/blips", label: "Blips" },
+  { href: "/moods", label: "Moods" },
   { href: "/presence", label: "Presence" },
   { href: "/docs", label: "Docs" },
 ];

@@ -1,17 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Avatar, { PRESENCE, buildPresenceStylesheet } from "persona-avatars/presence";
-import { useCopy } from "./toaster";
+import AvatarDialog, { useDialogHash, type DialogPack } from "./avatar-dialog";
 import "./presence-gallery.css";
 
 // One copy for every face on the page.
 const CSS = buildPresenceStylesheet();
 
-/** All sixteen, with a switch for the status badge. */
+const packFor = (badge: boolean): DialogPack => ({
+  key: "presence",
+  title: "Presence",
+  page: "/presence",
+  items: PRESENCE.map(({ id, name, meaning, colour }) => ({ id, name, colour, note: meaning })),
+  value: (id) => `presence/${id}`,
+  importPath: "persona-avatars/presence",
+  corePath: "persona-avatars/presence/core",
+  renderFn: "renderPresenceSvg",
+  jsx: badge ? "" : " badge={false}",
+  query: badge ? "" : "&badge=false",
+  render: (id, size) => <Avatar avatar={`presence/${id}`} size={size} badge={badge} motion="always" embedStyles={false} />,
+});
+
+/** All sixteen, with a switch for the status badge. Click one to open it. */
 export function PresenceGallery() {
   const [badge, setBadge] = useState(true);
-  const copy = useCopy();
+  const pack = useMemo(() => packFor(badge), [badge]);
+  const [open, setOpen] = useDialogHash(pack);
   return (
     <>
       <style href="persona-presence" precedence="default">{CSS}</style>
@@ -23,22 +38,15 @@ export function PresenceGallery() {
       <ul className="presence-grid">
         {PRESENCE.map(({ id, name, meaning }) => (
           <li key={id}>
-            <span className="presence-face">
+            <button type="button" className="presence-face" aria-label={`Open ${name}`} onClick={() => setOpen(id)}>
               <Avatar avatar={`presence/${id}`} size="100%" embedStyles={false} badge={badge} />
-            </span>
+            </button>
             <strong>{name}</strong>
             <span>{meaning}</span>
-            <div>
-              <button type="button" onClick={() => copy(`<Avatar avatar="presence/${id}" />`, `${name} code`)}>
-                Copy code
-              </button>
-              <a href={`/api/avatar?avatar=presence/${id}&size=512&badge=${badge}&download=1`} download>
-                SVG
-              </a>
-            </div>
           </li>
         ))}
       </ul>
+      <AvatarDialog pack={pack} openId={open} onChange={setOpen} />
     </>
   );
 }

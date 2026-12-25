@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Avatar, EXECUTIVE_PACK, resolveAvatar, type AvatarShape } from "persona-avatars";
 import catalog from "persona-avatars/catalog";
 import { FitTitle } from "@/components/fit-title";
 import { PACKAGE_NAME, SAMPLE_NAMES } from "@/lib/site";
 import { SKETCH } from "@/lib/sketch";
 import { SketchFace } from "./sketch-face";
+import AvatarDialog, { useDialogHash, type DialogPack } from "./avatar-dialog";
 import CodeBlock from "./code-block";
 import Dropdown from "./dropdown";
 import LibraryDock, { SHAPES, type Palette } from "./library-dock";
@@ -42,6 +43,20 @@ export default function Library() {
   const urlLook = { shape: shape === "auto" ? undefined : shape, palette: colors };
   const attrs = `${shape === "auto" ? "" : ` shape="${shape}"`}${colors ? ` colors="${colors}"` : ""}`;
   const snippet = `import Avatar from "${PACKAGE_NAME}";\n\n<Avatar name={${JSON.stringify(name)}} size={64}${attrs} interactive />`;
+  const pack = useMemo<DialogPack>(() => ({
+    key: "executive",
+    title: "Executive",
+    page: "/library",
+    items: catalog.map((entry) => ({ id: entry.slug, name: entry.name, note: "A finished portrait. The same one, every time." })),
+    value: (id) => `executive/${id}`,
+    importPath: PACKAGE_NAME,
+    corePath: `${PACKAGE_NAME}/core`,
+    renderFn: "renderAvatarSvg",
+    jsx: attrs,
+    query: `${shape === "auto" ? "" : `&shape=${shape}`}${colors ? `&palette=${colors}` : ""}`,
+    render: (id, size) => <Avatar avatar={`executive/${id}`} size={size} interactive shape={shape} colors={colors} />,
+  }), [attrs, shape, colors]);
+  const [open, setOpen] = useDialogHash(pack);
   const visible = catalog.filter((entry) => FILTERS.every((f) => !filters[f.id] || f.match(entry.recipe, filters[f.id])));
   const skin = resolveAvatar({ name }).recipe.skin;
 
@@ -117,7 +132,7 @@ export default function Library() {
               const jsx = `<Avatar avatar="${entry.id}" name="${entry.name}" size={64}${attrs} />`;
               return (
                 <li key={entry.id}>
-                  <button type="button" className="card-face" aria-label={`Copy JSX for ${entry.name}`} onClick={() => copy(jsx, entry.name)}>
+                  <button type="button" className="card-face" aria-label={`Open ${entry.name}`} onClick={() => setOpen(entry.slug)}>
                     <Avatar avatar={entry.id} size={104} interactive tabIndex={-1} aria-hidden {...look} />
                   </button>
                   <span className="card-name">{entry.name}</span>
@@ -149,6 +164,7 @@ export default function Library() {
         </ul>
       </section>
 
+      <AvatarDialog pack={pack} openId={open} onChange={setOpen} />
       <LibraryDock shape={shape} palette={palette} onShape={setShape} onPalette={setPalette} />
     </main>
   );

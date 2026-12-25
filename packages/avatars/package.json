@@ -1,6 +1,6 @@
 {
   "name": "persona-avatars",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Professional animated, deterministic SVG avatars for React and the web.",
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,8 @@
     "./dist/blips.css",
     "./dist/web.js",
     "./dist/blips-web.js",
-    "./dist/presence.css"
+    "./dist/presence.css",
+    "./dist/moods.css"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,6 +54,14 @@
       "types": "./dist/presence.d.ts",
       "import": "./dist/presence.js"
     },
+    "./moods": {
+      "types": "./dist/moods.d.ts",
+      "import": "./dist/moods.js"
+    },
+    "./moods/core": {
+      "types": "./dist/engine/moods.d.ts",
+      "import": "./dist/engine/moods.js"
+    },
     "./presence/core": {
       "types": "./dist/engine/presence.d.ts",
       "import": "./dist/engine/presence.js"
@@ -76,6 +85,7 @@
     "./styles.css": "./dist/styles.css",
     "./styles/blips.css": "./dist/blips.css",
     "./styles/presence.css": "./dist/presence.css",
+    "./styles/moods.css": "./dist/moods.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
   },

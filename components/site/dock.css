@@ -1,0 +1,39 @@
+.dock { position: fixed; z-index: 35; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; display: flex; align-items: center; gap: 8px; }
+.dock-pill { position: relative; display: flex; align-items: center; gap: 10px; height: 48px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent), 0 14px 32px rgb(0 0 0 / 0.28); backdrop-filter: blur(16px) saturate(150%); }
+.dock button { display: inline-flex; align-items: center; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: color 150ms var(--ease), background-color 150ms var(--ease), transform 150ms var(--ease); }
+.dock button:active { transform: scale(0.96); }
+.dock-label { min-width: 62px; padding-left: 11px; font: 650 13px var(--font-display); text-align: center; text-transform: capitalize; }
+.dock-switch { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.dock-switch button { position: relative; z-index: 1; justify-content: center; width: 36px; height: 30px; padding: 0; border-radius: 999px; }
+.dock-switch button:hover { color: var(--ink); }
+.dock-switch button[aria-pressed="true"] { color: var(--paper); }
+.dock-thumb { position: absolute; top: 3px; left: 3px; width: 36px; height: 30px; border-radius: 999px; background: var(--ink); translate: calc(var(--i) * 38px) 0; transition: translate 240ms cubic-bezier(0.3, 1.2, 0.5, 1); }
+.dock-palette { gap: 9px; height: 36px; padding: 0 13px 0 11px; border-radius: 999px; font: 650 13px var(--font-display); text-transform: capitalize; }
+.dock .dock-palette { color: var(--ink); }
+.dock-palette:hover, .dock-palette[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.dock-palette svg { color: var(--muted); transition: rotate 180ms var(--ease); }
+.dock-palette[aria-expanded="true"] svg { rotate: 180deg; }
+.dots { display: inline-flex; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--surface); }
+.dots i + i { margin-left: -4px; }
+.dock-menu { position: absolute; right: 0; bottom: calc(100% + 10px); display: grid; grid-template-columns: repeat(4, 84px); gap: 3px; padding: 7px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 20px 48px rgb(0 0 0 / 0.35); animation: menu-in 180ms var(--ease) both; transform-origin: bottom right; }
+.dock .dock-menu button { flex-direction: column; gap: 7px; padding: 10px 4px 8px; border-radius: 11px; font: 600 12px var(--font-display); text-transform: capitalize; }
+.dock .dock-menu button:hover { background: var(--surface-2); color: var(--ink); }
+.dock .dock-menu button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@keyframes menu-in { from { opacity: 0; translate: 0 6px; scale: 0.96; } }
+@media (max-width: 520px) { .dock-label { display: none; } .dock-switch button, .dock-thumb { width: 32px; } .dock-thumb { translate: calc(var(--i) * 34px) 0; } .dock-menu { grid-template-columns: repeat(3, 84px); } }
+/* Compact: only the chosen shape and the palette dots. Everything else folds away. */
+.dock, .dock-pill, .dock-label, .dock-name, .dock-palette, .dock-palette svg, .dock-switch, .dock-switch button { transition: gap 380ms var(--dock-ease), padding 380ms var(--dock-ease), margin 380ms var(--dock-ease), width 380ms var(--dock-ease), min-width 380ms var(--dock-ease), max-width 380ms var(--dock-ease), height 380ms var(--dock-ease), opacity 220ms var(--ease), rotate 180ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease); }
+.dock { --dock-ease: cubic-bezier(0.32, 1.15, 0.4, 1); }
+.dock-label, .dock-name { overflow: hidden; white-space: nowrap; max-width: 110px; }
+.dock[data-compact] { gap: 6px; }
+.dock[data-compact] .dock-pill { gap: 0; height: 40px; padding: 3px; }
+.dock[data-compact] .dock-label { min-width: 0; max-width: 0; padding: 0; opacity: 0; }
+.dock[data-compact] .dock-switch { gap: 0; padding: 1px; }
+.dock[data-compact] .dock-switch button { width: 32px; }
+.dock[data-compact] .dock-switch button[aria-pressed="false"] { width: 0; opacity: 0; overflow: hidden; }
+.dock[data-compact] .dock-thumb { top: 1px; left: 1px; width: 32px; translate: 0 0; }
+.dock[data-compact] .dock-palette { gap: 0; height: 32px; padding: 0 9px; }
+.dock[data-compact] .dock-name { max-width: 0; opacity: 0; }
+.dock[data-compact] .dock-palette svg { width: 0; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .dock, .dock * { transition: none !important; } .dock-menu { animation: none; } }
