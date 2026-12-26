@@ -98,7 +98,7 @@ export default function AvatarDialog({ pack, openId, onChange }: { pack: DialogP
     return () => window.removeEventListener("keydown", onKey);
   }, [item, go]);
 
-  if (!item) return <dialog ref={ref} className="ad" aria-label={pack.title} onClose={() => onChange(null)} />;
+  if (!item) return <dialog ref={ref} className="pdlg" aria-label={pack.title} onClose={() => onChange(null)} />;
 
   const value = pack.value(item.id);
   const api = `${SITE_URL}/api/avatar?avatar=${value}&size=256${pack.query ?? ""}`;
@@ -129,55 +129,55 @@ export default function AvatarDialog({ pack, openId, onChange }: { pack: DialogP
   };
 
   return (
-    <dialog ref={ref} className="ad" tabIndex={-1} aria-label={`${item.name}, ${pack.title}`} onClose={() => onChange(null)} onClick={(event) => { if (event.target === ref.current) onChange(null); }}>
-      <div className="ad-left">
-        <div className="ad-stage" key={`${item.id}-${replay}`}>{pack.render(item.id, 176)}</div>
-        <div className="ad-strip">
-          <button type="button" className="ad-arrow" aria-label="Previous" onClick={() => go(-1)}>←</button>
+    <dialog ref={ref} className="pdlg" tabIndex={-1} aria-label={`${item.name}, ${pack.title}`} onClose={() => onChange(null)} onClick={(event) => { if (event.target === ref.current) onChange(null); }}>
+      <div className="pdlg-left">
+        <div className="pdlg-stage" key={`${item.id}-${replay}`}>{pack.render(item.id, 176)}</div>
+        <div className="pdlg-strip">
+          <button type="button" className="pdlg-arrow" aria-label="Previous" onClick={() => go(-1)}>←</button>
           {visible.map((other) => (
-            <button key={other.id} type="button" className="ad-thumb" aria-current={other.id === item.id} aria-label={other.name} onClick={() => { setReplay((n) => n + 1); onChange(other.id); }}>
+            <button key={other.id} type="button" className="pdlg-thumb" aria-current={other.id === item.id} aria-label={other.name} onClick={() => { setReplay((n) => n + 1); onChange(other.id); }}>
               {pack.render(other.id, 34)}
             </button>
           ))}
-          <button type="button" className="ad-arrow" aria-label="Next" onClick={() => go(1)}>→</button>
+          <button type="button" className="pdlg-arrow" aria-label="Next" onClick={() => go(1)}>→</button>
         </div>
-        <div className="ad-tools">
+        <div className="pdlg-tools">
           <button type="button" onClick={() => setReplay((n) => n + 1)}>↻ Replay</button>
         </div>
-        <div className="ad-sizes" role="group" aria-label="Size">
+        <div className="pdlg-sizes" role="group" aria-label="Size">
           {SIZES.map((s) => (
             <button key={s} type="button" aria-pressed={s === size} onClick={() => setSize(s)}>
-              <span className="ad-size-face">{pack.render(item.id, s)}</span>
+              <span className="pdlg-size-face">{pack.render(item.id, s)}</span>
               <span>{s}</span>
             </button>
           ))}
         </div>
       </div>
-      <div className="ad-right">
-        <button type="button" className="ad-close" aria-label="Close" onClick={() => onChange(null)}>×</button>
-        <p className="ad-crumb">{pack.title} <span>›</span> <b>{item.id}</b></p>
-        <div className="ad-title">
+      <div className="pdlg-right">
+        <button type="button" className="pdlg-close" aria-label="Close" onClick={() => onChange(null)}>×</button>
+        <p className="pdlg-crumb">{pack.title} <span>›</span> <b>{item.id}</b></p>
+        <div className="pdlg-title">
           <h2>{item.name}</h2>
-          {item.colour ? <span className="ad-hex"><i style={{ background: item.colour }} />{item.colour.toUpperCase()}</span> : null}
+          {item.colour ? <span className="pdlg-hex"><i style={{ background: item.colour }} />{item.colour.toUpperCase()}</span> : null}
         </div>
-        {item.note ? <p className="ad-note">{item.note}</p> : null}
-        <button type="button" className="ad-primary" onClick={copySvg}>Copy SVG</button>
-        <div className="ad-downloads">
+        {item.note ? <p className="pdlg-note">{item.note}</p> : null}
+        <button type="button" className="pdlg-primary" onClick={copySvg}>Copy SVG</button>
+        <div className="pdlg-downloads">
           <a href={`${base}&size=512&download=1`} download>SVG</a>
           <a href={`${base}&size=512&format=png&download=1`} download>PNG</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label="GitHub">GitHub</a>
         </div>
-        <div className="ad-tabs" role="tablist">
+        <div className="pdlg-tabs" role="tablist">
           {TABS.map((t) => (
             <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>{t}</button>
           ))}
         </div>
         <CodeBlock lang={code[tab].lang} code={code[tab].code} />
-        <button type="button" className="ad-details" aria-expanded={details} onClick={() => setDetails((on) => !on)}>
+        <button type="button" className="pdlg-details" aria-expanded={details} onClick={() => setDetails((on) => !on)}>
           Details <span>{details ? "⌃" : "›"}</span>
         </button>
         {details ? (
-          <dl className="ad-facts">
+          <dl className="pdlg-facts">
             <dt>Id</dt><dd>{value}</dd>
             <dt>Import</dt><dd>{pack.importPath}</dd>
             <dt>Drawing</dt><dd>One SVG, drawn from code. No script, no filter, no client component.</dd>
