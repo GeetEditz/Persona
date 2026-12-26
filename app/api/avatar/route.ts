@@ -5,7 +5,7 @@ import { BLIP_STATES, renderBlipSvg, resolveBlip, type BlipAgent, type BlipState
 import { renderAvatarSvg, resolveAvatar } from "persona-avatars/core";
 import { renderMoodsSvg, resolveMood, type MoodPalette, type MoodTile } from "persona-avatars/moods/core";
 import { renderPresenceSvg, resolvePresence } from "persona-avatars/presence/core";
-import { parseColors, parseMotion, parseShape, parseSize, parseState } from "@/lib/avatar-api";
+import { parseColors, parseMotion, parseParts, parseShape, parseSize, parseState } from "@/lib/avatar-api";
 
 export const runtime = "nodejs";
 
@@ -32,6 +32,7 @@ export function GET(request: NextRequest) {
     shape: parseShape(params.get("shape")),
     colors: parseColors(params.get("colors"), params.get("palette")),
     background: params.get("background")?.slice(0, 40) || undefined,
+    parts: parseParts(params.get("parts")),
     state: parseState(params.get("state")),
     motion: format === "png" ? ("off" as const) : parseMotion(params.get("motion")),
     title: rawTitle === "false" || rawTitle === "0" ? false : rawTitle === null || rawTitle === "true" || rawTitle === "1" ? true : rawTitle.slice(0, 120),

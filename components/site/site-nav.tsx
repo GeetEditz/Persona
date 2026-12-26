@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/library", label: "Library" },
   { href: "/blips", label: "Blips" },
   { href: "/moods", label: "Moods" },
+  { href: "/studio", label: "Studio" },
   { href: "/presence", label: "Presence" },
   { href: "/docs", label: "Docs" },
 ];
