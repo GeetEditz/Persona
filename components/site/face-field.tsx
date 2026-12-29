@@ -4,6 +4,10 @@
 import { useEffect, useRef, type RefObject } from "react";
 import type { LaunchFace, PhysicsPiece } from "@/lib/physics-simulation";
 import "persona-avatars/styles.css";
+import "persona-avatars/styles/gems.css";
+import "persona-avatars/styles/blooms.css";
+import "persona-avatars/styles/planets.css";
+import "persona-avatars/styles/moods.css";
 import "./face-field.css";
 
 export type { LaunchFace, PhysicsPiece };

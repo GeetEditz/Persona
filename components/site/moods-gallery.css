@@ -10,3 +10,15 @@
 .moods-face:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .moods-grid strong { color: var(--muted); font: 500 12.5px/1.25 var(--font-display); }
 @media (max-width: 480px) { .moods-grid { gap: 22px 4px; } .moods-face { width: 52px; height: 52px; } }
+
+.gems-grid { max-width: 720px; gap: 24px 8px; }
+.gems-grid .moods-face { width: 92px; height: 92px; }
+@media (max-width: 480px) { .gems-grid .moods-face { width: 64px; height: 64px; } }
+
+.blooms-grid { max-width: 720px; gap: 24px 8px; }
+.blooms-grid .moods-face { width: 92px; height: 92px; }
+@media (max-width: 480px) { .blooms-grid .moods-face { width: 64px; height: 64px; } }
+
+.planets-grid { max-width: 720px; gap: 24px 8px; }
+.planets-grid .moods-face { width: 92px; height: 92px; }
+@media (max-width: 480px) { .planets-grid .moods-face { width: 64px; height: 64px; } }

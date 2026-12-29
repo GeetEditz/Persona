@@ -8,18 +8,38 @@ import { SketchFace } from "./sketch-face";
 import FaceField, { type LaunchFace, type PhysicsPiece } from "./face-field";
 import Mascot from "./mascot";
 import PillActions from "./pill-actions";
-import { BlipsAnnounce } from "./blips-announce";
+import { PackFace } from "./pack-face";
+import { BLOOMS } from "persona-avatars/blooms";
+import { GEMS } from "persona-avatars/gems";
+import { MOODS } from "persona-avatars/moods";
+import { PLANETS } from "persona-avatars/planets";
 
 const AUDIENCES = ["for team pages", "for AI assistants", "for SaaS products"];
 // Sharp squares look heavy next to the round shapes, so the homepage leaves them to the library.
 const SHAPES = ["circle", "squircle"] as const;
 const shapeAt = (i: number) => SHAPES[i % SHAPES.length];
 // The crowd is the hand-drawn set. Stepping through it in strides mixes the sheets in the pile.
-const POOL: PhysicsPiece[] = SKETCH.map((_, i) => SKETCH[(i * 17 + 40) % SKETCH.length]).map((face) => ({ id: face.slug, name: face.name, shape: "squircle", sketch: face.slug }));
+const SKETCHES: PhysicsPiece[] = SKETCH.map((_, i) => SKETCH[(i * 17 + 40) % SKETCH.length]).map((face) => ({ id: face.slug, name: face.name, shape: "squircle", sketch: face.slug }));
+// Stones, flowers, planets and moods fall in with them. Each list is stepped through in strides, so neighbours differ.
+const stride = <T,>(list: readonly T[], by: number, from: number) => list.map((_, i) => list[(i * by + from) % list.length]);
+const MOOD_FACES = MOODS.filter((m) => m.set === "tiles" || m.set === "critters");
+const packPieces = (kind: NonNullable<PhysicsPiece["pack"]>, list: readonly { id: string; name: string }[]): PhysicsPiece[] =>
+  list.map((x) => ({ id: `${kind}-${x.id}`, name: x.name, shape: "circle", pack: kind, avatar: `${kind}/${x.id}` }));
+const GEM_PIECES = packPieces("gems", stride(GEMS, 7, 3));
+const BLOOM_PIECES = packPieces("blooms", stride(BLOOMS, 13, 5));
+const PLANET_PIECES = packPieces("planets", stride(PLANETS, 7, 1));
+const MOOD_PIECES = packPieces("moods", stride(MOOD_FACES, 11, 2));
+const LISTS = [SKETCHES, GEM_PIECES, BLOOM_PIECES, PLANET_PIECES, MOOD_PIECES];
+// One of each kind in turn, so the pile is mixed from the first drop.
+const POOL: PhysicsPiece[] = Array.from({ length: Math.max(...LISTS.map((l) => l.length)) }, (_, i) => LISTS.map((l) => l[i % l.length])).flat();
 const PIECES = POOL.slice(0, 20);
 // The headline takes turns: a living portrait, then a hand-drawn one.
 const LIVING = [...SAMPLE_NAMES.slice(20), ...SAMPLE_NAMES.slice(0, 20)];
-const HEADLINE: { name: string; sketch?: string }[] = LIVING.flatMap((name, i) => [{ name }, { name: SKETCH[(i * 7 + 3) % SKETCH.length].name, sketch: SKETCH[(i * 7 + 3) % SKETCH.length].slug }]);
+type Turn = { name: string; sketch?: string; pack?: PhysicsPiece["pack"]; avatar?: string };
+const HEADLINE: Turn[] = LIVING.flatMap((name, i): Turn[] => {
+  const pick = (list: readonly PhysicsPiece[]) => { const p = list[i % list.length]; return { name: p.name, pack: p.pack, avatar: p.avatar }; };
+  return [{ name }, { name: SKETCH[(i * 7 + 3) % SKETCH.length].name, sketch: SKETCH[(i * 7 + 3) % SKETCH.length].slug }, pick(GEM_PIECES), pick(BLOOM_PIECES), pick(PLANET_PIECES), pick(MOOD_PIECES)];
+});
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
@@ -28,7 +48,7 @@ export default function Hero() {
   const launch = useRef<LaunchFace | null>(null);
   const actions = useRef<HTMLDivElement>(null);
   const dipTimer = useRef<number | undefined>(undefined);
-  const { name, sketch } = HEADLINE[index % HEADLINE.length];
+  const { name, sketch, pack, avatar } = HEADLINE[index % HEADLINE.length];
   const shape = shapeAt(index);
 
   useEffect(() => {
@@ -59,7 +79,6 @@ export default function Hero() {
     <section className="hero">
       <div className="hero-dots" aria-hidden="true" />
       <div className="hero-copy">
-        <BlipsAnnounce />
         <h1 className="headline">
           <span className="blur-in">Every name,</span>
           <span>
@@ -74,12 +93,14 @@ export default function Hero() {
               onFocus={() => setHeld(true)}
               onBlur={() => setHeld(false)}
               onClick={(e) => {
-                launch.current?.({ id: name, name, shape, sketch }, e.currentTarget);
+                launch.current?.({ id: name, name, shape: pack ? "circle" : shape, sketch, pack, avatar }, e.currentTarget);
                 setIndex((i) => i + 1);
               }}
             >
               <span className="headline-crop">
-                {sketch ? (
+                {pack && avatar ? (
+                  <PackFace key={avatar} pack={pack} avatar={avatar} />
+                ) : sketch ? (
                   <SketchFace key={sketch} slug={sketch} />
                 ) : (
                   <Avatar key={name} name={name} size={120} shape={shape} interactive tabIndex={-1} aria-hidden />
@@ -87,11 +108,11 @@ export default function Hero() {
               </span>
               <span className="headline-tag">{name} <em>Click to toss</em></span>
             </button>{" "}
-            <span className="blur-in" style={{ animationDelay: "0.35s" }}>real face.</span>
+            <span className="blur-in" style={{ animationDelay: "0.35s" }}>of its own.</span>
           </span>
         </h1>
         <p className="hero-sub blur-in" style={{ animationDelay: "0.45s" }}>
-          Professional animated SVG portraits{" "}
+          Animated SVG avatars, from portraits to planets,{" "}
           <span className="rotator">
             <span key={audience}>{AUDIENCES[audience]}</span>
           </span>

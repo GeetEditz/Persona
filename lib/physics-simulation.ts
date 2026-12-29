@@ -7,13 +7,20 @@
  */
 import { renderSketchSvg } from "./sketch";
 import { renderAvatarSvg } from "persona-avatars/core";
+import { renderBloomsSvg } from "persona-avatars/blooms/core";
+import { renderGemsSvg } from "persona-avatars/gems/core";
+import { renderMoodsSvg } from "persona-avatars/moods/core";
+import { renderPlanetsSvg } from "persona-avatars/planets/core";
 import { trackPointer } from "persona-avatars";
 
 import type MatterNS from "matter-js";
 
 export type PieceShape = "circle" | "squircle" | "square";
-/** With `sketch`, the piece is that hand-drawn character; without, the portrait drawn from `name`. */
-export type PhysicsPiece = { id: string; name: string; shape: PieceShape; sketch?: string };
+/** The other packs a piece can come from. */
+export type PackKind = "gems" | "blooms" | "planets" | "moods";
+const PACK_RENDERERS = { gems: renderGemsSvg, blooms: renderBloomsSvg, planets: renderPlanetsSvg, moods: renderMoodsSvg } as const;
+/** With `sketch`, the piece is that hand-drawn character; with `pack` and `avatar`, a stone, flower, planet or mood; without, the portrait drawn from `name`. */
+export type PhysicsPiece = { id: string; name: string; shape: PieceShape; sketch?: string; pack?: PackKind; avatar?: string };
 export type LaunchFace = (piece: PhysicsPiece, source: HTMLButtonElement) => void;
 
 type Prop = {
@@ -63,7 +70,14 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 let serial = 0;
 
 /** Draw a portrait into an element and let it follow the pointer. */
-export function mountPortrait(host: HTMLElement, { name, shape, sketch }: PhysicsPiece): () => void {
+export function mountPortrait(host: HTMLElement, { name, shape, sketch, pack, avatar }: PhysicsPiece): () => void {
+  if (pack && avatar) {
+    host.innerHTML = PACK_RENDERERS[pack]({ avatar, size: 100, motion: "always", embedStyles: false });
+    const art = host.querySelector("svg") as SVGSVGElement;
+    art.setAttribute("aria-hidden", "true");
+    art.setAttribute("data-pa-interactive", "");
+    return follow(host);
+  }
   if (sketch) {
     host.innerHTML = renderSketchSvg(sketch);
     return follow(host);

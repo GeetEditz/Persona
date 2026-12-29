@@ -1,6 +1,6 @@
 {
   "name": "persona-avatars",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Professional animated, deterministic SVG avatars for React and the web.",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,10 @@
     "./dist/web.js",
     "./dist/blips-web.js",
     "./dist/presence.css",
-    "./dist/moods.css"
+    "./dist/moods.css",
+    "./dist/gems.css",
+    "./dist/blooms.css",
+    "./dist/planets.css"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -62,6 +65,30 @@
       "types": "./dist/engine/moods.d.ts",
       "import": "./dist/engine/moods.js"
     },
+    "./planets": {
+      "types": "./dist/planets.d.ts",
+      "import": "./dist/planets.js"
+    },
+    "./planets/core": {
+      "types": "./dist/engine/planets.d.ts",
+      "import": "./dist/engine/planets.js"
+    },
+    "./blooms": {
+      "types": "./dist/blooms.d.ts",
+      "import": "./dist/blooms.js"
+    },
+    "./blooms/core": {
+      "types": "./dist/engine/blooms.d.ts",
+      "import": "./dist/engine/blooms.js"
+    },
+    "./gems": {
+      "types": "./dist/gems.d.ts",
+      "import": "./dist/gems.js"
+    },
+    "./gems/core": {
+      "types": "./dist/engine/gems.d.ts",
+      "import": "./dist/engine/gems.js"
+    },
     "./presence/core": {
       "types": "./dist/engine/presence.d.ts",
       "import": "./dist/engine/presence.js"
@@ -86,6 +113,9 @@
     "./styles/blips.css": "./dist/blips.css",
     "./styles/presence.css": "./dist/presence.css",
     "./styles/moods.css": "./dist/moods.css",
+    "./styles/gems.css": "./dist/gems.css",
+    "./styles/blooms.css": "./dist/blooms.css",
+    "./styles/planets.css": "./dist/planets.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
   },

@@ -20,7 +20,7 @@ interface Props {
 function ShapeGlyph({ shape }: { shape: string }) {
   return (
     <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      {shape === "auto" && <><circle cx="8" cy="8" r="6" strokeDasharray="3 2" /><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none" /></>}
+      {(shape === "auto" || shape === "none") && <><circle cx="8" cy="8" r="6" strokeDasharray="3 2" /><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none" /></>}
       {shape === "circle" && <circle cx="8" cy="8" r="6" />}
       {shape === "squircle" && <rect x="2" y="2" width="12" height="12" rx="4" />}
       {shape === "square" && <rect x="2.5" y="2.5" width="11" height="11" rx="1" />}
