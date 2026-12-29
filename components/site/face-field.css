@@ -117,3 +117,5 @@
 .piece-art > svg { -webkit-mask-image: linear-gradient(#000 66%, transparent 97%); mask-image: linear-gradient(#000 66%, transparent 97%); }
 /* Hand-drawn people are whole stickers: no bottom fade, a little less zoom. */
 .piece-art > svg.pa-sk { display: block; width: 100%; height: 100%; scale: 1.15; -webkit-mask-image: none; mask-image: none; }
+/* Mood faces fill their whole tile, so they are drawn smaller than the stones and flowers beside them. */
+.piece-art > svg[data-pa="moods"] { scale: 1; }

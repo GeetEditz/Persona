@@ -80,9 +80,9 @@ export default function Hero() {
       <div className="hero-dots" aria-hidden="true" />
       <div className="hero-copy">
         <h1 className="headline">
-          <span className="blur-in">Every name,</span>
+          <span className="blur-in">Every name</span>
           <span>
-            <span className="blur-in" style={{ animationDelay: "0.25s" }}>a</span>{" "}
+            <span className="blur-in" style={{ animationDelay: "0.25s" }}>deserves a</span>{" "}
             <button
               type="button"
               className="headline-face"
@@ -107,8 +107,8 @@ export default function Hero() {
                 )}
               </span>
               <span className="headline-tag">{name} <em>Click to toss</em></span>
-            </button>{" "}
-            <span className="blur-in" style={{ animationDelay: "0.35s" }}>of its own.</span>
+            </button>
+            <span className="blur-in" style={{ animationDelay: "0.35s" }}>.</span>
           </span>
         </h1>
         <p className="hero-sub blur-in" style={{ animationDelay: "0.45s" }}>

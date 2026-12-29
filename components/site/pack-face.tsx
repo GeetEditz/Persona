@@ -12,7 +12,7 @@ const PACKS = { gems: Gems, blooms: Blooms, planets: Planets, moods: Moods } as 
 export function PackFace({ pack, avatar }: { pack: PackKind; avatar: string }) {
   const Pack = PACKS[pack];
   return (
-    <span className="sketch-live">
+    <span className="pack-live" data-pack={pack}>
       <Pack avatar={avatar} motion="always" interactive embedStyles={false} size="100%" />
     </span>
   );
