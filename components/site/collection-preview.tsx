@@ -10,11 +10,11 @@ import { Avatar } from "persona-avatars";
 import type { Collection } from "@/lib/collections";
 
 /** A small live specimen of a collection, drawn on the server. */
-export default function CollectionPreview({ preview, size = 96 }: { preview: Collection["preview"]; size?: number }) {
+export default function CollectionPreview({ preview, size = 96, interactive = false }: { preview: Collection["preview"]; size?: number; interactive?: boolean }) {
   const { pack, avatar, name } = preview;
-  const common = { size, motion: "always" as const };
+  const common = { size, motion: "always" as const, ...(interactive ? { interactive: true } : {}) };
   switch (pack) {
-    case "executive": return <Avatar name={name} size={size} motion="always" />;
+    case "executive": return <Avatar name={name} size={size} motion="always" {...(interactive ? { interactive: true } : {})} />;
     case "blips": return <Blips avatar={avatar} {...common} />;
     case "moods": return <Moods avatar={avatar} {...common} />;
     case "doodles": return <Doodles avatar={avatar} {...common} />;

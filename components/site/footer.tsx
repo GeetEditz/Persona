@@ -1,32 +1,47 @@
-import Link from "next/link";
-import { PersonaMark } from "persona-avatars/mark";
-import { COLLECTION_GROUPS, TOOLS } from "@/lib/collections";
-import { NPM_URL, REPO_URL, SITE_NAME, X_URL } from "@/lib/site";
+import { ALL_ITEMS } from "@/lib/explore";
+import Meadow from "./meadow";
 
+/** Three rows, back to front: many small and faint, fewer and larger toward the viewer. */
+const ROWS = [
+  { name: "back", count: 18 },
+  { name: "mid", count: 13 },
+  { name: "front", count: 8 },
+] as const;
+
+/** Spread across every collection by stepping through the list, so neighbours rarely match. */
+const pick = (row: number, i: number) => ALL_ITEMS[(i * 53 + row * 29 + 7) % ALL_ITEMS.length];
+
+/**
+ * The meadow: a full-width scene of characters from every collection, standing in three layers and cropped by the
+ * bottom of the page. They sway on their own and rise when the pointer passes beneath them. Drawn as images from the
+ * avatar API, so the footer adds no code to the page.
+ */
 export default function SiteFooter() {
   return (
     <footer className="footer">
-      <div className="footer-top">
-        <div className="footer-brand">
-          <b><PersonaMark size={30} motion="hover" embedStyles={false} />{SITE_NAME.toLowerCase()}</b>
-          <p>Animated SVG avatars for React and the web. Free and open source.</p>
-        </div>
-        {COLLECTION_GROUPS.map((group) => (
-          <div key={group.title} className="footer-col">
-            <h3>{group.title}</h3>
-            {group.items.map((item) => <Link key={item.href} href={item.href}>{item.name}</Link>)}
+      <Meadow>
+        {ROWS.map((row, r) => (
+          <div key={row.name} className="meadow-row" data-row={row.name}>
+            {Array.from({ length: row.count }, (_, i) => {
+              const item = pick(r, i);
+              // Evenly spaced, nudged a little so it looks planted, and the front row sits between the others.
+              const x = (i + (r === 2 ? 0.5 : 0.5 + ((i * 7) % 5 - 2) * 0.06)) / row.count;
+              return (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={item.key}
+                  src={`/api/avatar?pack=${item.pack}&avatar=${item.id}&motion=always&size=200`}
+                  alt=""
+                  width={140}
+                  height={140}
+                  loading="lazy"
+                  style={{ "--x": x.toFixed(3), "--i": i } as React.CSSProperties}
+                />
+              );
+            })}
           </div>
         ))}
-        <div className="footer-col">
-          <h3>Build</h3>
-          {TOOLS.map((tool) => <Link key={tool.href} href={tool.href}>{tool.name}</Link>)}
-          <Link href="/collections">All collections</Link>
-          <a href={NPM_URL} target="_blank" rel="noopener noreferrer">npm</a>
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
-        </div>
-      </div>
-      <div className="footer-base"><span>MIT licensed</span><span>Made by Geet</span></div>
+      </Meadow>
     </footer>
   );
 }
