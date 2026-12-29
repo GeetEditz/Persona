@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/gems", label: "Gems" },
   { href: "/blooms", label: "Blooms" },
   { href: "/planets", label: "Planets" },
+  { href: "/jellies", label: "Jellies" },
   { href: "/studio", label: "Studio" },
   { href: "/presence", label: "Presence" },
   { href: "/docs", label: "Docs" },

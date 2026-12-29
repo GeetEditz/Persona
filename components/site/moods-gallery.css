@@ -22,3 +22,7 @@
 .planets-grid { max-width: 720px; gap: 24px 8px; }
 .planets-grid .moods-face { width: 92px; height: 92px; }
 @media (max-width: 480px) { .planets-grid .moods-face { width: 64px; height: 64px; } }
+.jellies-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 780px; gap: 24px 8px; }
+.jellies-grid .moods-face { width: 100px; height: 100px; }
+@media (max-width: 480px) { .jellies-grid .moods-face { width: 68px; height: 68px; } }
+@media (max-width: 640px) { .jellies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

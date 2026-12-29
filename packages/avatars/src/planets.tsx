@@ -9,7 +9,7 @@ import PlanetClient from "./react/planet-client.js";
 
 export interface PlanetAvatarProps extends Omit<SVGProps<SVGSVGElement>, "name" | "color" | "children" | "width" | "height" | "title">, PlanetsOptions {
   size?: number | string;
-  /** The flower leans toward the pointer, and a click makes it planet. */
+  /** The light follows the pointer, and a click makes the planet pulse. */
   interactive?: boolean;
   embedStyles?: boolean;
   nonce?: string;

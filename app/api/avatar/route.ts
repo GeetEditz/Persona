@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { Resvg } from "@resvg/resvg-js";
 import { BLIP_STATES, renderBlipSvg, resolveBlip, type BlipAgent, type BlipState } from "persona-avatars/blips/core";
 import { renderAvatarSvg, resolveAvatar } from "persona-avatars/core";
+import { renderJelliesSvg, resolveJelly, type JellyPalette, type JellyTile } from "persona-avatars/jellies/core";
 import { renderPlanetsSvg, resolvePlanet, type PlanetPalette, type PlanetTile } from "persona-avatars/planets/core";
 import { renderBloomsSvg, resolveBloom, type BloomPalette, type BloomTile } from "persona-avatars/blooms/core";
 import { renderGemsSvg, resolveGem, type GemPalette, type GemTile } from "persona-avatars/gems/core";
@@ -19,11 +20,12 @@ export function GET(request: NextRequest) {
     return Response.json({ error: "format must be svg or png (gif is not available yet)" }, { status: 400 });
   }
   const pack = (params.get("pack") ?? params.get("variant"))?.trim().toLowerCase();
-  if (pack && pack !== "all" && pack !== "executive" && pack !== "blips" && pack !== "presence" && pack !== "moods" && pack !== "gems" && pack !== "blooms" && pack !== "planets") {
-    return Response.json({ error: "pack must be executive, blips, presence, moods, gems, blooms or planets" }, { status: 400 });
+  if (pack && pack !== "all" && pack !== "executive" && pack !== "blips" && pack !== "presence" && pack !== "moods" && pack !== "gems" && pack !== "blooms" && pack !== "planets" && pack !== "jellies") {
+    return Response.json({ error: "pack must be executive, blips, presence, moods, gems, blooms, planets or jellies" }, { status: 400 });
   }
   const agent = params.get("agent")?.trim().toLowerCase() as BlipAgent | undefined;
-  const planets = pack === "planets" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("planets/"));
+  const jellies = pack === "jellies" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("jellies/"));
+  const planets = !jellies && pack === "planets" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("planets/"));
   const blooms = !planets && pack === "blooms" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("blooms/"));
   const gems = !blooms && pack === "gems" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("gems/"));
   const moods = !gems && pack === "moods" || Boolean(params.get("avatar")?.trim().toLowerCase().startsWith("moods/"));
@@ -46,7 +48,9 @@ export function GET(request: NextRequest) {
 
   const blip = { ...options, agent, state: BLIP_STATES.find((s: BlipState) => s === params.get("state")?.trim().toLowerCase()) };
   // A PNG is drawn by resvg, which has the filter but no stylesheet; an SVG carries both.
-  const svg = planets
+  const svg = jellies
+    ? renderJelliesSvg({ name: options.name, avatar: options.avatar, size: options.size, motion: options.motion, title: options.title, tile: params.get("tile")?.trim().toLowerCase() as JellyTile, palette: params.get("palette")?.trim().toLowerCase() as JellyPalette, embedStyles: format === "svg" })
+    : planets
     ? renderPlanetsSvg({ name: options.name, avatar: options.avatar, size: options.size, motion: options.motion, title: options.title, tile: params.get("tile")?.trim().toLowerCase() as PlanetTile, palette: params.get("palette")?.trim().toLowerCase() as PlanetPalette, embedStyles: format === "svg" })
     : blooms
     ? renderBloomsSvg({ name: options.name, avatar: options.avatar, size: options.size, motion: options.motion, title: options.title, tile: params.get("tile")?.trim().toLowerCase() as BloomTile, palette: params.get("palette")?.trim().toLowerCase() as BloomPalette, embedStyles: format === "svg" })
@@ -74,7 +78,7 @@ export function GET(request: NextRequest) {
   };
   if (format === "svg") headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
   if (params.get("download") === "1") {
-    headers["Content-Disposition"] = `attachment; filename="persona-${planets ? resolvePlanet(options).id : blooms ? resolveBloom(options).id : gems ? resolveGem(options).id : moods ? resolveMood(options).id : presence ? resolvePresence(options).id : blips ? resolveBlip(blip).id : resolveAvatar(options).slug}.${format}"`;
+    headers["Content-Disposition"] = `attachment; filename="persona-${jellies ? resolveJelly(options).id : planets ? resolvePlanet(options).id : blooms ? resolveBloom(options).id : gems ? resolveGem(options).id : moods ? resolveMood(options).id : presence ? resolvePresence(options).id : blips ? resolveBlip(blip).id : resolveAvatar(options).slug}.${format}"`;
   }
   if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
   return new Response(body, { headers });

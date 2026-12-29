@@ -16,7 +16,8 @@
     "./dist/moods.css",
     "./dist/gems.css",
     "./dist/blooms.css",
-    "./dist/planets.css"
+    "./dist/planets.css",
+    "./dist/jellies.css"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -64,6 +65,14 @@
     "./moods/core": {
       "types": "./dist/engine/moods.d.ts",
       "import": "./dist/engine/moods.js"
+    },
+    "./jellies": {
+      "types": "./dist/jellies.d.ts",
+      "import": "./dist/jellies.js"
+    },
+    "./jellies/core": {
+      "types": "./dist/engine/jellies.d.ts",
+      "import": "./dist/engine/jellies.js"
     },
     "./planets": {
       "types": "./dist/planets.d.ts",
@@ -116,6 +125,7 @@
     "./styles/gems.css": "./dist/gems.css",
     "./styles/blooms.css": "./dist/blooms.css",
     "./styles/planets.css": "./dist/planets.css",
+    "./styles/jellies.css": "./dist/jellies.css",
     "./catalog": "./catalog.json",
     "./package.json": "./package.json"
   },
