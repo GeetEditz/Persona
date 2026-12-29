@@ -26,3 +26,7 @@
 .jellies-grid .moods-face { width: 100px; height: 100px; }
 @media (max-width: 480px) { .jellies-grid .moods-face { width: 68px; height: 68px; } }
 @media (max-width: 640px) { .jellies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doodles-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 980px; gap: 24px 10px; }
+.doodles-grid li { width: 118px; }
+.doodles-grid .moods-face { width: 112px; height: 112px; }
+@media (max-width: 640px) { .doodles-grid li { width: 30%; } .doodles-grid .moods-face { width: 82px; height: 82px; } }

@@ -7,6 +7,7 @@ import { buildGemsStylesheet } from "../dist/engine/gems.js";
 import { buildBloomsStylesheet } from "../dist/engine/blooms.js";
 import { buildPlanetsStylesheet } from "../dist/engine/planets.js";
 import { buildJelliesStylesheet } from "../dist/engine/jellies.js";
+import { buildDoodlesStylesheet } from "../dist/engine/doodles.js";
 import { buildPresenceStylesheet } from "../dist/engine/presence.js";
 import { buildSketchStylesheet } from "../dist/sketch/index.js";
 
@@ -17,6 +18,7 @@ await writeFile(new URL("../dist/blips.css", import.meta.url), `/* Auto-generate
 await writeFile(new URL("../dist/moods.css", import.meta.url), `/* Auto-generated */\n${buildMoodsStylesheet()}\n`, "utf8");
 await writeFile(new URL("../dist/gems.css", import.meta.url), `/* Auto-generated */\n${buildGemsStylesheet()}\n`, "utf8");
 await writeFile(new URL("../dist/blooms.css", import.meta.url), `/* Auto-generated */\n${buildBloomsStylesheet()}\n`, "utf8");
+await writeFile(new URL("../dist/doodles.css", import.meta.url), `/* Auto-generated */\n${buildDoodlesStylesheet()}\n`, "utf8");
 await writeFile(new URL("../dist/jellies.css", import.meta.url), `/* Auto-generated */\n${buildJelliesStylesheet()}\n`, "utf8");
 await writeFile(new URL("../dist/planets.css", import.meta.url), `/* Auto-generated */\n${buildPlanetsStylesheet()}\n`, "utf8");
 await writeFile(new URL("../dist/presence.css", import.meta.url), `/* Auto-generated */\n${buildPresenceStylesheet()}\n`, "utf8");
