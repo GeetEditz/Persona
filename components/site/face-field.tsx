@@ -8,6 +8,7 @@ import "persona-avatars/styles/gems.css";
 import "persona-avatars/styles/blooms.css";
 import "persona-avatars/styles/planets.css";
 import "persona-avatars/styles/moods.css";
+import "persona-avatars/styles/doodles.css";
 import "./face-field.css";
 
 export type { LaunchFace, PhysicsPiece };

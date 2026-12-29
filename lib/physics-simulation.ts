@@ -8,6 +8,7 @@
 import { renderSketchSvg } from "./sketch";
 import { renderAvatarSvg } from "persona-avatars/core";
 import { renderBloomsSvg } from "persona-avatars/blooms/core";
+import { renderDoodlesSvg } from "persona-avatars/doodles/core";
 import { renderGemsSvg } from "persona-avatars/gems/core";
 import { renderMoodsSvg } from "persona-avatars/moods/core";
 import { renderPlanetsSvg } from "persona-avatars/planets/core";
@@ -17,8 +18,8 @@ import type MatterNS from "matter-js";
 
 export type PieceShape = "circle" | "squircle" | "square";
 /** The other packs a piece can come from. */
-export type PackKind = "gems" | "blooms" | "planets" | "moods";
-const PACK_RENDERERS = { gems: renderGemsSvg, blooms: renderBloomsSvg, planets: renderPlanetsSvg, moods: renderMoodsSvg } as const;
+export type PackKind = "gems" | "blooms" | "planets" | "moods" | "doodles";
+const PACK_RENDERERS = { gems: renderGemsSvg, blooms: renderBloomsSvg, planets: renderPlanetsSvg, moods: renderMoodsSvg, doodles: renderDoodlesSvg } as const;
 /** With `sketch`, the piece is that hand-drawn character; with `pack` and `avatar`, a stone, flower, planet or mood; without, the portrait drawn from `name`. */
 export type PhysicsPiece = { id: string; name: string; shape: PieceShape; sketch?: string; pack?: PackKind; avatar?: string };
 export type LaunchFace = (piece: PhysicsPiece, source: HTMLButtonElement) => void;

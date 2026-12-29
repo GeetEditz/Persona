@@ -1,0 +1,30 @@
+.page { padding: 0 0 40px; overflow-x: clip; }
+.inner { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.head { margin-top: 72px; text-align: center; }
+.head h1 { margin: 0; font: 800 clamp(34px, 5.4vw, 60px)/1.05 var(--font-display); letter-spacing: -0.04em; }
+.head p { margin: 14px auto 0; max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.group { margin-top: 72px; }
+.group h2 { margin: 0; font: 700 22px/1.3 var(--font-display); letter-spacing: -0.02em; }
+.group > p { margin: 4px 0 20px; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { position: relative; display: grid; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); color: inherit; text-decoration: none; transition: translate 220ms var(--ease), border-color 220ms var(--ease); }
+.card:hover, .card:focus-visible { translate: 0 -3px; border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.art { position: relative; display: grid; place-items: center; height: 120px; }
+.one, .four { grid-area: 1 / 1; transition: opacity 220ms var(--ease), scale 220ms var(--ease); }
+.four { display: flex; gap: 6px; opacity: 0; scale: 0.9; pointer-events: none; }
+.four img { width: 64px; height: 64px; object-fit: contain; translate: 0 10px; transition: translate 280ms var(--ease); }
+.card:hover .one, .card:focus-visible .one { opacity: 0; scale: 0.8; }
+.card:hover .four, .card:focus-visible .four { opacity: 1; scale: 1; }
+.card:hover .four img, .card:focus-visible .four img { translate: 0 0; }
+@media (hover: none) { .four { display: none; } }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.row b { font: 700 18px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.row span { color: var(--muted); font-size: 13px; }
+.blurb { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tool { padding: 22px; border: 1px solid var(--line); border-radius: 22px; color: inherit; text-decoration: none; transition: border-color 220ms var(--ease); }
+.tool:hover, .tool:focus-visible { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.tool b { display: block; font: 700 18px var(--font-display); letter-spacing: -0.02em; }
+.tool span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .head { margin-top: 48px; } .grid, .tools { grid-template-columns: minmax(0, 1fr); } }

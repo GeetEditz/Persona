@@ -61,6 +61,7 @@
 .headline-crop .pack-live { display: block; width: 100%; height: 100%; overflow: visible; }
 .headline-crop .pack-live > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pack-live[data-pack="moods"] { scale: 0.74; translate: 0 -4%; }
+.pack-live[data-pack="doodles"] { scale: 1.22; translate: 0 -3%; }
 .pack-live[data-pack="gems"], .pack-live[data-pack="planets"] { scale: 1.1; }
 /* News above the headline, with the Blips' coral dot. */
 .announce { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; text-decoration: none; transition: background-color 150ms var(--ease), translate 150ms var(--ease); }
