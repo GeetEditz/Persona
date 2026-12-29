@@ -26,10 +26,12 @@ const MOOD_FACES = MOODS.filter((m) => m.set === "tiles" || m.set === "critters"
 const packPieces = (kind: NonNullable<PhysicsPiece["pack"]>, list: readonly { id: string; name: string }[]): PhysicsPiece[] =>
   list.map((x) => ({ id: `${kind}-${x.id}`, name: x.name, shape: "circle", pack: kind, avatar: `${kind}/${x.id}` }));
 const GEM_PIECES = packPieces("gems", stride(GEMS, 7, 3));
-const BLOOM_PIECES = packPieces("blooms", stride(BLOOMS, 13, 5));
+const BLOOM_PIECES = packPieces("blooms", stride(BLOOMS.filter((b) => b.set !== "buddies"), 7, 3));
+// The flowers with faces get a place of their own in the mix.
+const BUDDY_PIECES = packPieces("blooms", stride(BLOOMS.filter((b) => b.set === "buddies"), 4, 1));
 const PLANET_PIECES = packPieces("planets", stride(PLANETS, 7, 1));
 const MOOD_PIECES = packPieces("moods", stride(MOOD_FACES, 11, 2));
-const LISTS = [SKETCHES, GEM_PIECES, BLOOM_PIECES, PLANET_PIECES, MOOD_PIECES];
+const LISTS = [SKETCHES, BUDDY_PIECES, GEM_PIECES, PLANET_PIECES, BLOOM_PIECES, MOOD_PIECES];
 // One of each kind in turn, so the pile is mixed from the first drop.
 const POOL: PhysicsPiece[] = Array.from({ length: Math.max(...LISTS.map((l) => l.length)) }, (_, i) => LISTS.map((l) => l[i % l.length])).flat();
 const PIECES = POOL.slice(0, 20);
@@ -38,7 +40,7 @@ const LIVING = [...SAMPLE_NAMES.slice(20), ...SAMPLE_NAMES.slice(0, 20)];
 type Turn = { name: string; sketch?: string; pack?: PhysicsPiece["pack"]; avatar?: string };
 const HEADLINE: Turn[] = LIVING.flatMap((name, i): Turn[] => {
   const pick = (list: readonly PhysicsPiece[]) => { const p = list[i % list.length]; return { name: p.name, pack: p.pack, avatar: p.avatar }; };
-  return [{ name }, { name: SKETCH[(i * 7 + 3) % SKETCH.length].name, sketch: SKETCH[(i * 7 + 3) % SKETCH.length].slug }, pick(GEM_PIECES), pick(BLOOM_PIECES), pick(PLANET_PIECES), pick(MOOD_PIECES)];
+  return [{ name }, { name: SKETCH[(i * 7 + 3) % SKETCH.length].name, sketch: SKETCH[(i * 7 + 3) % SKETCH.length].slug }, pick(BUDDY_PIECES), pick(GEM_PIECES), pick(PLANET_PIECES), pick(BLOOM_PIECES), pick(MOOD_PIECES)];
 });
 
 export default function Hero() {
