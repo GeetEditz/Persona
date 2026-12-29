@@ -136,6 +136,8 @@ svg[aria-hidden="true"]:focus { outline: none; }
   .nav { padding: 0 12px; }
   .nav .brand { font-size: 0; }
   .nav-links { gap: 0; }
-  .nav-links a { padding: 8px 9px; }
+  .nav-links a, .nav-trigger { padding: 8px 6px; font-size: 13.5px; }
+  .nav-trigger { gap: 4px; }
+  .nav-end { gap: 0; }
   .nav .gh { width: 34px; padding: 0 0 1px; justify-content: center; gap: 0; font-size: 0; }
 }

@@ -47,6 +47,7 @@ export const COLLECTION_GROUPS: CollectionGroup[] = [
 ];
 
 export const TOOLS = [
+  { href: "/explore", name: "Explore", blurb: "Swipe through every avatar, switch styles, then download or copy." },
   { href: "/studio", name: "Studio", blurb: "Build and customise an avatar, then export it." },
   { href: "/docs", name: "Docs", blurb: "Install, props, the image API and recipes." },
 ];

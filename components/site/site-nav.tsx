@@ -10,6 +10,7 @@ import BrandMark from "./brand-mark";
 import NavActions from "./nav-actions";
 
 const LINKS = [
+  { href: "/explore", label: "Explore" },
   { href: "/studio", label: "Studio" },
   { href: "/docs", label: "Docs" },
 ];

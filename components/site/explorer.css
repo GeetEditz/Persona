@@ -1,0 +1,72 @@
+.ex { min-height: calc(100svh - 58px); display: grid; grid-template-rows: auto 1fr; overflow-x: clip; padding-bottom: 80px; }
+.ex-stage { position: relative; height: clamp(340px, 46svh, 460px); margin-top: 8px; cursor: grab; touch-action: pan-y; user-select: none; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ex-stage:active { cursor: grabbing; }
+.ex-column { position: absolute; z-index: 0; left: 50%; top: 0; bottom: 0; width: 330px; translate: -50% 0; border-inline: 1px solid var(--line); background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 4%, transparent) 30%, color-mix(in srgb, var(--ink) 4%, transparent) 70%, transparent); pointer-events: none; }
+.ex-lines { position: absolute; z-index: 0; left: 50%; top: 50%; overflow: visible; pointer-events: none; }
+.ex-lines path { fill: none; stroke: var(--line); stroke-width: 1; }
+.ex-sound { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); cursor: pointer; }
+.ex-sound:hover { color: var(--ink); background: var(--surface-2); }
+.ex-sound[aria-pressed="false"] { opacity: 0.6; }
+.ex-glow { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 9%, transparent), transparent); pointer-events: none; }
+.ex-slot { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; padding: 0; border: 0; background: none; cursor: inherit; will-change: transform; }
+.ex-slot:focus-visible { outline-offset: 6px; border-radius: 24px; }
+.ex-art { width: 100%; height: 100%; pointer-events: none; }
+.ex-art > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.ex-info { display: grid; justify-items: center; gap: 14px; padding: 0 16px; text-align: center; }
+.ex-title { display: flex; align-items: center; gap: 18px; }
+.ex-title h1 { margin: 0; min-width: 4ch; font: 800 clamp(40px, 7vw, 68px)/1 var(--font-display); letter-spacing: -0.045em; }
+.ex-step { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+.ex-step:hover:not(:disabled) { color: var(--ink); background: var(--surface-2); }
+
+.ex-sub { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
+.ex-sub a { color: var(--ink); text-underline-offset: 3px; }
+
+.ex-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ex-actions button { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-weight: 550; cursor: pointer; transition: translate 150ms var(--ease), background-color 150ms var(--ease); }
+.ex-actions button:hover { translate: 0 -1px; background: color-mix(in srgb, var(--ink) 14%, var(--surface-2)); }
+.ex-actions .ex-primary { background: var(--ink); color: var(--paper); }
+.ex-actions .ex-primary:hover { background: var(--ink); opacity: 0.88; }
+
+.ex-search { position: relative; width: min(360px, 100%); }
+.ex-search input { width: 100%; height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 14px; }
+.ex-search ul { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 20px 50px rgb(0 0 0 / 0.3); }
+.ex-search li button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; }
+.ex-search li button:hover, .ex-search li button:focus-visible { background: var(--surface-2); }
+.ex-search em { margin-left: auto; color: var(--muted); font-size: 12px; font-style: normal; }
+.ex-mini { display: block; width: 32px; height: 32px; flex: none; }
+
+.ex-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.ex-seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); }
+.ex-seg button { height: 32px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13px; font-weight: 550; cursor: pointer; }
+.ex-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ex-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ex-strip button { display: grid; justify-items: center; gap: 4px; width: 78px; padding: 8px 4px 7px; border: 1px solid transparent; border-radius: 14px; background: var(--surface-2); color: var(--muted); font-size: 11.5px; cursor: pointer; transition: border-color 150ms var(--ease); }
+.ex-strip button .ex-art { width: 52px; height: 52px; }
+.ex-strip button:hover { border-color: var(--line); }
+.ex-strip button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.ex-hint { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; max-width: 1040px; margin: 24px auto 28px; padding: 0 20px; }
+.ex-cell { content-visibility: auto; contain-intrinsic-size: 124px 122px; display: grid; justify-items: center; gap: 6px; padding: 12px 4px 8px; border: 1px solid transparent; border-radius: 16px; background: var(--surface-2); color: var(--muted); font-size: 12px; cursor: pointer; transition: translate 150ms var(--ease), border-color 150ms var(--ease); }
+.ex-cell .ex-art { width: 84px; height: 84px; }
+.ex-cell:hover { translate: 0 -2px; border-color: var(--line); color: var(--ink); }
+.ex-cell[aria-current="true"] { border-color: var(--ink); color: var(--ink); }
+
+@media (max-width: 720px) { .ex-column { width: 220px; } .ex-slot { width: 96px; height: 96px; } .ex-title { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ex-actions button, .ex-cell { transition: none; } }
+.dd { position: relative; }
+.dd-trigger { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 13px var(--font-ui); cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
+.dd-trigger:hover, .dd-trigger[aria-expanded="true"] { background: var(--surface-2); }
+.dd[data-active] .dd-trigger { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.dd-label { color: var(--muted); font-weight: 500; }
+.dd-trigger > svg { color: var(--muted); transition: rotate 180ms var(--ease); }
+.dd-trigger[aria-expanded="true"] > svg { rotate: 180deg; }
+.dd-swatch { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.dd-list { position: absolute; z-index: 36; top: calc(100% + 6px); left: 0; display: grid; gap: 2px; min-width: max(100%, 170px); padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 16px 40px rgb(0 0 0 / 0.3); animation: dd-in 160ms var(--ease) both; }
+.dd-list button { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 500 13px var(--font-ui); text-align: left; cursor: pointer; }
+.dd-list button:hover, .dd-list button:focus-visible { background: var(--surface-2); color: var(--ink); outline: none; }
+.dd-list button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.dd-check { margin-left: auto; opacity: 0; }
+.dd-list button[aria-selected="true"] .dd-check { opacity: 1; }
+@keyframes dd-in { from { opacity: 0; translate: 0 -5px; scale: 0.97; } }
