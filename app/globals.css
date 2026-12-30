@@ -148,3 +148,10 @@ svg[aria-hidden="true"]:focus { outline: none; }
 @media (prefers-reduced-motion: no-preference) { .meadow-row img { animation: meadow-sway 5.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.7s); } }
 @keyframes meadow-sway { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
 @media (max-width: 700px) { .meadow-row img:nth-child(even) { display: none; } .meadow-row[data-row="back"] { --size: 56px; } .meadow-row[data-row="mid"] { --size: 84px; } .meadow-row[data-row="front"] { --size: 118px; --sink: -30px; } }
+
+@media (max-width: 400px) {
+  .nav { padding: 0 8px; }
+  .nav-links a, .nav-trigger { padding: 8px 4px; font-size: 13px; }
+  .nav .gh { width: 30px; }
+  .nav .brand svg, .nav .brand img { width: 26px; height: 26px; }
+}

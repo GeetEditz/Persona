@@ -70,3 +70,10 @@
 .dd-check { margin-left: auto; opacity: 0; }
 .dd-list button[aria-selected="true"] .dd-check { opacity: 1; }
 @keyframes dd-in { from { opacity: 0; translate: 0 -5px; scale: 0.97; } }
+
+@media (max-width: 480px) {
+  .ex-strip { gap: 6px; flex-wrap: nowrap; padding-inline: 8px; }
+  .ex-strip button { width: auto; flex: 1 1 0; min-width: 0; }
+  .ex-strip button .ex-art { width: 44px; height: 44px; }
+}
+@media (hover: none) { .ex-hint { font-size: 0; } .ex-hint::after { content: "Swipe to browse."; font-size: 12.5px; } }

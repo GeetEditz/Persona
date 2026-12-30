@@ -40,3 +40,8 @@
 .st button:focus-visible, .st a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 820px) { .st { grid-template-columns: minmax(0, 1fr); } .st-stage-card { position: static; } .st-stage svg { width: 180px; height: 180px; } }
 @media (prefers-reduced-motion: reduce) { .st * { transition: none !important; } }
+
+@media (max-width: 480px) {
+  .st-chips { max-width: 100%; }
+  .st-chips button { padding: 7px 9px; font-size: 13px; }
+}
